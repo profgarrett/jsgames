@@ -732,6 +732,13 @@ body.book-theme-body .quiz-option:not(.is-correct):not(.is-wrong):hover:not(:dis
 	outline-offset: 2px;
 }
 
+/* Study level links (PageView.tsx) are anchors styled as book buttons. */
+a.book-button {
+	display: inline-flex;
+	align-items: center;
+	text-decoration: none;
+}
+
 .book-button-admin {
 	border-color: var(--book-rule);
 	color: var(--book-ink);

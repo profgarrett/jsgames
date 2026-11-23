@@ -497,182 +497,182 @@ The outer parentheses let you break the chain across lines. Chains are worth lea
 
 ## Practice Questions
 
-1. What does the `drop()` function do?
+1. What does the `drop()` function do? {py04-pandas-mutate-q001}
    - Removes columns or rows from a DataFrame
    - Deletes the DataFrame from memory
    - Removes missing values
    - Renames columns
-1. Which argument tells `drop()` to remove columns rather than rows?
+1. Which argument tells `drop()` to remove columns rather than rows? {py04-pandas-mutate-q002}
    - `columns=['name']`
    - `fields=['name']`
    - `axis='column'`
    - `remove=['name']`
-1. What does `df.rename(columns={'scr': 'exam_score'})` do?
+1. What does `df.rename(columns={'scr': 'exam_score'})` do? {py04-pandas-mutate-q003}
    - Changes the column named `scr` to `exam_score`
    - Changes the column named `exam_score` to `scr`
    - Renames every column to `exam_score`
    - Creates a new column called `exam_score`
-1. What happens if you misspell a column name inside `rename()`?
+1. What happens if you misspell a column name inside `rename()`? {py04-pandas-mutate-q004}
    - Nothing changes and no error is raised
    - An error is raised
    - A new empty column is created
    - Every column is renamed
-1. Why must you write `df = df.drop(columns=['name'])` rather than just `df.drop(columns=['name'])`?
+1. Why must you write `df = df.drop(columns=['name'])` rather than just `df.drop(columns=['name'])`? {py04-pandas-mutate-q005}
    - `drop()` returns a new DataFrame instead of changing the original
    - `drop()` requires an assignment to run at all
    - The equals sign tells pandas which axis to use
    - Without it, the column is removed twice
-1. What does `col.lower().replace(' ', '_')` do to the string `'Student Id'`?
+1. What does `col.lower().replace(' ', '_')` do to the string `'Student Id'`? {py04-pandas-mutate-q006}
    - Produces `'student_id'`
    - Produces `'Student_Id'`
    - Produces `'STUDENT_ID'`
    - Produces `'studentid'`
-1. Why rename columns to lowercase with underscores?
+1. Why rename columns to lowercase with underscores? {py04-pandas-mutate-q007}
    - It avoids spaces and capitals, which make columns awkward to reference
    - Pandas rejects column names containing capital letters
    - It reduces the file size
    - It is required before filtering
-1. What does `df.assign(passed=True)` do?
+1. What does `df.assign(passed=True)` do? {py04-pandas-mutate-q008}
    - Adds a column named `passed` set to True for every row
    - Adds a column only for rows that passed
    - Tests whether every row passed
    - Renames an existing column to `passed`
-1. How does `assign()` differ from `df['col'] = ...`?
+1. How does `assign()` differ from `df['col'] = ...`? {py04-pandas-mutate-q009}
    - `assign()` returns a new DataFrame, while direct assignment modifies in place
    - `assign()` only works on numeric columns
    - Direct assignment cannot create new columns
    - There is no difference at all
-1. What does `df.assign(honor_roll = df['score'] >= 85)` create?
+1. What does `df.assign(honor_roll = df['score'] >= 85)` create? {py04-pandas-mutate-q010}
    - A True/False column indicating which rows meet the condition
    - A filtered DataFrame with only high scorers
    - A count of rows meeting the condition
    - The scores of students above 85
-1. A student's score is `NaN`. What value does `score >= 85` give for that row?
+1. A student's score is `NaN`. What value does `score >= 85` give for that row? {py04-pandas-mutate-q011}
    - False, because comparisons against a missing value are always False
    - True, because NaN is treated as infinity
    - NaN, which pandas carries through
    - An error
-1. How do you convert a True/False column into 1/0?
+1. How do you convert a True/False column into 1/0? {py04-pandas-mutate-q012}
    - `.astype(int)`
    - `.to_int()`
    - `.map(int)`
    - `.round()`
-1. Why must you write `df['name'].str.strip()` rather than `df['name'].strip()`?
+1. Why must you write `df['name'].str.strip()` rather than `df['name'].strip()`? {py04-pandas-mutate-q013}
    - String methods on a column go through the `.str` accessor
    - `strip()` only works on numbers
    - `.str` converts the column to text first
    - `strip()` is not a pandas function at all
-1. Which string function removes leading and trailing whitespace?
+1. Which string function removes leading and trailing whitespace? {py04-pandas-mutate-q014}
    - `.str.strip()`
    - `.str.trim()`
    - `.str.clean()`
    - `.str.replace()`
-1. What does `.str.capitalize()` do to `'alice'`?
+1. What does `.str.capitalize()` do to `'alice'`? {py04-pandas-mutate-q015}
    - Produces `'Alice'` — first letter uppercase, the rest lowercase
    - Produces `'ALICE'`
    - Produces `'alice'` unchanged
    - Produces `'aLICE'`
-1. What does `df['score'].round(-1)` do?
+1. What does `df['score'].round(-1)` do? {py04-pandas-mutate-q016}
    - Rounds to the nearest 10
    - Rounds to one decimal place
    - Rounds down always
    - Removes the last digit
-1. Why does `pd.Series([85.0]).round(-1)` return 80 rather than 90?
+1. Why does `pd.Series([85.0]).round(-1)` return 80 rather than 90? {py04-pandas-mutate-q017}
    - Python uses banker's rounding, sending exact halves to the even option
    - Pandas always rounds down
    - 85 is closer to 80 than to 90
    - The value was stored as 84.999
-1. What is the purpose of banker's rounding?
+1. What is the purpose of banker's rounding? {py04-pandas-mutate-q018}
    - It prevents a systematic upward bias when rounding many values
    - It makes calculations faster
    - It matches how Excel rounds
    - It guarantees whole numbers
-1. What is the syntax of `np.where()`?
+1. What is the syntax of `np.where()`? {py04-pandas-mutate-q019}
    - `np.where(condition, value_if_true, value_if_false)`
    - `np.where(value_if_true, condition, value_if_false)`
    - `np.where(condition, value_if_false, value_if_true)`
    - `np.where(dataframe, condition)`
-1. Which spreadsheet function is `np.where()` most like?
+1. Which spreadsheet function is `np.where()` most like? {py04-pandas-mutate-q020}
    - `IF()`
    - `VLOOKUP()`
    - `SUMIF()`
    - `ROUND()`
-1. What does `np.where(df['score'].isna(), 0, df['score'])` produce?
+1. What does `np.where(df['score'].isna(), 0, df['score'])` produce? {py04-pandas-mutate-q021}
    - The score, with 0 substituted wherever the score is missing
    - Only the rows where the score is missing
    - A count of missing scores
    - The score with all values set to 0
-1. Which pandas method replaces missing values more directly than `np.where` with `isna`?
+1. Which pandas method replaces missing values more directly than `np.where` with `isna`? {py04-pandas-mutate-q022}
    - `.fillna(0)`
    - `.dropna()`
    - `.isna(0)`
    - `.replace()`
-1. In `np.where(df['class'] == 'Freshman', df['score'] + 5, df['score'] - 5)`, what happens to a Senior?
+1. In `np.where(df['class'] == 'Freshman', df['score'] + 5, df['score'] - 5)`, what happens to a Senior? {py04-pandas-mutate-q023}
    - 5 is subtracted from the score
    - 5 is added to the score
    - The score is unchanged
    - The score becomes NaN
-1. A student with a missing score has `np.where` add 5 to it. What is the result?
+1. A student with a missing score has `np.where` add 5 to it. What is the result? {py04-pandas-mutate-q024}
    - NaN, because arithmetic on a missing value stays missing
    - 5
    - 0
    - An error
-1. How do you write "not equal to david" as a condition?
+1. How do you write "not equal to david" as a condition? {py04-pandas-mutate-q025}
    - `~(df['name'] == 'david')`
    - `not df['name'] == 'david'`
    - `!df['name'] == 'david'`
    - `df['name'].not('david')`
-1. Which method replaces a long chain of `|` comparisons against the same column?
+1. Which method replaces a long chain of `|` comparisons against the same column? {py04-pandas-mutate-q026}
    - `.isin(['alice', 'charlie'])`
    - `.contains(['alice', 'charlie'])`
    - `.any(['alice', 'charlie'])`
    - `.map(['alice', 'charlie'])`
-1. Which function handles three or more outcomes, such as letter grades?
+1. Which function handles three or more outcomes, such as letter grades? {py04-pandas-mutate-q027}
    - `np.select()`
    - `np.where()`
    - `np.choose_many()`
    - `np.case()`
-1. In `np.select`, what happens when a value satisfies more than one condition?
+1. In `np.select`, what happens when a value satisfies more than one condition? {py04-pandas-mutate-q028}
    - The first matching condition wins
    - The last matching condition wins
    - An error is raised
    - The default value is used
-1. What does the `default` argument of `np.select` do?
+1. What does the `default` argument of `np.select` do? {py04-pandas-mutate-q029}
    - Supplies a value for rows matching no condition
    - Sets the value used for the first condition
    - Names the new column
    - Fills in missing values before evaluating
-1. What does `df['class'].map(class_mapping)` do?
+1. What does `df['class'].map(class_mapping)` do? {py04-pandas-mutate-q030}
    - Looks up each value as a dictionary key and returns the matching value
    - Filters rows matching the dictionary keys
    - Renames the column using the dictionary
    - Counts how often each value appears
-1. What happens to a value that is not a key in the mapping dictionary?
+1. What happens to a value that is not a key in the mapping dictionary? {py04-pandas-mutate-q031}
    - It becomes NaN, with no warning
    - It stays unchanged
    - It raises a KeyError
    - It becomes 0
-1. After mapping, an integer column shows `1.0` instead of `1`. Why?
+1. After mapping, an integer column shows `1.0` instead of `1`. Why? {py04-pandas-mutate-q032}
    - An unmapped value produced NaN, which forced the column to float
    - `map()` always returns floats
    - The dictionary values were floats
    - Pandas rounds during mapping
-1. How do you check whether your mapping dictionary missed any categories?
+1. How do you check whether your mapping dictionary missed any categories? {py04-pandas-mutate-q033}
    - `df['class'].map(mapping).isna().sum()`
    - `len(mapping)`
    - `df['class'].count()`
    - `mapping.keys()`
-1. Which method should you run before writing a mapping dictionary?
+1. Which method should you run before writing a mapping dictionary? {py04-pandas-mutate-q034}
    - `value_counts()`, to see every category that actually exists
    - `describe()`, to see the numeric range
    - `reset_index()`, to renumber the rows
    - `astype(int)`, to convert the column
-1. Why do you need `lambda x:` inside a method chain?
+1. Why do you need `lambda x:` inside a method chain? {py04-pandas-mutate-q035}
    - The chained DataFrame has no name yet, so `x` refers to the table at that step
    - Lambdas run faster than named functions
    - `assign()` accepts only lambdas
    - It prevents the original DataFrame from being modified
-1. What is the main benefit of method chaining?
+1. What is the main benefit of method chaining? {py04-pandas-mutate-q036}
    - The steps read as a recipe, without a trail of intermediate variables
    - It uses less memory than any other approach
    - It is the only way to add multiple columns

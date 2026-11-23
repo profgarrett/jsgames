@@ -467,112 +467,112 @@ The PCA plot should also be read with care. Two components capture only about 5%
 
 ## Practice Questions
 
-1. What does NLP do in a data analysis workflow?
+1. What does NLP do in a data analysis workflow? {ml15-nlp-q001}
    - Turns messy text into numbers that can be modeled
    - Removes outliers from numeric columns
    - Converts numbers into written reports
    - Splits a dataset into training and test sets
-1. Why do we lowercase text before modeling?
+1. Why do we lowercase text before modeling? {ml15-nlp-q002}
    - So that "The" and "the" are treated as the same word
    - So the text takes up less storage
    - Because models cannot read capital letters
    - To remove the stopwords
-1. What are stopwords?
+1. What are stopwords? {ml15-nlp-q003}
    - Very common words like "the", "and", and "is" that carry little meaning
    - Words that appear only once in the dataset
    - Words that end a sentence
    - Misspelled words
-1. What does tokenization do?
+1. What does tokenization do? {ml15-nlp-q004}
    - Splits text into individual words
    - Converts words to lowercase
    - Removes the most common words
    - Counts the number of documents
-1. What does stemming or lemmatizing do?
+1. What does stemming or lemmatizing do? {ml15-nlp-q005}
    - Reduces related words like "running" and "runs" to a common base form
    - Removes punctuation from the text
    - Translates the text into another language
    - Sorts the words alphabetically
-1. In a TF-IDF matrix, what do the rows and columns represent?
+1. In a TF-IDF matrix, what do the rows and columns represent? {ml15-nlp-q006}
    - One row per document and one column per word
    - One row per word and one column per letter
    - One row per sentence and one column per document
    - One row per cluster and one column per topic
-1. How does TF-IDF differ from simple word counts?
+1. How does TF-IDF differ from simple word counts? {ml15-nlp-q007}
    - It down-weights words that appear in most documents and up-weights distinctive words
    - It counts every word equally
    - It only keeps the first word of each document
    - It removes all words longer than five letters
-1. The word "course" appears in almost every course comment. How does TF-IDF treat it?
+1. The word "course" appears in almost every course comment. How does TF-IDF treat it? {ml15-nlp-q008}
    - It gets a low weight, because it does little to tell the comments apart
    - It gets the highest weight, because it is the most frequent word
    - It is automatically converted to a stopword and removed
    - It gets the same weight as every other word
-1. In the example, the document "Course is great" has a TF-IDF of 0.538 for "course" and 0.843 for "great". Why is "great" higher?
+1. In the example, the document "Course is great" has a TF-IDF of 0.538 for "course" and 0.843 for "great". Why is "great" higher? {ml15-nlp-q009}
    - "great" appears in only one document, while "course" appears in three
    - "great" has more letters than "course"
    - "great" comes later in the sentence
    - "great" appears more times within that document
-1. Why does the word "is" not appear in the example's vocabulary?
+1. Why does the word "is" not appear in the example's vocabulary? {ml15-nlp-q010}
    - It is a stopword and was removed
    - It is too short to count as a word
    - It only appears once
    - It was removed with the punctuation
-1. Our 98 course comments produce a TF-IDF matrix with 283 columns. What problem does this illustrate?
+1. Our 98 course comments produce a TF-IDF matrix with 283 columns. What problem does this illustrate? {ml15-nlp-q011}
    - High dimensionality: text creates far more features than a typical dataset
    - Missing values in the comments
    - Too few documents to tokenize
    - Outliers in the sentiment column
-1. Why is a TF-IDF matrix mostly zeros?
+1. Why is a TF-IDF matrix mostly zeros? {ml15-nlp-q012}
    - Each document uses only a few of the words in the vocabulary
    - Stopwords are stored as zeros
    - TF-IDF rounds small values down to zero
    - The comments were lowercased
-1. Which is an example of supervised learning with text?
+1. Which is an example of supervised learning with text? {ml15-nlp-q013}
    - Predicting whether an email is spam or not spam
    - Grouping comments into clusters to explore topics
    - Removing stopwords from comments
    - Reducing TF-IDF columns with PCA
-1. Why do we split the comments into training and test sets before fitting the TF-IDF vectorizer?
+1. Why do we split the comments into training and test sets before fitting the TF-IDF vectorizer? {ml15-nlp-q014}
    - So the vocabulary and word weights are learned only from the training comments, avoiding data leakage
    - Because TF-IDF cannot be run on more than 70 documents
    - So the test set gets a larger vocabulary
    - To remove the stopwords from the test set
-1. Our classifier scores 1.00 on the training set and about 0.87 on the test set. What does this suggest?
+1. Our classifier scores 1.00 on the training set and about 0.87 on the test set. What does this suggest? {ml15-nlp-q015}
    - Some overfitting, which is expected with far more word columns than comments
    - The model is underfit
    - The test set is too easy
    - The data was not lowercased
-1. The test set has 30 comments and the model predicts 26 correctly. What is the test accuracy?
+1. The test set has 30 comments and the model predicts 26 correctly. What is the test accuracy? {ml15-nlp-q016}
    - About 0.87
    - 0.26
    - About 0.30
    - 1.00
-1. In our confusion matrix, 4 positive comments were predicted as negative and no negative comments were predicted as positive. What is the recall for positive comments, given 17 actual positives?
+1. In our confusion matrix, 4 positive comments were predicted as negative and no negative comments were predicted as positive. What is the recall for positive comments, given 17 actual positives? {ml15-nlp-q017}
    - About 0.76, because 13 of the 17 were found
    - 1.00
    - About 0.24
    - About 0.87
-1. What can you do with text when you have no labels?
+1. What can you do with text when you have no labels? {ml15-nlp-q018}
    - Use clustering to group documents with similar content
    - Train a logistic regression to predict sentiment
    - Calculate accuracy on a test set
    - Build a confusion matrix
-1. How do we interpret what a K-Means cluster of comments is about?
+1. How do we interpret what a K-Means cluster of comments is about? {ml15-nlp-q019}
    - Look at the words with the highest weights in the cluster's center
    - Look at the cluster's number
    - Count the punctuation in its comments
    - Check the accuracy of the cluster
-1. We asked K-Means for 2 clusters and got one with 95 comments and one with 3. What does this tell you?
+1. We asked K-Means for 2 clusters and got one with 95 comments and one with 3. What does this tell you? {ml15-nlp-q020}
    - The clusters did not split into positive and negative; clustering finds groups by shared words, not by sentiment
    - K-Means failed and should be given the sentiment labels
    - 95 of the comments are positive
    - The comments must be standardized with `StandardScaler`
-1. Why do we use PCA before plotting the clusters?
+1. Why do we use PCA before plotting the clusters? {ml15-nlp-q021}
    - To reduce hundreds of word columns down to two that can be graphed
    - To improve the accuracy of the classifier
    - To remove stopwords
    - To choose the number of clusters
-1. What is polysemy, and why is it a problem for NLP?
+1. What is polysemy, and why is it a problem for NLP? {ml15-nlp-q022}
    - A word having multiple meanings, which makes it hard to capture what the text means
    - A document having multiple authors, which makes it hard to label
    - A dataset having multiple languages, which prevents tokenization

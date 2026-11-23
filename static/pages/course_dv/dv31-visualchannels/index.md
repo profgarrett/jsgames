@@ -200,121 +200,121 @@ Accuracy is not the only thing that matters. A treemap handles hundreds of categ
 
 ## Practice questions
 
-1. What makes something a chart rather than a diagram?
+1. What makes something a chart rather than a diagram? {dv31-visualchannels-q001}
    - It maps numbers to visual elements through a consistent function
    - It uses more than one color
    - It was created in charting software rather than drawing software
    - It contains a title and axis labels
 
-1. Which statement about tables is correct?
+1. Which statement about tables is correct? {dv31-visualchannels-q002}
    - A table is not a chart, but it can contain charts through conditional formatting
    - A table is a type of chart because it displays data
    - A table can never include any graphical elements
    - A table is always better than a chart for showing patterns
 
-1. When should you use a table instead of a chart?
+1. When should you use a table instead of a chart? {dv31-visualchannels-q003}
    - When readers need to look up exact individual values
    - When you have hundreds of data points
    - When readers need to see a trend over time
    - When you want to compare two groups quickly
 
-1. When should you use a chart instead of a table?
+1. When should you use a chart instead of a table? {dv31-visualchannels-q004}
    - When readers need a pattern, trend, or comparison across many values
    - When readers need to cite exact figures in a memo
    - When there are only three numbers to show
    - When each value will be looked up individually
 
-1. What does "pre-attentive" describe?
+1. What does "pre-attentive" describe? {dv31-visualchannels-q005}
    - What your eye detects in under a quarter of a second without searching
    - How precisely you can estimate a magnitude
    - How quickly software renders a chart
    - How much training a reader needs to interpret a chart
 
-1. What does "accuracy" describe in the context of visual channels?
+1. What does "accuracy" describe in the context of visual channels? {dv31-visualchannels-q006}
    - How well a reader can judge how much a visual element represents
    - How fast a reader notices an element
    - Whether the underlying data is correct
    - Whether the chart has the right number of gridlines
 
-1. Which channel pops out instantly but is poor for judging magnitude?
+1. Which channel pops out instantly but is poor for judging magnitude? {dv31-visualchannels-q007}
    - Color hue
    - Position on a common scale
    - Length
    - Position on unaligned scales
 
-1. Which set of channels is appropriate for number data?
+1. Which set of channels is appropriate for number data? {dv31-visualchannels-q008}
    - Position, length, angle, area, luminance
    - Hue, shape, texture
    - Shape, hue, curvature only
    - Texture, hue, and outline style
 
-1. Which set of channels is appropriate for categorical data?
+1. Which set of channels is appropriate for categorical data? {dv31-visualchannels-q009}
    - Hue, shape, texture
    - Position, length, area
    - Luminance, saturation, volume
    - Angle, depth, curvature
 
-1. What is wrong with encoding a categorical variable using a magnitude channel?
+1. What is wrong with encoding a categorical variable using a magnitude channel? {dv31-visualchannels-q010}
    - It implies a ranking that does not exist in the data
    - It uses too much ink on the page
    - It makes the chart render more slowly
    - It prevents you from adding a legend
 
-1. What is the cost of encoding a quantity using hue?
+1. What is the cost of encoding a quantity using hue? {dv31-visualchannels-q011}
    - You throw away most of your reading precision
    - You lose the ability to add a title
    - The values become impossible to sort
    - Readers cannot tell the categories apart
 
-1. Which channel is the most accurate for reading quantities?
+1. Which channel is the most accurate for reading quantities? {dv31-visualchannels-q012}
    - Position on a common scale
    - Length
    - Area
    - Color luminance
 
-1. Which channel is the least accurate for reading quantities?
+1. Which channel is the least accurate for reading quantities? {dv31-visualchannels-q013}
    - Volume
    - Curvature
    - Area
    - Tilt or angle
 
-1. Why does an ordinary bar chart outperform a stacked bar chart for comparing values?
+1. Why does an ordinary bar chart outperform a stacked bar chart for comparing values? {dv31-visualchannels-q014}
    - Position on a common scale beats length
    - Stacked bars use too many colors
    - Stacked bars cannot be sorted
    - Ordinary bars can hold more categories
 
-1. In a stacked bar chart, which segment is read most accurately?
+1. In a stacked bar chart, which segment is read most accurately? {dv31-visualchannels-q015}
    - The bottom segment, because it sits on a common baseline
    - The top segment, because it is closest to the label
    - The middle segment, because it is surrounded by references
    - All segments are read equally well
 
-1. Which channels does a pie chart combine?
+1. Which channels does a pie chart combine? {dv31-visualchannels-q016}
    - Angle, arc length, and area
    - Position and length
    - Luminance and saturation
    - Depth and volume
 
-1. How accurate are pie charts compared to bar charts?
+1. How accurate are pie charts compared to bar charts? {dv31-visualchannels-q017}
    - Measurably less accurate, landing in the moderate group
    - More accurate, because circles are read easily
    - Equally accurate, since both encode the same values
    - Less accurate only when there are exactly two slices
 
-1. Why does a bubble chart understate large values?
+1. Why does a bubble chart understate large values? {dv31-visualchannels-q018}
    - People systematically underestimate large areas
    - The circles overlap and hide each other
    - Bubble charts always use a log scale
    - Larger circles are drawn with lighter fills
 
-1. Which shape is read more accurately when comparing areas?
+1. Which shape is read more accurately when comparing areas? {dv31-visualchannels-q019}
    - Rectangles
    - Circles
    - Triangles
    - Hexagons
 
-1. When is it still reasonable to choose a low-accuracy channel such as area or color?
+1. When is it still reasonable to choose a low-accuracy channel such as area or color? {dv31-visualchannels-q020}
    - When you need rough magnitude, many categories, or a secondary variable
    - Never, because accuracy is the only thing that matters
    - Only when the audience is not technical

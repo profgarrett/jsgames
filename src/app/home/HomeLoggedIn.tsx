@@ -15,13 +15,16 @@ import {
 	SQL_TUTORIAL_LEVEL_LIST,
 } from '../../shared/IfLevelSchema';
 import { get_levels, iGrade, LevelProgressTable, NextLesson } from '../if/levelProgress';
+import StudyDashboard from '../study/StudyDashboard';
 
 /*
 	The logged-in view of '/'
 
-	Everyone sees the same Excel and SQL tutorial lists. What varies is
-	the admin block (site admins) and the class-progress block (site
-	admins and anyone recorded as faculty on at least one section).
+	The study dashboard (scores and status for self-study, see
+	src/app/study/StudyDashboard.tsx) comes first, then the Excel and SQL
+	formula tutorial scores everyone has always seen here. What varies is the
+	admin block (site admins) and the class-progress block (site admins and
+	anyone recorded as faculty on at least one section).
 */
 export default function HomeLoggedIn(): ReactElement {
 	const [message, setMessage] = useState('');
@@ -162,8 +165,11 @@ export default function HomeLoggedIn(): ReactElement {
 	const class_progress_link = !(user.isAdmin || isFaculty) ? null : (
 		<div style={{ marginBottom: 30 }}>
 			<div className='h5'>Class progress</div>
+			<Link to={'/study/class'}>
+				<Button variant='outline-info' style={{ marginRight: 10 }}>Study progress</Button>
+			</Link>
 			<Link to={'/ifgame/progress'}>
-				<Button variant='outline-info'>Class progress</Button>
+				<Button variant='outline-info'>Tutorial progress</Button>
 			</Link>
 		</div>);
 
@@ -179,6 +185,7 @@ export default function HomeLoggedIn(): ReactElement {
 					<Loading loading={is_loading} />
 					{ admin_links }
 					{ class_progress_link }
+					<StudyDashboard />
 					{ course_links }
 					{ body }
 				</Col>

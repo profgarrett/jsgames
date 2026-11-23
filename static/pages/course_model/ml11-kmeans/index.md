@@ -357,107 +357,107 @@ for cluster in range(3):
 
 ## Practice Questions
 
-1. What kind of machine learning is K-Means?
+1. What kind of machine learning is K-Means? {ml11-kmeans-q001}
    - Unsupervised learning used for clustering
    - Supervised learning used for classification
    - Supervised learning used for regression
    - A method for filling in missing values
-1. What is the main difference between supervised and unsupervised learning?
+1. What is the main difference between supervised and unsupervised learning? {ml11-kmeans-q002}
    - Supervised learning has a dependent variable to predict; unsupervised learning does not
    - Supervised learning needs scaled features; unsupervised learning does not
    - Supervised learning only uses numeric data; unsupervised learning only uses text
    - Supervised learning needs more rows than unsupervised learning
-1. What is the goal of clustering?
+1. What is the goal of clustering? {ml11-kmeans-q003}
    - To group similar data points together
    - To predict a specific outcome for each row
    - To test whether a coefficient is significant
    - To remove outliers from the data
-1. What does the K in K-Means stand for?
+1. What does the K in K-Means stand for? {ml11-kmeans-q004}
    - The number of clusters
    - The number of features
    - The number of rows
    - The number of times the algorithm runs
-1. What is a centroid?
+1. What is a centroid? {ml11-kmeans-q005}
    - The center point of a cluster
    - The point farthest from the rest of the cluster
    - The first row in the dataset
    - The feature with the largest scale
-1. How does the K-Means algorithm work?
+1. How does the K-Means algorithm work? {ml11-kmeans-q006}
    - It assigns each point to the nearest centroid, updates the centroids, and repeats
    - It splits the data with a series of yes/no rules
    - It fits a line that minimizes the squared residuals
    - It sorts the rows and cuts them into K equal groups
-1. Why does K-Means not use a train/test split?
+1. Why does K-Means not use a train/test split? {ml11-kmeans-q007}
    - There is no dependent variable to check predictions against
    - K-Means only works on very small datasets
    - Splitting the data would change the scale of the features
    - K-Means cannot overfit
-1. Why do we scale features before running K-Means?
+1. Why do we scale features before running K-Means? {ml11-kmeans-q008}
    - It is distance-based, so features with larger scales would dominate the distance calculations
    - K-Means cannot read numbers larger than 1
    - Scaling removes rows with missing values
    - Scaling chooses the number of clusters automatically
-1. A dataset has age in years and income in dollars. What happens if you run K-Means without scaling?
+1. A dataset has age in years and income in dollars. What happens if you run K-Means without scaling? {ml11-kmeans-q009}
    - Income dominates the distances, so the clusters are driven almost entirely by income
    - Age dominates because it has smaller numbers
    - Both features contribute equally
    - The algorithm fails with an error
-1. After using `StandardScaler`, what are the mean and standard deviation of each feature?
+1. After using `StandardScaler`, what are the mean and standard deviation of each feature? {ml11-kmeans-q010}
    - A mean of about 0 and a standard deviation of 1
    - A mean of 1 and a standard deviation of 0
    - A minimum of 0 and a maximum of 1
    - The same as before scaling
-1. A feature has a mean of 50 and a standard deviation of 10. What is the standardized value of 70?
+1. A feature has a mean of 50 and a standard deviation of 10. What is the standardized value of 70? {ml11-kmeans-q011}
    - 2, because (70 - 50) / 10
    - 20
    - 7
    - 0.7
-1. What is inertia?
+1. What is inertia? {ml11-kmeans-q012}
    - The sum of squared distances between each point and its assigned cluster center
    - The number of points in the largest cluster
    - The distance between the two closest centroids
    - The share of points placed in the correct cluster
-1. A cluster has three points that are 1, 2, and 2 units away from its centroid. What is the inertia for this cluster?
+1. A cluster has three points that are 1, 2, and 2 units away from its centroid. What is the inertia for this cluster? {ml11-kmeans-q013}
    - 9, because 1 + 4 + 4
    - 5, because 1 + 2 + 2
    - 3
    - 25
-1. What happens to inertia as K increases?
+1. What happens to inertia as K increases? {ml11-kmeans-q014}
    - It decreases, because points are closer to their cluster centers
    - It increases, because there are more clusters to measure
    - It stays the same
    - It becomes negative
-1. Why not simply choose the K with the lowest inertia?
+1. Why not simply choose the K with the lowest inertia? {ml11-kmeans-q015}
    - Inertia keeps falling as K rises, so the lowest inertia would put every point in its own cluster
    - A lower inertia means the clusters are worse
    - Inertia can only be calculated for K = 3
    - The lowest inertia always occurs at K = 1
-1. On an elbow plot, which K do you look for?
+1. On an elbow plot, which K do you look for? {ml11-kmeans-q016}
    - The point where the rate of decrease in inertia sharply changes
    - The largest K tested
    - The K where inertia reaches zero
    - The K with the highest inertia
-1. Which statement about choosing K is true?
+1. Which statement about choosing K is true? {ml11-kmeans-q017}
    - It is subjective and may require domain knowledge or experimentation
    - The elbow method always gives a single correct answer
    - K must equal the number of features
    - K is chosen automatically by `StandardScaler`
-1. What does K-Means assume about the shape of clusters?
+1. What does K-Means assume about the shape of clusters? {ml11-kmeans-q018}
    - They are spherical and roughly equal in size
    - They are long and thin
    - They always overlap
    - They contain exactly the same number of points
-1. What does `n_init=10` do in `KMeans(n_clusters=3, random_state=42, n_init=10)`?
+1. What does `n_init=10` do in `KMeans(n_clusters=3, random_state=42, n_init=10)`? {ml11-kmeans-q019}
    - Runs the algorithm 10 times with different starting centroids and keeps the best result
    - Creates 10 clusters
    - Limits the algorithm to 10 rows
    - Tests values of K from 1 to 10
-1. In the iris example, we compare clusters to the actual species. Why is this not usually done with real-world clustering problems?
+1. In the iris example, we compare clusters to the actual species. Why is this not usually done with real-world clustering problems? {ml11-kmeans-q020}
    - Real-world clustering problems have no known outcome; the aim is to find natural groupings
    - The comparison only works with exactly three clusters
    - A confusion matrix cannot be built from cluster labels
    - Species labels are needed to run K-Means
-1. Does cluster number 0 have to match the first species in the dataset?
+1. Does cluster number 0 have to match the first species in the dataset? {ml11-kmeans-q021}
    - No, cluster numbers are arbitrary labels; in our results cluster 1 is the one that is all setosa
    - Yes, clusters are numbered in the same order as the species
    - Yes, but only when the features are scaled

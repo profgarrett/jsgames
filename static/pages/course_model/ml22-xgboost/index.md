@@ -691,132 +691,132 @@ Row 3 is the one mistake shown here, and the probabilities explain it: 0.49 for 
 
 ## Practice Questions
 
-1. How does XGBoost build its model?
+1. How does XGBoost build its model? {ml22-xgboost-q001}
    - It adds many small trees one at a time, each correcting the errors left by the trees before it
    - It grows one very deep tree until every leaf is pure
    - It fits a straight line through the data
    - It groups similar rows together without using an outcome
-1. In boosting, what is each new tree trained to predict?
+1. In boosting, what is each new tree trained to predict? {ml22-xgboost-q002}
    - The errors left by the current prediction
    - The original outcome, starting over from scratch
    - A random sample of the outcome
    - The cluster each row belongs to
-1. What prediction does XGBoost start with before any tree is added to a regression?
+1. What prediction does XGBoost start with before any tree is added to a regression? {ml22-xgboost-q003}
    - The average of the outcome in the training rows
    - Zero for every row
    - The outcome of the first row
    - A random number for each row
-1. A car's actual mpg is 30 and the current prediction is 22. What error will the next tree try to predict for this car?
+1. A car's actual mpg is 30 and the current prediction is 22. What error will the next tree try to predict for this car? {ml22-xgboost-q004}
    - +8, because 30 - 22
    - -8
    - 52
    - 22
-1. The current prediction for a car is 22. The new tree's leaf says +6, and the learning rate is 0.5. What is the new prediction?
+1. The current prediction for a car is 22. The new tree's leaf says +6, and the learning rate is 0.5. What is the new prediction? {ml22-xgboost-q005}
    - 25, because 22 + 0.5 × 6
    - 28
    - 22.5
    - 19
-1. The current prediction is 20, the new tree says +4, and `learning_rate=0.1`. What is the new prediction?
+1. The current prediction is 20, the new tree says +4, and `learning_rate=0.1`. What is the new prediction? {ml22-xgboost-q006}
    - 20.4
    - 24
    - 20.04
    - 16
-1. What does `learning_rate` control?
+1. What does `learning_rate` control? {ml22-xgboost-q007}
    - The fraction of each tree's correction that is added to the prediction
    - The number of trees in the model
    - The share of rows used for testing
    - How many levels of splits each tree may have
-1. You lower the learning rate from 0.3 to 0.05. What usually has to change?
+1. You lower the learning rate from 0.3 to 0.05. What usually has to change? {ml22-xgboost-q008}
    - The model needs more trees, because each one moves the prediction less
    - The model needs fewer trees, because each one now does more of the work
    - The numeric features must be scaled before the model is fit
    - The test set must be made larger to make up for it
-1. What does `n_estimators` set?
+1. What does `n_estimators` set? {ml22-xgboost-q009}
    - The number of trees
    - The depth of each tree
    - The number of features
    - The number of validation rows
-1. How is a random forest different from XGBoost?
+1. How is a random forest different from XGBoost? {ml22-xgboost-q010}
    - Its trees are built separately on random samples of rows and averaged; XGBoost's trees are built in sequence, each on the errors left so far
    - It grows a single very deep tree; XGBoost grows many small trees and keeps only the best one
    - It can only predict categories; XGBoost can only predict numbers
    - It needs scaled features because it averages its trees; XGBoost does not
-1. Why does boosting usually work well with small trees?
+1. Why does boosting usually work well with small trees? {ml22-xgboost-q011}
    - Each tree only has to make a small correction, and many small corrections add up
    - Small trees are the only kind that can use numeric features
    - Small trees never make errors
    - Large trees cannot be combined
-1. What are the validation rows used for in this lesson?
+1. What are the validation rows used for in this lesson? {ml22-xgboost-q012}
    - Checking the model while it trains and choosing settings, so the test rows stay untouched
    - Fitting the trees, in place of the training rows
    - Reporting the final score once the model is finished
    - Filling in rows where the outcome is missing
-1. Why should you not use the test rows to choose the number of trees?
+1. Why should you not use the test rows to choose the number of trees? {ml22-xgboost-q013}
    - The test score would no longer be an honest estimate of how the model does on new data
    - The test set is too large to be scored more than once
    - XGBoost cannot make predictions for rows it was not trained on
    - It would make the model take much longer to fit
-1. What does `early_stopping_rounds=20` do?
+1. What does `early_stopping_rounds=20` do? {ml22-xgboost-q014}
    - Stops adding trees once the validation error has not improved for 20 trees in a row
    - Limits the model to a total of 20 trees, however well it is doing
    - Holds back 20 of the training rows to use as validation rows
    - Stops training 20 trees after the training error reaches zero
-1. With the default settings, the training RMSE kept falling to 0.15 while the validation RMSE was lowest at 7 trees and then rose. What does this show?
+1. With the default settings, the training RMSE kept falling to 0.15 while the validation RMSE was lowest at 7 trees and then rose. What does this show? {ml22-xgboost-q015}
    - Overfitting: the later trees memorized the training rows without improving predictions for new rows
    - Underfitting: the model needed many more trees to learn the pattern
    - The validation set was too large for the model to score well on it
    - The learning rate was too small for the model to make progress
-1. `best_iteration` is 59. How many trees does that model use?
+1. `best_iteration` is 59. How many trees does that model use? {ml22-xgboost-q016}
    - 60, because the count starts at 0
    - 59
    - 58
    - 118
-1. A model has a training R² of 1.000 and a test R² of 0.737. What is the best reading of this?
+1. A model has a training R² of 1.000 and a test R² of 0.737. What is the best reading of this? {ml22-xgboost-q017}
    - It has memorized the training rows, so only the test score tells you how it will do on new data
    - It will predict new data almost perfectly, because the training score is the one that matters
    - The test rows must contain errors, since the training score is perfect
    - It is underfit and needs more trees to close the gap
-1. What does `GridSearchCV` do?
+1. What does `GridSearchCV` do? {ml22-xgboost-q018}
    - Tries every combination of the listed settings and scores each one with cross-validation
    - Removes the features with the lowest importance and fits the model again
    - Splits the data into training, validation and test rows
    - Plots every tree in the model so that their splits can be compared
-1. A grid has 4 values of `n_estimators`, 3 of `learning_rate`, and 4 of `max_depth`, and uses `cv=5`. How many models are fit during the search?
+1. A grid has 4 values of `n_estimators`, 3 of `learning_rate`, and 4 of `max_depth`, and uses `cv=5`. How many models are fit during the search? {ml22-xgboost-q019}
    - 240, because 48 combinations × 5 folds
    - 48
    - 55
    - 11
-1. Do you need to scale numeric features before using XGBoost?
+1. Do you need to scale numeric features before using XGBoost? {ml22-xgboost-q020}
    - No, it is built from trees, and each split only compares one feature to a cutoff
    - Yes, because boosting measures the distance between rows
    - Yes, but only when it is predicting a category
    - Only when the learning rate is below 0.1
-1. Why do we use `LabelEncoder` before fitting `XGBClassifier` on the car origins?
+1. Why do we use `LabelEncoder` before fitting `XGBClassifier` on the car origins? {ml22-xgboost-q021}
    - XGBoost needs the classes as the numbers 0, 1, 2 rather than as text
    - To scale the features
    - To one-hot encode the predictors
    - To split the data into training and test rows
-1. A classifier's `predict_proba` gives a car 0.49 for europe, 0.12 for japan, and 0.39 for usa. What does it predict, and how confident is it?
+1. A classifier's `predict_proba` gives a car 0.49 for europe, 0.12 for japan, and 0.39 for usa. What does it predict, and how confident is it? {ml22-xgboost-q022}
    - europe, but it is not confident because usa is close behind
    - usa, with high confidence
    - europe, with near certainty
    - japan, because it has the lowest probability
-1. What does feature importance tell you about an XGBoost model?
+1. What does feature importance tell you about an XGBoost model? {ml22-xgboost-q023}
    - Which features did the most to reduce error across all of the trees
    - Whether each feature raises or lowers the prediction
    - The p-value of each feature
    - The exact rule used for each prediction
-1. Why is XGBoost considered a blackbox model?
+1. Why is XGBoost considered a blackbox model? {ml22-xgboost-q024}
    - A prediction is the sum of hundreds of trees, which cannot be read the way one small tree can
    - The library's code is secret, so nobody can see how it works
    - It ignores the features and predicts from the outcome alone
    - Its predictions cannot be scored on a test set
-1. In the mpg comparison, which conclusion is best supported?
+1. In the mpg comparison, which conclusion is best supported? {ml22-xgboost-q025}
    - The models built from many trees clearly beat the single tree, but they were too close to each other to rank
    - XGBoost with tuned settings was far better than every other model
    - The single tree was the most accurate model
    - Linear regression beat the random forest
-1. When might a simpler model be a better choice than XGBoost?
+1. When might a simpler model be a better choice than XGBoost? {ml22-xgboost-q026}
    - When the dataset is small or noisy, or when you must be able to explain how each prediction was made
    - When the dataset has more than 10,000 rows, because XGBoost cannot handle that many
    - When the outcome is a number instead of a category

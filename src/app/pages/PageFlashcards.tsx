@@ -1,56 +1,13 @@
 import React, { ReactElement, useEffect, useRef, useState } from 'react';
 import { Button, ButtonGroup } from 'react-bootstrap';
 
-export interface IFlashcard {
-	term: string;
-	definition: string;
-}
+import { extractFlashcards, IFlashcard } from '../../shared/courseContent';
 
-/*
-	Extract term/definition flashcards from a markdown string.
+// The parser lives in src/shared so the server's study index reads terms
+// exactly the way the flashcards do. Re-exported so existing imports keep working.
+export { extractFlashcards };
+export type { IFlashcard };
 
-	Terms are "marked" using the bold-bullet convention already used throughout
-	the course content, e.g.
-
-		- **Primary Key**: A unique identifier for each record in a table.
-
-	The leading list marker may be `-`, `*`, or `+`, and the separator between
-	the bold term and its definition may be `:` or `-`. Inline bold markers
-	inside the definition are stripped so cards read cleanly.
-*/
-export const extractFlashcards = (markdown: string): IFlashcard[] => {
-	if (!markdown) return [];
-
-	const cards: IFlashcard[] = [];
-	const seen = new Set<string>();
-
-	// Match:  - **Term**: definition
-	//         [indent][marker] [**Term**] [: or -] [definition]
-	const lineRegex = /^\s*[-*+]\s+\*\*([^*]+?)\*\*\s*[:\-–—]\s+(.+?)\s*$/;
-
-	for (const rawLine of markdown.split(/\r?\n/)) {
-		const match = rawLine.match(lineRegex);
-		if (!match) continue;
-
-		const term = match[1].trim();
-		// Strip any leftover markdown emphasis / inline code from the definition.
-		const definition = match[2]
-			.replace(/\*\*([^*]+)\*\*/g, '$1')
-			.replace(/(?<!\*)\*(?!\*)([^*]+)\*(?!\*)/g, '$1')
-			.replace(/`([^`]+)`/g, '$1')
-			.trim();
-
-		if (!term || !definition) continue;
-
-		const key = term.toLowerCase();
-		if (seen.has(key)) continue; // skip duplicate terms
-		seen.add(key);
-
-		cards.push({ term, definition });
-	}
-
-	return cards;
-};
 
 /*
 	Heading used when a page does not already carry a Key Terms section of its

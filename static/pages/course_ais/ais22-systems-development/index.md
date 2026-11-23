@@ -145,62 +145,62 @@ Systems analysis is the first phase of the SDLC. It has five steps and ends with
 
 ## Practice Questions
 
-1. What are the five phases of the SDLC, in order?
+1. What are the five phases of the SDLC, in order? {ais22-systems-development-q001}
    - Systems analysis, conceptual design, physical design, implementation and conversion, operations and maintenance
    - Conceptual design, systems analysis, physical design, operations and maintenance, implementation
    - Planning, coding, testing, conversion, review
    - Feasibility, design, programming, training, go-live
-1. In which SDLC phase do we decide whether a project is feasible and determine requirements?
+1. In which SDLC phase do we decide whether a project is feasible and determine requirements? {ais22-systems-development-q002}
    - Systems analysis
    - Conceptual design
    - Physical design
    - Operations and maintenance
-1. Who writes and tests programs according to specifications?
+1. Who writes and tests programs according to specifications? {ais22-systems-development-q003}
    - Computer programmers
    - Systems analysts
    - The IS steering committee
    - Users
-1. Which group is executive-level and sets priorities across all IS projects?
+1. Which group is executive-level and sets priorities across all IS projects? {ais22-systems-development-q004}
    - Information systems steering committee
    - Project development team
    - Systems analysts
    - Computer programmers
-1. A manager wants to show project activities and how far along each one is on a timeline. What should she use?
+1. A manager wants to show project activities and how far along each one is on a timeline. What should she use? {ais22-systems-development-q005}
    - Gantt chart
    - Flowchart
    - Point-scoring evaluation
    - Systems survey
-1. What is the critical path?
+1. What is the critical path? {ais22-systems-development-q006}
    - The longest sequence of dependent activities; a delay on it delays the project
    - The shortest route to project completion
    - The list of activities with the highest cost
    - The path data follows through the system
-1. "Can we build this with the technology we have?" Which type of feasibility is this?
+1. "Can we build this with the technology we have?" Which type of feasibility is this? {ais22-systems-development-q007}
    - Technical
    - Economic
    - Operational
    - Legal
-1. "Will employees actually use the new system?" Which type of feasibility is this?
+1. "Will employees actually use the new system?" Which type of feasibility is this? {ais22-systems-development-q008}
    - Operational
    - Technical
    - Scheduling
    - Economic
-1. A company is replacing its payroll system. When should the payroll clerks be involved?
+1. A company is replacing its payroll system. When should the payroll clerks be involved? {ais22-systems-development-q009}
    - In all phases, to improve the design and increase acceptance
    - Only during training
    - Only after the system goes live
    - Never, since they are not in IT
-1. Which person would be most valuable on a project team replacing the warehouse inventory system?
+1. Which person would be most valuable on a project team replacing the warehouse inventory system? {ais22-systems-development-q010}
    - The warehouse supervisor, who knows the current process well, even though she is busy
    - A summer intern who is good with IT but new to the company
    - A recent hire in marketing with spare time
    - An outside consultant with no industry experience
-1. Which is the best way to reduce employee resistance to a new system?
+1. Which is the best way to reduce employee resistance to a new system? {ais22-systems-development-q011}
    - Involve users on the project team and communicate openly and regularly
    - Keep the project secret until it is finished
    - Introduce as many changes as possible at once
    - Promise the system will solve every problem
-1. What happens during the systems survey?
+1. What happens during the systems survey? {ais22-systems-development-q012}
    - The team studies the current system in depth through interviews, observation, and documentation
    - The team writes the program code
    - The team converts data to the new system

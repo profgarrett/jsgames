@@ -162,62 +162,62 @@ When should you use each?
 
 ## Practice Questions
 
-1. What are the three primary ways to obtain an AIS?
+1. What are the three primary ways to obtain an AIS? {ais23-development-strategies-q001}
    - Purchase, develop in-house, or outsource
    - Rent, lease, or borrow
    - Prototype, agile, or waterfall
    - Analyze, design, or implement
-1. What document is sent to vendors to request bids for a system?
+1. What document is sent to vendors to request bids for a system? {ais23-development-strategies-q002}
    - Request for proposal (RFP)
    - Gantt chart
    - Systems survey report
    - Post-implementation review
-1. A company assigns weights to 12 criteria, scores each vendor, and totals the weighted scores. What is this?
+1. A company assigns weights to 12 criteria, scores each vendor, and totals the weighted scores. What is this? {ais23-development-strategies-q003}
    - Point scoring
    - Requirement costing
    - Benchmark problem
    - Capital budgeting
-1. Which task is the best candidate for buying commercial software?
+1. Which task is the best candidate for buying commercial software? {ais23-development-strategies-q004}
    - Accounts payable, which is common to many companies
    - A delivery-routing algorithm that is the company's competitive advantage
    - An interface connecting two in-house systems
    - Case management for an unusual line of business
-1. Why do many firms prefer an off-the-shelf system over building a custom one?
+1. Why do many firms prefer an off-the-shelf system over building a custom one? {ais23-development-strategies-q005}
    - Custom systems are expensive, slow, and risky; it is usually easier to change the business process
    - Off-the-shelf systems never require customization
    - Custom systems cannot be integrated with other software
    - Off-the-shelf systems provide a unique competitive advantage
-1. What is the main advantage of developing custom software in-house?
+1. What is the main advantage of developing custom software in-house? {ais23-development-strategies-q006}
    - It can provide a significant competitive advantage
    - It is faster than buying software
    - It is cheaper than buying software
    - It requires no ongoing maintenance
-1. Which is a disadvantage of outsourcing?
+1. Which is a disadvantage of outsourcing? {ais23-development-strategies-q007}
    - Loss of control and reduced competitive advantage
    - Lets the company focus on core competencies
    - Access to greater expertise
    - Eliminates peaks and valleys in IT workload
-1. Which best describes business process management (BPM)?
+1. Which best describes business process management (BPM)? {ais23-development-strategies-q008}
    - A continuous approach to improving and optimizing business processes
    - A one-time, radical redesign of a process
    - A method for estimating software cost
    - A type of feasibility analysis
-1. When is prototyping most useful?
+1. When is prototyping most useful? {ais23-development-strategies-q009}
    - When users cannot clearly define their needs
    - When requirements are fully known and stable
    - When no users are available to give feedback
    - When the system must be documented before it is built
-1. Which does agile development value more than traditional development?
+1. Which does agile development value more than traditional development? {ais23-development-strategies-q010}
    - Responding to change
    - Following a plan
    - Contract negotiation
    - Comprehensive documentation
-1. In Scrum, what is a sprint?
+1. In Scrum, what is a sprint? {ais23-development-strategies-q011}
    - A short, fixed period in which the team completes a set of backlog items
    - The final testing phase before go-live
    - A meeting with the steering committee
    - A list of user requirements
-1. Which is a good reason to choose agile over a traditional approach?
+1. Which is a good reason to choose agile over a traditional approach? {ais23-development-strategies-q012}
    - Requirements are uncertain, and the team needs to learn and adjust during the project
    - Requirements are clear and will not change
    - The project must have complete documentation before any code is written

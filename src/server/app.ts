@@ -148,6 +148,9 @@ app.use('/api/quizviews', app_quizviews);
 import { app_quizsessions } from './app_quizsessions';
 app.use('/api/quizsessions', app_quizsessions);
 
+import { app_study } from './app_study';
+app.use('/api/study', app_study);
+
 
 ////////////////////////////////////////////////////////////////////////
 //  Some basic routes.

@@ -294,127 +294,127 @@ Go to [https://playground.tensorflow.org/](https://playground.tensorflow.org/).
 
 ## Practice Questions
 
-1. How does a neural network learn to map inputs to outputs?
+1. How does a neural network learn to map inputs to outputs? {ml20-nn-q001}
    - By adjusting the weights of the connections between neurons as it is shown many examples
    - By following rules that a programmer writes by hand
    - By splitting the data with a series of yes/no questions
    - By grouping similar rows into clusters
-1. What does a single neuron compute?
+1. What does a single neuron compute? {ml20-nn-q002}
    - A weighted sum of its inputs plus a bias, passed through an activation function
    - The average of all the rows in the dataset
    - The distance between two data points
    - The p-value of each input
-1. What are the three kinds of layers in a feedforward network?
+1. What are the three kinds of layers in a feedforward network? {ml20-nn-q003}
    - Input, hidden, and output
    - Training, validation, and test
    - Forward, backward, and loss
    - Sigmoid, softmax, and ReLU
-1. What do the hidden layers do?
+1. What do the hidden layers do? {ml20-nn-q004}
    - Learn intermediate representations between the raw inputs and the final prediction
    - Receive the raw features
    - Produce the final prediction
    - Store the test data
-1. What is the role of an activation function?
+1. What is the role of an activation function? {ml20-nn-q005}
    - It introduces non-linearity, so the network can learn more than straight-line relationships
    - It measures how wrong the prediction is
    - It splits the data into training and test sets
    - It sets the learning rate
-1. A neuron has inputs 2 and 3, weights 0.5 and -1, and a bias of 1. What is its output with a ReLU activation?
+1. A neuron has inputs 2 and 3, weights 0.5 and -1, and a bias of 1. What is its output with a ReLU activation? {ml20-nn-q006}
    - 0, because the weighted sum is -1 and ReLU turns negatives into 0
    - -1
    - 1
    - 5
-1. Which activation function is the most common choice for hidden layers?
+1. Which activation function is the most common choice for hidden layers? {ml20-nn-q007}
    - ReLU
    - Sigmoid
    - Softmax
    - Cross-entropy
-1. Which output activation fits a multi-class problem such as predicting one of three iris species?
+1. Which output activation fits a multi-class problem such as predicting one of three iris species? {ml20-nn-q008}
    - Softmax
    - ReLU
    - Sigmoid
    - None
-1. Which loss function would you choose for a regression problem, such as predicting a house price?
+1. Which loss function would you choose for a regression problem, such as predicting a house price? {ml20-nn-q009}
    - Mean squared error
    - Cross-entropy
    - Softmax
    - Accuracy
-1. What does the loss function measure?
+1. What does the loss function measure? {ml20-nn-q010}
    - How wrong the network's predictions are
    - How many layers the network has
    - How fast the network trains
    - How many rows are in the training set
-1. What is the correct order of the steps in one training cycle?
+1. What is the correct order of the steps in one training cycle? {ml20-nn-q011}
    - Forward pass, loss calculation, backpropagation, weight update
    - Backpropagation, forward pass, weight update, loss calculation
    - Weight update, loss calculation, forward pass, backpropagation
    - Loss calculation, weight update, backpropagation, forward pass
-1. What does backpropagation do?
+1. What does backpropagation do? {ml20-nn-q012}
    - Computes how much each weight contributed to the loss, so the weights can be adjusted
    - Sends the test data backward through the network to make predictions
    - Removes neurons that are not being used
    - Scales the inputs to zero mean and unit variance
-1. What does the optimizer do?
+1. What does the optimizer do? {ml20-nn-q013}
    - Adjusts the weights to reduce the loss
    - Calculates the accuracy on the test set
    - Chooses the number of hidden layers
    - Converts the data into tensors
-1. What is an epoch?
+1. What is an epoch? {ml20-nn-q014}
    - One full pass over the training data
    - A single neuron's output
    - The number of hidden layers
    - The size of the test set
-1. What does the learning rate control?
+1. What does the learning rate control? {ml20-nn-q015}
    - How large a step the optimizer takes each time it updates the weights
    - How many rows are in each batch
    - How many neurons are in the hidden layers
    - How much of the data is held out for testing
-1. In our iris network, the first layer is `nn.Linear(4, 16)`. What do the 4 and the 16 mean?
+1. In our iris network, the first layer is `nn.Linear(4, 16)`. What do the 4 and the 16 mean? {ml20-nn-q016}
    - 4 input features feeding into 16 hidden neurons
    - 4 hidden layers with 16 epochs each
    - 4 classes and 16 rows
    - A learning rate of 4 and a batch size of 16
-1. How many weights and biases does `nn.Linear(4, 16)` have?
+1. How many weights and biases does `nn.Linear(4, 16)` have? {ml20-nn-q017}
    - 80: 4 × 16 weights plus 16 biases
    - 20
    - 64
    - 16
-1. Why does the last layer of our iris network have 3 outputs?
+1. Why does the last layer of our iris network have 3 outputs? {ml20-nn-q018}
    - There are 3 species to choose between, with one output per class
    - There are 3 hidden layers
    - The data has 3 features
    - The network trains for 3 epochs
-1. Why do we normalize the inputs before training a neural network?
+1. Why do we normalize the inputs before training a neural network? {ml20-nn-q019}
    - Neural networks are sensitive to the scale of their inputs
    - It increases the number of rows
    - It removes the need for an activation function
    - It converts the classes into numbers
-1. Training loss keeps dropping, but validation loss starts to rise. What is happening?
+1. Training loss keeps dropping, but validation loss starts to rise. What is happening? {ml20-nn-q020}
    - Overfitting: the network is memorizing the training data
    - Underfitting: the network is too simple
    - The learning rate is zero
    - The data was not normalized
-1. Which is a remedy for overfitting?
+1. Which is a remedy for overfitting? {ml20-nn-q021}
    - Add dropout or reduce the size of the model
    - Add more hidden layers and neurons
    - Train for many more epochs
    - Tune the hyperparameters on the test set
-1. A network performs poorly on both the training data and the test data. What is the likely problem, and a remedy?
+1. A network performs poorly on both the training data and the test data. What is the likely problem, and a remedy? {ml20-nn-q022}
    - Underfitting; make the model larger or train it for longer
    - Overfitting; add dropout
    - Data leakage; remove the test set
    - Too many epochs; stop training earlier
-1. Why should you tune hyperparameters on a validation set rather than the test set?
+1. Why should you tune hyperparameters on a validation set rather than the test set? {ml20-nn-q023}
    - So the test set stays untouched and gives an honest measure of performance on new data
    - Because the validation set is always larger
    - Because the test set cannot be used with PyTorch
    - So the model trains faster
-1. Compared with logistic regression or a small decision tree, what is a major downside of a neural network?
+1. Compared with logistic regression or a small decision tree, what is a major downside of a neural network? {ml20-nn-q024}
    - It is a blackbox: its weights are hard to interpret
    - It cannot handle more than two classes
    - It cannot be used with numeric data
    - It always has lower accuracy
-1. For which kind of data do neural networks shine?
+1. For which kind of data do neural networks shine? {ml20-nn-q025}
    - Large datasets with complex structure, such as images, text, and audio
    - Small tabular datasets with a few hundred rows
    - Datasets with no numeric columns

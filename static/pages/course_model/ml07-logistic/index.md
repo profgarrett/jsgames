@@ -186,67 +186,67 @@ plt.show()
 
 ## Practice Questions
 
-1. What kind of output variable is logistic regression used to predict?
+1. What kind of output variable is logistic regression used to predict? {ml07-logistic-q001}
    - A binary outcome coded as 0 or 1
    - A continuous number, such as profit
    - A cluster label with no known answer
    - A count of missing values
-1. What does a logistic regression model estimate for each row?
+1. What does a logistic regression model estimate for each row? {ml07-logistic-q002}
    - The probability that the row belongs to the 1 class
    - The exact dollar value of the output
    - The residual from a straight line
    - The number of inputs to keep
-1. What shape does logistic regression fit to the data?
+1. What shape does logistic regression fit to the data? {ml07-logistic-q003}
    - An S-shaped (sigmoid) curve that stays between 0 and 1
    - A straight line with no upper or lower limit
    - A U-shaped curve
    - A series of flat steps
-1. Why is OLS a poor fit for a 0/1 outcome?
+1. Why is OLS a poor fit for a 0/1 outcome? {ml07-logistic-q004}
    - Its straight line can predict values below 0 or above 1, which are impossible probabilities
    - OLS cannot be calculated when the output is 0 or 1
    - OLS always produces an R² of zero for binary outcomes
    - OLS ignores the intercept for binary outcomes
-1. Our OLS model has a const of 1.0082 and an `office_size` coefficient of -0.1303. What does it predict for an office size of 9?
+1. Our OLS model has a const of 1.0082 and an `office_size` coefficient of -0.1303. What does it predict for an office size of 9? {ml07-logistic-q005}
    - About -0.16, an impossible negative probability
    - About 0.16
    - About 1.17
    - Exactly 0
-1. What is the major advantage of logistic regression over linear regression for a 0/1 outcome?
+1. What is the major advantage of logistic regression over linear regression for a 0/1 outcome? {ml07-logistic-q006}
    - It draws a steeper curve between the two classes that better fits an outcome that is either 0 or 1
    - Its coefficients are easier to interpret
    - It never needs an intercept
    - It always has a higher R²
-1. What is the major downside of logistic regression compared with linear regression?
+1. What is the major downside of logistic regression compared with linear regression? {ml07-logistic-q007}
    - It is less interpretable, because coefficients are in log-odds
    - It cannot use more than one input
    - It cannot produce p-values
    - It only works with very large datasets
-1. Which statsmodels call fits a logistic regression?
+1. Which statsmodels call fits a logistic regression? {ml07-logistic-q008}
    - `sm.Logit(y, X).fit()`
    - `sm.OLS(y, X).fit()`
    - `sm.add_constant(X)`
    - `df.corr()`
-1. What does a coefficient in logistic regression represent?
+1. What does a coefficient in logistic regression represent? {ml07-logistic-q009}
    - The change in the log-odds of the outcome for a one-unit increase in the input, holding other inputs constant
    - The change in the probability of the outcome for a one-unit increase in the input
    - The proportion of variance explained by the input
    - The predicted probability when the input is zero
-1. What does a negative coefficient mean in logistic regression?
+1. What does a negative coefficient mean in logistic regression? {ml07-logistic-q010}
    - As that input increases, the probability of the outcome being 1 goes down
    - The input is not statistically significant
    - The predicted probability is negative
    - The model failed to converge
-1. Which measure of overall fit replaces adjusted R² in logistic regression?
+1. Which measure of overall fit replaces adjusted R² in logistic regression? {ml07-logistic-q011}
    - Pseudo R², such as McFadden's R²
    - RMSE
    - The correlation coefficient
    - The F-statistic
-1. In our model with only 10 rows, `office_size` has a p-value of 0.161. What should you conclude?
+1. In our model with only 10 rows, `office_size` has a p-value of 0.161. What should you conclude? {ml07-logistic-q012}
    - It is not significant at 0.05; with so little data we cannot be confident in the effect
    - Office size has been proven to have no effect on closing
    - There is a 16.1% chance that an office closes
    - The coefficient must be positive
-1. Which task is the best fit for logistic regression?
+1. Which task is the best fit for logistic regression? {ml07-logistic-q013}
    - Predicting whether a customer will cancel their subscription
    - Predicting the sale price of a house
    - Predicting next month's total sales

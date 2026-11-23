@@ -237,97 +237,97 @@ The person who approves invoices for payment (accounts payable) should not also 
 
 ## Practice Questions
 
-1. What are the four activities of the expenditure cycle, in order?
+1. What are the four activities of the expenditure cycle, in order? {ais15-expenditure-cycle-q001}
    - Order, receive, approve supplier invoice, pay
    - Receive, order, pay, approve supplier invoice
    - Sales order entry, shipping, billing, cash collections
    - Order, approve supplier invoice, receive, pay
-1. Receiving in the expenditure cycle is the mirror image of which revenue cycle activity?
+1. Receiving in the expenditure cycle is the mirror image of which revenue cycle activity? {ais15-expenditure-cycle-q002}
    - Shipping
    - Billing
    - Sales order entry
    - Cash collections
-1. The buyer sends a purchase order. How does the seller record it?
+1. The buyer sends a purchase order. How does the seller record it? {ais15-expenditure-cycle-q003}
    - As a sales order
    - As a receiving report
    - As a debit memo
    - As a voucher package
-1. Which inventory approach buys and produces goods only in response to actual sales?
+1. Which inventory approach buys and produces goods only in response to actual sales? {ais15-expenditure-cycle-q004}
    - Just-in-time (JIT)
    - Materials requirements planning (MRP)
    - Economic order quantity (EOQ)
    - Blanket purchase order
-1. Which inventory approach schedules purchases based on forecasted sales?
+1. Which inventory approach schedules purchases based on forecasted sales? {ais15-expenditure-cycle-q005}
    - Materials requirements planning (MRP)
    - Just-in-time (JIT)
    - Imprest fund
    - Evaluated receipt settlement (ERS)
-1. A production supervisor asks purchasing to buy more steel. Which document does she prepare?
+1. A production supervisor asks purchasing to buy more steel. Which document does she prepare? {ais15-expenditure-cycle-q006}
    - Purchase requisition
    - Purchase order
    - Receiving report
    - Disbursement voucher
-1. Which document formally asks a supplier to deliver goods at a set price, and becomes a contract once accepted?
+1. Which document formally asks a supplier to deliver goods at a set price, and becomes a contract once accepted? {ais15-expenditure-cycle-q007}
    - Purchase order
    - Purchase requisition
    - Sales quote
    - Receiving report
-1. A purchasing agent accepts expensive gifts from a supplier and keeps ordering from them. What is this threat?
+1. A purchasing agent accepts expensive gifts from a supplier and keeps ordering from them. What is this threat? {ais15-expenditure-cycle-q008}
    - Kickbacks
    - Lapping
    - Evaluated receipt settlement
    - Stockouts
-1. Which control is most likely to uncover a kickback scheme?
+1. Which control is most likely to uncover a kickback scheme? {ais15-expenditure-cycle-q009}
    - Job rotation and mandatory vacations for purchasing agents
    - Check protection machines
    - Bar codes on the receiving dock
    - Filing invoices by due date
-1. Why are receiving clerks often not told the quantity ordered?
+1. Why are receiving clerks often not told the quantity ordered? {ais15-expenditure-cycle-q010}
    - So they actually count the goods instead of copying the ordered amount
    - Because the quantity ordered is confidential
    - So they can reject all partial shipments
    - Because receiving prepares the purchase order
-1. A truck arrives with goods, but there is no purchase order for them. What should receiving do?
+1. A truck arrives with goods, but there is no purchase order for them. What should receiving do? {ais15-expenditure-cycle-q011}
    - Refuse the delivery
    - Accept the goods and create a purchase order afterward
    - Accept the goods and pay the driver
    - Accept the goods and record a back order
-1. Goods arrive damaged and are returned to the supplier. Which document records the reduction in the amount owed?
+1. Goods arrive damaged and are returned to the supplier. Which document records the reduction in the amount owed? {ais15-expenditure-cycle-q012}
    - Debit memo
    - Credit memo
    - Receiving report
    - Purchase requisition
-1. Which documents are compared in a three-way match?
+1. Which documents are compared in a three-way match? {ais15-expenditure-cycle-q013}
    - Purchase order, receiving report, and supplier invoice
    - Purchase requisition, sales quote, and purchase order
    - Sales order, picking ticket, and bill of lading
    - Check, remittance advice, and bank statement
-1. The purchase order is for 50 cases at $30 each. The receiving report shows 45 cases. The invoice bills for 50 cases. How much does the company owe?
+1. The purchase order is for 50 cases at $30 each. The receiving report shows 45 cases. The invoice bills for 50 cases. How much does the company owe? {ais15-expenditure-cycle-q014}
    - $1,350
    - $1,500
    - $150
    - $0
-1. Which approach eliminates supplier invoices by paying based on the purchase order and receiving report?
+1. Which approach eliminates supplier invoices by paying based on the purchase order and receiving report? {ais15-expenditure-cycle-q015}
    - Evaluated receipt settlement (ERS)
    - Voucher system
    - Nonvoucher system
    - Blanket purchase order
-1. Why should access to the supplier master file be restricted?
+1. Why should access to the supplier master file be restricted? {ais15-expenditure-cycle-q016}
    - Someone could add a fake supplier and approve payments to it
    - So suppliers cannot see each other's prices
    - It speeds up the three-way match
    - It is required to take early payment discounts
-1. Which control best prevents paying the same invoice twice?
+1. Which control best prevents paying the same invoice twice? {ais15-expenditure-cycle-q017}
    - Pay only original invoices, and cancel supporting documents once paid
    - Use a blanket purchase order
    - Use check protection machines
    - Prepare a cash flow budget
-1. Terms are 2/10, net 30 on a $10,000 invoice. How much is due if it is paid within 10 days?
+1. Terms are 2/10, net 30 on a $10,000 invoice. How much is due if it is paid within 10 days? {ais15-expenditure-cycle-q018}
    - $9,800
    - $10,000
    - $8,000
    - $9,980
-1. A petty cash fund is set at $200. The vouchers in the box total $145. How much cash should be in the box?
+1. A petty cash fund is set at $200. The vouchers in the box total $145. How much cash should be in the box? {ais15-expenditure-cycle-q019}
    - $55
    - $145
    - $200

@@ -120,57 +120,57 @@ Three technologies show up throughout the textbook:
 
 ## Practice Questions
 
-1. Which best describes an accounting information system?
+1. Which best describes an accounting information system? {ais01-overview-q001}
    - People, procedures, data, software, IT, and controls that turn data into information for decisions
    - The accounting software a company buys, such as QuickBooks
    - The general ledger and financial statements
    - The IT department of an organization
-1. Which is an example of information rather than data?
+1. Which is an example of information rather than data? {ais01-overview-q002}
    - Sales at the Morgantown store fell 8% this quarter
    - A $12 sale on September 4th
    - Customer number 19283
    - A scanned barcode
-1. Which is NOT one of the three functions of an AIS?
+1. Which is NOT one of the three functions of an AIS? {ais01-overview-q003}
    - Set the organization's strategy
    - Collect and store data about activities
    - Transform data into information for decisions
    - Provide controls to safeguard assets and data
-1. A grocery store customer buys food at the register. Which transaction cycle is this?
+1. A grocery store customer buys food at the register. Which transaction cycle is this? {ais01-overview-q004}
    - Revenue
    - Expenditure
    - Production
    - Financing
-1. A coffee shop buys beans from its supplier. Which transaction cycle is this?
+1. A coffee shop buys beans from its supplier. Which transaction cycle is this? {ais01-overview-q005}
    - Expenditure
    - Revenue
    - Production
    - Human resources / payroll
-1. A company pays interest on a bank loan. Which transaction cycle is this?
+1. A company pays interest on a bank loan. Which transaction cycle is this? {ais01-overview-q006}
    - Financing
    - Expenditure
    - Revenue
    - Human resources / payroll
-1. Which describes the give–get exchange for the production cycle?
+1. Which describes the give–get exchange for the production cycle? {ais01-overview-q007}
    - Give labor and raw materials, get finished goods
    - Give cash, get labor
    - Give goods, get cash
    - Give cash, get cash
-1. A tax firm has two accountants who prepare client returns and one who runs the firm's payroll. How would you classify their work in the value chain?
+1. A tax firm has two accountants who prepare client returns and one who runs the firm's payroll. How would you classify their work in the value chain? {ais01-overview-q008}
    - The two preparers are primary; the payroll accountant is support
    - All three are primary
    - All three are support
    - The two preparers are support; the payroll accountant is primary
-1. Which is a support activity in the value chain?
+1. Which is a support activity in the value chain? {ais01-overview-q009}
    - Human resources
    - Outbound logistics
    - Marketing and sales
    - Service
-1. What is the relationship between an AIS and corporate strategy?
+1. What is the relationship between an AIS and corporate strategy? {ais01-overview-q010}
    - Strategy drives the AIS, and the AIS can limit which strategies are possible
    - The AIS has no effect on strategy
    - Strategy is set first, and the AIS always adapts to it
    - The AIS sets strategy, and management follows it
-1. What was a key lesson from Southwest Airlines' 2022 holiday meltdown?
+1. What was a key lesson from Southwest Airlines' 2022 holiday meltdown? {ais01-overview-q011}
    - Treating IT only as a cost to minimize can lead to severe operational failures
    - Weather is the main cause of IT failures
    - Airlines should outsource all IT

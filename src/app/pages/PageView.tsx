@@ -29,6 +29,7 @@ import { CustomPre, CustomCode } from './PageCodeBlock';
 import LiveQuizInstructor from './LiveQuizInstructor';
 import LiveQuizHistory from './LiveQuizHistory';
 import { getUserFromBrowser } from './../components/Authentication';
+import { chapterFromSlug, sessionUrl } from './../study/studyFormat';
 import './pageview_toc_style.css'; // Import the CSS file for TOC styling
 import './book_theme.css'; // Book layout and typography; loaded after, so it wins ties
 import { AnchorHTMLAttributes, ImgHTMLAttributes } from 'react';
@@ -634,8 +635,27 @@ function PageView({ page }: IPageViewProps): ReactElement {
 	// Practice and admin tools sit under the chapter title. In the practice,
 	// results, live and history modes there is no title, so they move to the
 	// top of the column, where "Back to reading" is easy to find.
+	// Scored study levels for a course chapter (src/app/study/): these move the
+	// student's review schedule and show on their dashboard. Optional, never locked.
+	const studyChapter = chapterFromSlug(page?.slug ?? '');
+	const studyLinks = studyChapter && mode === 'read' ? (
+		<>
+			{ flashcards.length > 0 ? (
+				<Link className='book-button' to={sessionUrl(studyChapter.course, 'level1', studyChapter.folder)}>
+					Level 1: Definitions
+				</Link>
+			) : null }
+			{ quizQuestions.length > 0 ? (
+				<Link className='book-button' to={sessionUrl(studyChapter.course, 'level2', studyChapter.folder)}>
+					Level 2: Multiple choice
+				</Link>
+			) : null }
+		</>
+	) : null;
+
 	const practiceButtons = showPracticeButton ? (
 		<div className='book-actions'>
+			{ studyLinks }
 			<button
 				type='button'
 				className={`book-button${mode === 'practice' ? ' is-active' : ''}`}

@@ -43,6 +43,12 @@ if [ "$PAGES_ONLY" = true ] && [ ! -d build/public/static ]; then
 	exit 1
 fi
 
+# Stop before anything is built if a practice question is missing its study code.
+# Every question's history in the study system (answer log, review schedule) is keyed
+# by the {code} at the end of its line; see scripts/check-question-codes.cjs.
+# Add missing codes with: node scripts/stamp-question-codes.cjs
+node scripts/check-question-codes.cjs
+
 if [ "$PAGES_ONLY" = false ]; then
 	# Setup build folder structure
 	rm -rf build
@@ -60,6 +66,10 @@ fi
 # Convert ipython notebooks to markdown pages. This is a separate script because it has 
 # its own dependencies and is a bit more complex than the rest of the build.
 ./scripts/build-notebook-pages.sh --clean --quiet
+
+# Check again: the notebook conversion above regenerates index.md from index.ipynb,
+# so a question added to a notebook without a code only shows up now.
+node scripts/check-question-codes.cjs
 
 # Check file permissions BEFORE the copy. In the past, some files were included w/o read
 # permissions, which caused a 403 error. This has to run first: cp carries the source

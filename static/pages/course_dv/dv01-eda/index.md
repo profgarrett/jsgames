@@ -114,145 +114,145 @@ Source: Inthefallofasparrow.
 
 ## Practice Questions
 
-1. Who first introduced Exploratory Data Analysis?
+1. Who first introduced Exploratory Data Analysis? {dv01-eda-q001}
    - John Tukey
    - Frank Anscombe
    - Edward Tufte
    - Ronald Fisher
 
-1. What is the primary goal of EDA?
+1. What is the primary goal of EDA? {dv01-eda-q002}
    - To learn about a dataset and generate questions about it
    - To confirm or reject a stated hypothesis
    - To build a model that predicts future outcomes
    - To estimate how confident we can be that a pattern is real
 
-1. Which best describes the difference between EDA and CDA?
+1. Which best describes the difference between EDA and CDA? {dv01-eda-q003}
    - EDA explores data to find patterns; CDA tests a hypothesis
    - EDA uses larger datasets; CDA uses smaller datasets
    - EDA is used in business; CDA is used in accounting
    - EDA requires software; CDA can be done by hand
 
-1. CDA is often focused on:
+1. CDA is often focused on: {dv01-eda-q004}
    - Making inferences about a population from a sample
    - Cleaning and reshaping messy datasets
    - Producing infographics for a general audience
    - Predicting outcomes for individual customers
 
-1. Which statement about ML/AI is correct?
+1. Which statement about ML/AI is correct? {dv01-eda-q005}
    - ML/AI practitioners still begin with EDA to understand their data
    - ML/AI has replaced the need for EDA
    - ML/AI works only with small, clean datasets
    - ML/AI is another name for confirmatory data analysis
 
-1. What is the correct order of the EDA process?
+1. What is the correct order of the EDA process? {dv01-eda-q006}
    - Examine data, visualize each variable, look for correlations, tell a story
    - Visualize variables, examine data, tell a story, look for correlations
    - Tell a story, examine data, visualize variables, look for correlations
    - Look for correlations, examine data, visualize variables, tell a story
 
-1. Identifying where a dataset came from and how it was collected is called:
+1. Identifying where a dataset came from and how it was collected is called: {dv01-eda-q007}
    - Data provenance
    - Data cleaning
    - Data structure
    - Data coding
 
-1. How should a good analyst work through the four EDA steps?
+1. How should a good analyst work through the four EDA steps? {dv01-eda-q008}
    - Iterating through the steps multiple times
    - Once, in order, without revisiting earlier steps
    - Starting with step 4 and working backward
    - Choosing only the steps relevant to the final report
 
-1. Which of the following is a discrete variable?
+1. Which of the following is a discrete variable? {dv01-eda-q009}
    - Number of invoices processed
    - Total revenue for the quarter
    - Average shipping time in hours
    - Warehouse temperature
 
-1. Which of the following is a continuous variable?
+1. Which of the following is a continuous variable? {dv01-eda-q010}
    - Account balance
    - Customer ID
    - State abbreviation
    - Number of employees
 
-1. A `gender` field in your dataset contains only the values `1` and `2`. This is an example of:
+1. A `gender` field in your dataset contains only the values `1` and `2`. This is an example of: {dv01-eda-q011}
    - A coded value
    - A missing value
    - An outlier
    - A continuous value
 
-1. You find a sales figure that is ten times larger than any other value in the dataset. What should you do first?
+1. You find a sales figure that is ten times larger than any other value in the dataset. What should you do first? {dv01-eda-q012}
    - Investigate why the value is there
    - Delete the row so it does not distort your charts
    - Replace it with the average of the other values
    - Convert the variable to a discrete type
 
-1. "Long v. wide data" and "roll-up" describe a dataset's:
+1. "Long v. wide data" and "roll-up" describe a dataset's: {dv01-eda-q013}
    - Structure
    - Values
    - Provenance
    - Distribution
 
-1. Which task belongs to the cleaning stage of examining your data?
+1. Which task belongs to the cleaning stage of examining your data? {dv01-eda-q014}
    - Removing duplicate records
    - Choosing a color palette
    - Writing the final report
    - Selecting a chart type
 
-1. You want to visualize the number of customers in each sales region. Which chart is appropriate?
+1. You want to visualize the number of customers in each sales region. Which chart is appropriate? {dv01-eda-q015}
    - Bar chart
    - Histogram
    - Boxplot
    - Scatterplot
 
-1. You want to see how order amounts are spread out across thousands of transactions. Which chart is appropriate?
+1. You want to see how order amounts are spread out across thousands of transactions. Which chart is appropriate? {dv01-eda-q016}
    - Histogram
    - Pie chart
    - Bar chart of each order
    - Table of all transactions
 
-1. A distribution with two distinct peaks is described as:
+1. A distribution with two distinct peaks is described as: {dv01-eda-q017}
    - Bimodal
    - Normal
    - Uniform
    - Exponential
 
-1. A distribution where every value occurs about equally often is described as:
+1. A distribution where every value occurs about equally often is described as: {dv01-eda-q018}
    - Uniform
    - Normal
    - Bimodal
    - Exponential
 
-1. A distribution with many small values and a steep decline toward a few large values is described as:
+1. A distribution with many small values and a steep decline toward a few large values is described as: {dv01-eda-q019}
    - Exponential
    - Normal
    - Uniform
    - Bimodal
 
-1. What does Anscombe's Quartet demonstrate?
+1. What does Anscombe's Quartet demonstrate? {dv01-eda-q020}
    - Datasets with nearly identical summary statistics can look completely different when graphed
    - Four datasets with different statistics can produce identical charts
    - Summary statistics are more reliable than charts
    - Correlation always indicates causation
 
-1. What is the main limitation of a table compared to a chart?
+1. What is the main limitation of a table compared to a chart? {dv01-eda-q021}
    - Tables do not let you see patterns at a glance
    - Tables cannot hold numeric data
    - Tables are less precise than charts
    - Tables cannot be printed in a report
 
-1. Which statement about charts and visualizations is correct?
+1. Which statement about charts and visualizations is correct? {dv01-eda-q022}
    - Every chart is a visualization
    - Every visualization is a chart
    - Charts and visualizations are the same thing
    - Maps and diagrams are charts, but not visualizations
 
-1. A model flags which invoices are likely to be paid late, but no one can explain why it works. This is an example of:
+1. A model flags which invoices are likely to be paid late, but no one can explain why it works. This is an example of: {dv01-eda-q023}
    - Prediction
    - Inference
    - Confirmatory data analysis
    - Data provenance
 
-1. In the final step of the EDA process, you convert exploratory visualizations into:
+1. In the final step of the EDA process, you convert exploratory visualizations into: {dv01-eda-q024}
    - Explanatory visualizations
    - Summary statistics
    - Cross-sectional data

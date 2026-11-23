@@ -291,133 +291,133 @@ Three of the most common sources of proportionality errors are:
 
 ## Practice Questions
 
-1. Which part of the eye provides sharp detail and accurate color?
+1. Which part of the eye provides sharp detail and accurate color? {dv30-visualperception-q001}
    - The fovea
    - The optic disc
    - The blind spot
    - The peripheral retina
 
-1. What do saccades accomplish?
+1. What do saccades accomplish? {dv30-visualperception-q002}
    - They bring different parts of a scene into the fovea
    - They widen the total field of view
    - They increase the number of cone cells in use
    - They slow down image processing so detail improves
 
-1. Why do you not notice a smear while your eyes jump between fixation points?
+1. Why do you not notice a smear while your eyes jump between fixation points? {dv30-visualperception-q003}
    - Saccadic suppression briefly lowers visual sensitivity
    - The eye moves too slowly to create a smear
    - The fovea shuts off color processing during motion
    - Both eyes move in opposite directions and cancel the blur
 
-1. Why can't you see your blind spot?
+1. Why can't you see your blind spot? {dv30-visualperception-q004}
    - The brain fills it in using nearby colors and textures
    - The blind spot contains extra rod cells that compensate
    - Your eyelid covers that part of the retina
    - The blind spot is smaller than a single photoreceptor
 
-1. What makes the two eyes' blind spots less of a problem?
+1. What makes the two eyes' blind spots less of a problem? {dv30-visualperception-q005}
    - They fall in different locations, so each eye covers what the other misses
    - They shrink when the pupils dilate
    - They overlap exactly, so the brain can subtract them
    - They only appear in low light
 
-1. What is the main design implication of having a small high-resolution focal area?
+1. What is the main design implication of having a small high-resolution focal area? {dv30-visualperception-q006}
    - Only a small portion of a chart can be read accurately at once
    - Charts should be printed as large as possible
    - Readers can process an unlimited number of categories
    - Color is more reliable than length for encoding values
 
-1. Why does moving labels next to the data improve a chart?
+1. Why does moving labels next to the data improve a chart? {dv30-visualperception-q007}
    - It reduces eye travel between the data and its meaning
    - It increases the data-ink ratio above 1.0
    - It converts a conjunction search into a pop-out
    - It removes the need for a zero baseline
 
-1. In the Simons & Chabris (1999) study, viewers counting basketball passes failed to notice a person in a gorilla suit. What does this demonstrate?
+1. In the Simons & Chabris (1999) study, viewers counting basketball passes failed to notice a person in a gorilla suit. What does this demonstrate? {dv30-visualperception-q008}
    - Inattentional blindness
    - Crowding
    - Saccadic suppression
    - Weber's Law
 
-1. About how many items can people count instantly and accurately?
+1. About how many items can people count instantly and accurately? {dv30-visualperception-q009}
    - 4
    - 7
    - 12
    - 20
 
-1. What happens to counting beyond the subitizing limit?
+1. What happens to counting beyond the subitizing limit? {dv30-visualperception-q010}
     - It becomes slow and deliberate, though estimation still works well
     - It becomes impossible in any form
     - It becomes faster because the brain switches to grouping
     - It becomes exact only when items are colored differently
 
-1. Roughly how many distinct shapes can a chart use as a category code before discrimination breaks down?
+1. Roughly how many distinct shapes can a chart use as a category code before discrimination breaks down? {dv30-visualperception-q011}
     - 5 or 6
     - 2 or 3
     - 10 or 12
     - 20 or more
 
-1. Roughly how many categorical colors work well, depending on mark size, background, and separation?
+1. Roughly how many categorical colors work well, depending on mark size, background, and separation? {dv30-visualperception-q012}
     - 6 to 12
     - 2 to 4
     - 15 to 20
     - There is no practical limit
 
-1. What is crowding?
+1. What is crowding? {dv30-visualperception-q013}
     - Nearby similar items interfere with identifying an individual item
     - Too many charts are placed on one dashboard
     - Colors blend together when printed at low resolution
     - Data marks overlap and hide each other's values
 
-1. Although crowded items are hard to identify individually, what are people still good at?
+1. Although crowded items are hard to identify individually, what are people still good at? {dv30-visualperception-q014}
     - Averaging the group, such as judging its overall tilt
     - Counting the exact number of items present
     - Naming the color of each individual item
     - Recalling the items later from memory
 
-1. Why does a bright object in a field of dark items "pop out"?
+1. Why does a bright object in a field of dark items "pop out"? {dv30-visualperception-q015}
     - It differs on a low-level feature processed pre-attentively
     - It is larger than the surrounding items
     - The brain rehearses it in working memory
     - It sits inside the fovea no matter where you look
 
-1. Why is finding a square that is gray on top and black on bottom, among squares that are black on top and gray on bottom, slow?
+1. Why is finding a square that is gray on top and black on bottom, among squares that are black on top and gray on bottom, slow? {dv30-visualperception-q016}
     - It requires item-by-item inspection
     - Weber's law say that gray is difficult to process
     - The shapes exceed the shape coding limit
     - Bar length is the only encoding processed quickly
 
-1. What does Weber's Law state?
+1. What does Weber's Law state? {dv30-visualperception-q017}
     - The smallest detectable change is a constant proportion of the starting value
     - Perceived intensity always doubles when physical intensity doubles
     - People detect absolute changes equally well at any starting value
     - Working memory holds about four chunks
 
-1. Weber's Law explains why a 1 lb change is obvious when holding 1 lb but undetectable when holding 100 lbs. What is this smallest detectable change called?
+1. Weber's Law explains why a 1 lb change is obvious when holding 1 lb but undetectable when holding 100 lbs. What is this smallest detectable change called? {dv30-visualperception-q018}
     - The just noticeable difference
     - The lie factor
     - The data-ink ratio
     - The subitizing threshold
 
-1. According to Stevens' Power Law, why do bar charts work well?
+1. According to Stevens' Power Law, why do bar charts work well? {dv30-visualperception-q019}
     - Perceived length is close to one-to-one with actual length
     - Length is a compressive encoding, so errors shrink
     - Length is an expansive encoding, so differences feel larger
     - Length is processed only after color and orientation
 
-1. Which stimulus is described as expansive, where a small increase feels like a large one?
+1. Which stimulus is described as expansive, where a small increase feels like a large one? {dv30-visualperception-q020}
     - Electric shock
     - Brightness
     - Length
     - Area
 
-1. Why is "1492" potentially one chunk rather than four?
+1. Why is "1492" potentially one chunk rather than four? {dv30-visualperception-q021}
     - A chunk is a meaningful unit, not necessarily a single item
     - Digits are always stored as a single item
     - Working memory ignores numbers under 2000
     - Four items exceed the subitizing limit and are merged
 
-1. Which Gestalt principle explains why charts placed close together are read as related?
+1. Which Gestalt principle explains why charts placed close together are read as related? {dv30-visualperception-q022}
     - Proximity
     - Similarity
     - Enclosure

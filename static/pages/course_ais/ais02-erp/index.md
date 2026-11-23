@@ -166,72 +166,72 @@ Integration cuts both ways. Because data is entered once and used everywhere, a 
 
 ## Practice Questions
 
-1. What are the four steps of the data processing cycle, in order?
+1. What are the four steps of the data processing cycle, in order? {ais02-erp-q001}
    - Input, storage, processing, output
    - Input, processing, output, storage
    - Capture, verify, post, report
    - Create, read, update, delete
-1. What is a source document?
+1. What is a source document? {ais02-erp-q002}
    - The document where a transaction is first recorded
    - A report sent to external users
    - The general ledger
    - A query against the database
-1. A utility company sends a bill with a stub that the customer returns with payment. What is the stub?
+1. A utility company sends a bill with a stub that the customer returns with payment. What is the stub? {ais02-erp-q003}
    - A turnaround document
    - A source data automation device
    - A subsidiary ledger
    - A master file
-1. Why is prenumbering source documents a good control?
+1. Why is prenumbering source documents a good control? {ais02-erp-q004}
    - Gaps in the sequence reveal missing or unrecorded documents
    - It makes documents easier to read
    - It removes the need for approval
    - It allows documents to be stored in a database
-1. A company tracks accounts receivable by customer. Where is this detail stored?
+1. A company tracks accounts receivable by customer. Where is this detail stored? {ais02-erp-q005}
    - Subsidiary ledger
    - General journal
    - Chart of accounts
    - Transaction file
-1. What does an audit trail allow you to do?
+1. What does an audit trail allow you to do? {ais02-erp-q006}
    - Trace a transaction from its source document to the financial statements, and back
    - Prevent all errors in data entry
    - Delete incorrect transactions
    - Compress data to save storage
-1. A company's customer list stores each customer's name, address, and credit limit. What type of file is this?
+1. A company's customer list stores each customer's name, address, and credit limit. What type of file is this? {ais02-erp-q007}
    - Master file
    - Transaction file
    - Journal
    - Report
-1. A file lists every sale made in October, one row per sale. What type of file is this?
+1. A file lists every sale made in October, one row per sale. What type of file is this? {ais02-erp-q008}
    - Transaction file
    - Master file
    - Chart of accounts
    - Control account
-1. Product numbers starting with 2 are refrigerators, and numbers starting with 3 are ovens. What coding technique is this?
+1. Product numbers starting with 2 are refrigerators, and numbers starting with 3 are ovens. What coding technique is this? {ais02-erp-q009}
    - Block code
    - Sequence code
    - Group code
    - Mnemonic code
-1. Why would an ERP system use sequential integers to identify clients rather than names?
+1. Why would an ERP system use sequential integers to identify clients rather than names? {ais02-erp-q010}
    - Names are not unique, so they cannot reliably identify one client
    - Integers use less paper
    - Names are always sensitive data
    - Integers are required by GAAP
-1. Which CRUD permission does a cashier need to ring up sales?
+1. Which CRUD permission does a cashier need to ring up sales? {ais02-erp-q011}
    - Create
    - Update
    - Delete
    - None
-1. A store posts all register sales as a single journal entry each night. What is this?
+1. A store posts all register sales as a single journal entry each night. What is this? {ais02-erp-q012}
    - Batch processing
    - Real-time processing
    - Source data automation
    - A query
-1. Which is a disadvantage of an ERP system?
+1. Which is a disadvantage of an ERP system? {ais02-erp-q013}
    - It is costly and takes a long time to implement
    - Data must be entered separately in each department
    - It prevents management from monitoring operations
    - It cannot produce standardized reports
-1. Why are input controls especially important in an ERP system?
+1. Why are input controls especially important in an ERP system? {ais02-erp-q014}
    - Data is entered once and shared everywhere, so errors spread across the organization
    - ERP systems cannot store historical data
    - ERP systems do not have security settings

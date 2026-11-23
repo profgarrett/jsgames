@@ -3,15 +3,12 @@ import { Button, ButtonGroup } from 'react-bootstrap';
 
 import { getUserFromBrowser } from './../components/Authentication';
 
-export interface IQuizQuestion {
-	prompt: string;
-	// Answers in the order they were authored. The first entry is the correct one.
-	answers: string[];
-	// Slug of the page this question came from. Set by extractQuizQuestions
-	// when given a page argument; used to log each answer against the page it
-	// actually belongs to when a quiz merges questions from several pages.
-	page?: string;
-}
+import { extractQuizQuestions, IQuizQuestion } from '../../shared/courseContent';
+
+// The parser lives in src/shared so the server's study index reads questions
+// exactly the way this quiz does. Re-exported so existing imports keep working.
+export { extractQuizQuestions };
+export type { IQuizQuestion };
 
 export interface IQuizOption {
 	text: string;
@@ -22,101 +19,10 @@ export interface IShuffledQuestion {
 	prompt: string;
 	options: IQuizOption[];
 	page?: string;
+	// The question's study code, when it has one (see src/shared/courseContent.ts).
+	code?: string;
 }
 
-/*
-	Strip inline markdown (bold, italic, inline code, links) so answers read
-	cleanly when rendered as plain text.
-*/
-const stripInlineMarkdown = (text: string): string =>
-	text
-		.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-		.replace(/\*\*([^*]+)\*\*/g, '$1')
-		.replace(/(?<!\*)\*(?!\*)([^*]+)\*(?!\*)/g, '$1')
-		.replace(/`([^`]+)`/g, '$1')
-		.trim();
-
-/*
-	Extract multiple-choice questions from the "## Practice Questions" section of
-	a page's markdown.
-
-	The authoring convention (see static/pages/course_dv/dv01-eda/index.md) is an
-	ordered list of questions, each followed by an indented bullet list of
-	answers, where THE FIRST ANSWER IS THE CORRECT ONE:
-
-		## Practice Questions
-
-		1. Who first introduced Exploratory Data Analysis?
-		   - John Tukey
-		   - Frank Anscombe
-		   - Edward Tufte
-
-	Ordered list markers may be `1.` or `1)` (markdown renumbers automatically,
-	so the source usually repeats `1.`). Answer bullets may use `-`, `*`, or `+`.
-	Questions with fewer than two answers are skipped.
-
-	`page`, when given, is stamped onto every returned question (see
-	IQuizQuestion.page) so a quiz built from several pages' markdown can still
-	log each answer against the page it actually came from.
-*/
-export const extractQuizQuestions = (markdown: string, page?: string): IQuizQuestion[] => {
-	if (!markdown) return [];
-
-	const lines = markdown.split(/\r?\n/);
-	const questions: IQuizQuestion[] = [];
-
-	let inSection = false;
-	let current: IQuizQuestion | null = null;
-
-	const finish = (): void => {
-		if (current && current.answers.length >= 2) questions.push(current);
-		current = null;
-	};
-
-	for (const line of lines) {
-		const heading = line.match(/^(#{1,6})\s+(.+?)\s*$/);
-
-		if (heading) {
-			const level = heading[1].length;
-			const text = heading[2].trim().toLowerCase();
-
-			if (!inSection) {
-				// Start collecting once we hit the Practice Questions heading.
-				if (text === 'practice questions') inSection = true;
-				continue;
-			}
-
-			// Inside the section: a same-or-higher level heading ends it.
-			// Deeper headings (e.g. ### within the section) are ignored.
-			if (level <= 2) {
-				finish();
-				inSection = false;
-			}
-			continue;
-		}
-
-		if (!inSection) continue;
-
-		const questionMatch = line.match(/^\s{0,3}\d+[.)]\s+(.+?)\s*$/);
-		if (questionMatch) {
-			finish();
-			const prompt = stripInlineMarkdown(questionMatch[1]);
-			current = prompt ? { prompt, answers: [], page } : null;
-			continue;
-		}
-
-		const answerMatch = line.match(/^[ \t]+[-*+]\s+(.+?)\s*$/);
-		if (answerMatch && current) {
-			const answer = stripInlineMarkdown(answerMatch[1]);
-			if (answer) current.answers.push(answer);
-			continue;
-		}
-	}
-
-	finish();
-
-	return questions;
-};
 
 /*
 	Remove the "## Practice Questions" section from a markdown string so the
@@ -168,35 +74,38 @@ export const buildQuiz = (questions: IQuizQuestion[]): IShuffledQuestion[] =>
 	shuffle(questions).map((question) => ({
 		prompt: question.prompt,
 		page: question.page,
+		code: question.code,
 		options: shuffle(
 			question.answers.map((text, index) => ({ text, isCorrect: index === 0 })),
 		),
 	}));
 
 /*
-	Report a submitted answer to the server for logging (one row per submission,
-	so a retake creates new rows).
+	Report a submitted answer to the study answer log (src/server/app_study.ts),
+	one row per submission, so a retake logs again. The quiz is free practice
+	(setting 'practice'); the server judges the answer itself and moves the
+	question along the student's review schedule.
 
 	Deliberately fire-and-forget: the promise is never awaited and every failure
 	is swallowed, so logging can never delay or break the student's quiz. Skipped
-	entirely for logged-out visitors, since the API requires a session.
+	for logged-out visitors (the API requires a session) and for a question
+	with no study code, which the study system cannot track.
 	Exported for unit testing.
 */
 export const logQuizAnswer = (entry: {
-	page: string;
-	question: string;
+	code?: string;
 	answer: string;
-	correct: boolean;
 }): void => {
 	try {
+		if (!entry.code) return;
 		if (getUserFromBrowser().username === '') return;
 
-		fetch('/api/quizviews', {
+		fetch('/api/study/answer', {
 			method: 'POST',
 			credentials: 'include',
 			keepalive: true,
 			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify(entry),
+			body: JSON.stringify({ item_id: entry.code, setting: 'practice', response: entry.answer, first_try: true }),
 		}).catch(() => {});
 	} catch {
 		// Never let tracking surface an error into the UI.
@@ -287,10 +196,8 @@ function PageQuiz({ questions }: IPageQuizProps): ReactElement {
 		// question.page is the slug of the page this particular question came
 		// from -- not necessarily the page the student started the quiz on.
 		logQuizAnswer({
-			page: question.page ?? '',
-			question: question.prompt,
+			code: question.code,
 			answer: option.text,
-			correct: option.isCorrect,
 		});
 	};
 

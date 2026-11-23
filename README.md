@@ -304,3 +304,12 @@ Thanks for Visualization Literacy 101
 
 
 Other credits found in NPM packages.
+## Study system (self-study dashboard and reviews)
+
+Logged-in students get a self-study dashboard at the top of the home page. Each course chapter offers two optional levels (definitions from its bold-bullet key terms, then its multiple-choice Practice Questions), a daily review, and two weekly term reviews (old term review and new term refreshing) on a 1/3/7/14/30-day schedule. Nothing is locked, graded or due: scores are for self-evaluation, and grades stay in the LMS.
+
+- Chapters, modules and weeks come from each course hub (`static/pages/<course>/index.md`). Week dates there are informational; they only mark the current week.
+- Every practice question needs a stable code at the end of its line, e.g. `1. What is a botnet? {ais09-fraud-techniques-q002}`. Students never see it. After adding questions, run `npm run stamp-question-codes` (it also stamps `index.ipynb` for notebook pages). `./build.sh` stops if any question is missing a code (`npm run check-question-codes`).
+- Code: `src/shared/courseContent.ts` (parsers), `src/shared/studySchedule.ts` (schedule rules), `src/shared/studyPlan.ts` (sessions and dashboard), `src/server/app_study.ts` (API), `src/app/study/` (screens). Tables are created by `sql/sql29.js`.
+- Admin page `/admin/study`: items per chapter, which course each section uses, and a one-time import of old practice quiz answers (quizviews) into the answer log.
+- Instructors: `/study/class` shows class progress, weekly review activity and the most-missed items.

@@ -21,6 +21,7 @@ const router = express.Router();
 
 import { user_require_logged_in, user_require_admin, nocache, log_error } from './network';
 import { run_mysql_query, to_utc, from_utc_to_myql } from './mysql';
+import { record_live_answer } from './studyStore';
 
 import type { Request, Response, NextFunction } from 'express';
 
@@ -797,6 +798,8 @@ router.post('/:idsession/answer',
 					VALUES (?, ?, ?, ?, ?, ?)`,
 				[idsession, idparticipant, question_index, answer, correct, now_mysql()],
 			);
+			// Also log it to the study answer log (best effort; never fails the quiz).
+			await record_live_answer(username, session.page ?? '', question.prompt, answer, correct === 1);
 			return res.json({
 				correct: correct === 1,
 				correct_answer: correctAnswer,

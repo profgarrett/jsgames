@@ -419,162 +419,162 @@ high_scores['grade'] = high_scores['grade'] + 5   # safe
 
 ## Practice Questions
 
-1. What is a pandas DataFrame?
+1. What is a pandas DataFrame? {py03-pandas-load-filter-q001}
    - A two-dimensional table with rows and named columns
    - A single column of data
    - A Python list of dictionaries
    - A file format for storing data
-1. What is a pandas Series?
+1. What is a pandas Series? {py03-pandas-load-filter-q002}
    - A single column of data with an index
    - A table with rows and columns
    - A list of DataFrames
    - The row labels of a table
-1. What does `df['sales']` return?
+1. What does `df['sales']` return? {py03-pandas-load-filter-q003}
    - A Series
    - A DataFrame
    - A list
    - A single value
-1. What does `df[['sales']]` return?
+1. What does `df[['sales']]` return? {py03-pandas-load-filter-q004}
    - A DataFrame with one column
    - A Series
    - A list of column names
    - An error, because of the double brackets
-1. What is the index of a DataFrame?
+1. What is the index of a DataFrame? {py03-pandas-load-filter-q005}
    - The row labels
    - The column names
    - The number of rows
    - The position of the first column
-1. Which function loads a CSV file into a DataFrame?
+1. Which function loads a CSV file into a DataFrame? {py03-pandas-load-filter-q006}
    - `pd.read_csv()`
    - `pd.load_csv()`
    - `pd.open_csv()`
    - `pd.import_csv()`
-1. What does `skiprows=2` do in `pd.read_csv()`?
+1. What does `skiprows=2` do in `pd.read_csv()`? {py03-pandas-load-filter-q007}
    - Ignores the first two lines of the file before reading the header
    - Skips the first two columns
    - Skips every second row
    - Removes the last two rows
-1. A CSV export begins with a report title and a blank line before the column names. Which argument fixes the load?
+1. A CSV export begins with a report title and a blank line before the column names. Which argument fixes the load? {py03-pandas-load-filter-q008}
    - `skiprows=2`
    - `nrows=2`
    - `usecols=2`
    - `na_values=2`
-1. What does `df.shape` return?
+1. What does `df.shape` return? {py03-pandas-load-filter-q009}
    - A tuple of the number of rows and columns
    - The data types of each column
    - The first five rows
    - The number of missing values
-1. Which method shows the first few rows of a DataFrame?
+1. Which method shows the first few rows of a DataFrame? {py03-pandas-load-filter-q010}
    - `df.head()`
    - `df.first()`
    - `df.top()`
    - `df.preview()`
-1. What does the expression `df['sales'] > 1` produce on its own?
+1. What does the expression `df['sales'] > 1` produce on its own? {py03-pandas-load-filter-q011}
    - A Series of True/False values, one per row
    - The filtered DataFrame
    - A count of matching rows
    - A single True or False
-1. What is a boolean mask used for?
+1. What is a boolean mask used for? {py03-pandas-load-filter-q012}
    - Selecting the rows where a condition is True
    - Hiding columns from display
    - Converting numbers to text
    - Replacing missing values
-1. How do you count the rows matching a condition without building the filtered table?
+1. How do you count the rows matching a condition without building the filtered table? {py03-pandas-load-filter-q013}
    - `(df['sales'] > 1).sum()`
    - `df['sales'].count()`
    - `len(df.columns)`
    - `df['sales'].sum()`
-1. After `filtered = df[df['sales'] > 2]`, what does the index of `filtered` look like?
+1. After `filtered = df[df['sales'] > 2]`, what does the index of `filtered` look like? {py03-pandas-load-filter-q014}
    - It keeps the original row labels rather than renumbering
    - It always restarts at 0
    - It is removed entirely
    - It becomes a column named `index`
-1. Which symbol means AND when combining pandas conditions?
+1. Which symbol means AND when combining pandas conditions? {py03-pandas-load-filter-q015}
    - `&`
    - `and`
    - `+`
    - `&&`
-1. Which symbol means OR when combining pandas conditions?
+1. Which symbol means OR when combining pandas conditions? {py03-pandas-load-filter-q016}
    - `|`
    - `or`
    - `||`
    - `/`
-1. Why can't you use the word `and` to combine two pandas conditions?
+1. Why can't you use the word `and` to combine two pandas conditions? {py03-pandas-load-filter-q017}
    - `and` needs a single True or False, but each condition is a whole Series
    - `and` is a reserved word that pandas cannot access
    - `and` only works on text columns
    - `and` works, but it is slower
-1. Why does each condition need its own parentheses, as in `(df['a'] > 1) & (df['a'] < 4)`?
+1. Why does each condition need its own parentheses, as in `(df['a'] > 1) & (df['a'] < 4)`? {py03-pandas-load-filter-q018}
    - `&` binds more tightly than the comparison operators, so the expression groups wrongly without them
    - Pandas requires parentheses around every function argument
    - The parentheses convert the conditions to booleans
    - They are optional and only improve readability
-1. Which method filters rows whose value matches any item in a list?
+1. Which method filters rows whose value matches any item in a list? {py03-pandas-load-filter-q019}
    - `.isin(['ACCT', 'MIS'])`
    - `.contains(['ACCT', 'MIS'])`
    - `.match(['ACCT', 'MIS'])`
    - `.any(['ACCT', 'MIS'])`
-1. Which method filters rows with a value in an inclusive numeric range?
+1. Which method filters rows with a value in an inclusive numeric range? {py03-pandas-load-filter-q020}
    - `.between(3.0, 3.5)`
    - `.range(3.0, 3.5)`
    - `.within(3.0, 3.5)`
    - `.span(3.0, 3.5)`
-1. What does the `~` operator do to a mask?
+1. What does the `~` operator do to a mask? {py03-pandas-load-filter-q021}
    - Reverses it, turning True into False and False into True
    - Sorts it
    - Counts the True values
    - Removes the missing values
-1. Which expression finds rows where the `people` column contains the letter "o"?
+1. Which expression finds rows where the `people` column contains the letter "o"? {py03-pandas-load-filter-q022}
    - `df[df['people'].str.contains('o')]`
    - `df[df['people'].contains('o')]`
    - `df[df['people'] == 'o']`
    - `df[df['people'].str('o')]`
-1. Is `str.contains('a')` case-sensitive by default?
+1. Is `str.contains('a')` case-sensitive by default? {py03-pandas-load-filter-q023}
    - Yes, and you can pass `case=False` to change it
    - No, it ignores case automatically
    - Only for columns loaded from a CSV
    - Only when the column contains missing values
-1. Why should you pass `na=False` to `.str.contains()`?
+1. Why should you pass `na=False` to `.str.contains()`? {py03-pandas-load-filter-q024}
    - Missing values otherwise produce a non-boolean mask that can raise an error
    - It makes the search case-insensitive
    - It speeds up the comparison
    - It removes missing rows from the DataFrame permanently
-1. Which method finds rows where a column is missing?
+1. Which method finds rows where a column is missing? {py03-pandas-load-filter-q025}
    - `df['major'].isnull()`
    - `df['major'] == None`
    - `df['major'] == 'NaN'`
    - `df['major'].missing()`
-1. How many rows does `df['major'].isnull().sum()` report?
+1. How many rows does `df['major'].isnull().sum()` report? {py03-pandas-load-filter-q026}
    - The count of missing values in that column
    - The number of rows in the DataFrame
    - The sum of the column's values
    - The number of unique values
-1. What does `reset_index(drop=True)` do?
+1. What does `reset_index(drop=True)` do? {py03-pandas-load-filter-q027}
    - Renumbers the rows from 0 and discards the old index
    - Renumbers the rows and keeps the old index as a column
    - Deletes the first row
    - Sorts the DataFrame by its index
-1. What happens if you call `reset_index()` without `drop=True`?
+1. What happens if you call `reset_index()` without `drop=True`? {py03-pandas-load-filter-q028}
    - The old index is added back as a new column
    - The index is deleted entirely
    - Nothing changes
    - An error is raised
-1. What does `df.set_index('student_id_number')` do?
+1. What does `df.set_index('student_id_number')` do? {py03-pandas-load-filter-q029}
    - Makes that column the row labels
    - Sorts the DataFrame by that column
    - Deletes that column
    - Renames the DataFrame
-1. After setting `student_id_number` as the index, what does `df.loc[200]` return?
+1. After setting `student_id_number` as the index, what does `df.loc[200]` return? {py03-pandas-load-filter-q030}
    - The row whose student ID is 200
    - The row in position 200
    - The value 200
    - An error, since there are only three rows
-1. What does `inplace=True` do?
+1. What does `inplace=True` do? {py03-pandas-load-filter-q031}
    - Modifies the DataFrame directly instead of returning a new one
    - Creates a copy before modifying
    - Applies the change only to the displayed output
    - Restricts the change to numeric columns
-1. Why add `.copy()` when you plan to modify a filtered DataFrame?
+1. Why add `.copy()` when you plan to modify a filtered DataFrame? {py03-pandas-load-filter-q032}
    - It makes clear you are changing the filtered table, not the original
    - It speeds up the filtering
    - It resets the index automatically

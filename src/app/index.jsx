@@ -30,6 +30,10 @@ import AdminContainer from './admin/AdminContainer.tsx';
 import AdminTrafficContainer from './admin/AdminTrafficContainer.tsx';
 import AdminNicknamesContainer from './admin/AdminNicknamesContainer.tsx';
 import AdminBulkEnrollContainer from './admin/AdminBulkEnrollContainer.tsx';
+import StudySessionContainer from './study/StudySessionContainer.tsx';
+import StudyClassContainer from './study/StudyClassContainer.tsx';
+import StudyStudentContainer from './study/StudyStudentContainer.tsx';
+import StudyAdminContainer from './study/StudyAdminContainer.tsx';
 import { loadUserFromServer } from './components/Authentication';
 import PageviewTracker from './pages/PageviewTracker.tsx';
 import SiteHeader from './components/SiteHeader.tsx';
@@ -71,6 +75,12 @@ function renderApp() {
 						<Route path="/admin/traffic" element={<AdminTrafficContainer />} />
 						<Route path="/admin/nicknames" element={<AdminNicknamesContainer />} />
 						<Route path="/admin/bulkenroll" element={<AdminBulkEnrollContainer />} />
+						<Route path="/admin/study" element={<StudyAdminContainer />} />
+
+						<Route path="/study/session" element={<StudySessionContainer />} />
+						<Route path="/study/class" element={<StudyClassContainer />} />
+						<Route path="/study/class/:_idsection" element={<StudyClassContainer />} />
+						<Route path="/study/student/:_iduser" element={<StudyStudentContainer />} />
 
 						<Route path="/pages" element={<PageSectionContainer />} />
 						<Route path="/pages/list" element={<PageListContainer />} />

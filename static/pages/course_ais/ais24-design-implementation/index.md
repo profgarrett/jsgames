@@ -124,77 +124,77 @@ The findings go into a **post-implementation review report**. Problems found her
 
 ## Practice Questions
 
-1. Which phase of a project ends with a blueprint but no software?
+1. Which phase of a project ends with a blueprint but no software? {ais24-design-implementation-q001}
    - Conceptual design
    - Physical design
    - Implementation and conversion
    - Operations and maintenance
-1. In which phase do we evaluate whether to buy, build, or outsource?
+1. In which phase do we evaluate whether to buy, build, or outsource? {ais24-design-implementation-q002}
    - Conceptual design
    - Physical design
    - Operations and maintenance
    - Implementation
-1. In which phase do we create use cases?
+1. In which phase do we create use cases? {ais24-design-implementation-q003}
    - Conceptual design
    - Physical design
    - Implementation and conversion
    - Operations and maintenance
-1. In which phase is the program code written?
+1. In which phase is the program code written? {ais24-design-implementation-q004}
    - Physical design
    - Conceptual design
    - Systems analysis
    - Operations and maintenance
-1. A report is generated automatically whenever inventory falls below its reorder point. What type of report is this?
+1. A report is generated automatically whenever inventory falls below its reorder point. What type of report is this? {ais24-design-implementation-q005}
    - Triggered exception report
    - Scheduled report
    - Demand report
    - Special-purpose analysis report
-1. Which conversion approach has the lowest risk?
+1. Which conversion approach has the lowest risk? {ais24-design-implementation-q006}
    - Parallel
    - Direct
    - Pilot
    - Phase-in
-1. Which conversion approach has the highest risk?
+1. Which conversion approach has the highest risk? {ais24-design-implementation-q007}
    - Direct (big bang)
    - Parallel
    - Pilot
    - Phase-in
-1. A bank implements a new system at one branch before rolling it out to all branches. What conversion approach is this?
+1. A bank implements a new system at one branch before rolling it out to all branches. What conversion approach is this? {ais24-design-implementation-q008}
    - Pilot
    - Parallel
    - Direct
    - Phase-in
-1. A company switches from its old system to the new one over a single weekend. What conversion approach is this?
+1. A company switches from its old system to the new one over a single weekend. What conversion approach is this? {ais24-design-implementation-q009}
    - Direct
    - Parallel
    - Pilot
    - Phase-in
-1. What is the main drawback of parallel conversion?
+1. What is the main drawback of parallel conversion? {ais24-design-implementation-q010}
    - It is costly, since both systems must be operated at the same time
    - It is the riskiest approach
    - It cannot catch errors in the new system
    - It only works for small organizations
-1. Users run the new system with copies of real data before go-live. What is this?
+1. Users run the new system with copies of real data before go-live. What is this? {ais24-design-implementation-q011}
    - Acceptance test
    - Walk-through
    - Post-implementation review
    - Debugging
-1. Why should QA time not be cut to meet an aggressive schedule?
+1. Why should QA time not be cut to meet an aggressive schedule? {ais24-design-implementation-q012}
    - Bugs are inevitable, and they cost far more to fix after release than during development
    - QA is only needed for small systems
    - Pressure makes programmers write code without defects
    - Testing can be done after release at the same cost
-1. Which is a well-written test case for a new purchasing system?
+1. Which is a well-written test case for a new purchasing system? {ais24-design-implementation-q013}
    - Enter a $7,500 purchase order; expect it to be held until a manager approves it
    - Make sure the system works correctly
    - Test the purchase order screen
    - Check that users like the system
-1. What is the purpose of a post-implementation review?
+1. What is the purpose of a post-implementation review? {ais24-design-implementation-q014}
    - Determine whether the new system meets its goals and expected benefits
    - Select a vendor for the new system
    - Write the program specifications
    - Decide whether the project is feasible
-1. Which phase accounts for the largest share of a system's lifetime cost?
+1. Which phase accounts for the largest share of a system's lifetime cost? {ais24-design-implementation-q015}
    - Operations and maintenance
    - Systems analysis
    - Conceptual design

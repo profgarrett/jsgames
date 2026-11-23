@@ -212,112 +212,112 @@ A state tax department is building a system that accepts returns online and by m
 
 ## Practice Questions
 
-1. What is the difference between confidentiality and privacy?
+1. What is the difference between confidentiality and privacy? {ais12-privacy-q001}
    - Confidentiality protects the organization's sensitive information; privacy protects personal information about people
    - Confidentiality protects personal information; privacy protects trade secrets
    - Confidentiality applies only to paper records; privacy applies only to electronic records
    - They are two names for the same thing
-1. What is the first step in protecting confidential information?
+1. What is the first step in protecting confidential information? {ais12-privacy-q002}
    - Identify where the information is and classify its value
    - Encrypt everything
    - Train employees
    - Buy data loss prevention software
-1. Why can't encryption alone protect sensitive information?
+1. Why can't encryption alone protect sensitive information? {ais12-privacy-q003}
    - Data must be decrypted while it is being used
    - Encryption cannot be used for stored data
    - Encryption makes data larger
    - Encryption is illegal for personal data
-1. Software scans outgoing email and blocks any message containing a credit card number. What is this?
+1. Software scans outgoing email and blocks any message containing a credit card number. What is this? {ais12-privacy-q004}
    - Data loss prevention (DLP)
    - Information rights management (IRM)
    - Digital watermark
    - Key escrow
-1. A company wants to let a consultant read a report but prevent her from printing or forwarding it. What should it use?
+1. A company wants to let a consultant read a report but prevent her from printing or forwarding it. What should it use? {ais12-privacy-q005}
    - Information rights management (IRM)
    - Data loss prevention (DLP)
    - Data masking
    - Hashing
-1. A confidential document leaks to a competitor, and the company identifies which copy it was by a hidden code embedded in it. What control is this?
+1. A confidential document leaks to a competitor, and the company identifies which copy it was by a hidden code embedded in it. What control is this? {ais12-privacy-q006}
    - Digital watermark
    - Data masking
    - Tokenization
    - Digital certificate
-1. Programmers are given a copy of the customer database with real names and SSNs replaced by realistic fake values. What is this?
+1. Programmers are given a copy of the customer database with real names and SSNs replaced by realistic fake values. What is this? {ais12-privacy-q007}
    - Data masking
    - Encryption
    - Hashing
    - Key escrow
-1. A website pre-checks a box saying "Share my information with partners," and the user must uncheck it to say no. What approach is this?
+1. A website pre-checks a box saying "Share my information with partners," and the user must uncheck it to say no. What approach is this? {ais12-privacy-q008}
    - Opt-out
    - Opt-in
    - Nonrepudiation
    - Notice
-1. Which Generally Accepted Privacy Principle says an organization should collect only the information it needs?
+1. Which Generally Accepted Privacy Principle says an organization should collect only the information it needs? {ais12-privacy-q009}
    - Collection
    - Notice
    - Access
    - Quality
-1. A customer asks a company to show her the information it has collected about her and correct an error. Which GAPP principle applies?
+1. A customer asks a company to show her the information it has collected about her and correct an error. Which GAPP principle applies? {ais12-privacy-q010}
    - Access
    - Choice and consent
    - Disclosure to third parties
    - Management
-1. Which regulation can fine companies up to 4% of global annual revenue for privacy violations?
+1. Which regulation can fine companies up to 4% of global annual revenue for privacy violations? {ais12-privacy-q011}
    - EU General Data Protection Regulation (GDPR)
    - HIPAA
    - Sarbanes-Oxley Act
    - Foreign Corrupt Practices Act
-1. Which factor most often causes encryption to fail in practice?
+1. Which factor most often causes encryption to fail in practice? {ais12-privacy-q012}
    - Poor key management, such as storing the key on the same server as the data
    - Keys that are too long
    - Using a published algorithm
    - Encrypting data in transit
-1. In symmetric encryption:
+1. In symmetric encryption: {ais12-privacy-q013}
    - The same key is used to encrypt and decrypt
    - A public key encrypts and a private key decrypts
    - No key is needed
    - The output cannot be decrypted
-1. A customer encrypts her credit card number with an online store's public key. Who can decrypt it?
+1. A customer encrypts her credit card number with an online store's public key. Who can decrypt it? {ais12-privacy-q014}
    - Only the store, using its private key
    - Anyone with the store's public key
    - Only the customer
    - Anyone, since public keys are public
-1. What is the main disadvantage of symmetric encryption?
+1. What is the main disadvantage of symmetric encryption? {ais12-privacy-q015}
    - The shared key must be exchanged securely, and each partner needs a different key
    - It is much slower than asymmetric encryption
    - It cannot encrypt large files
    - It cannot be decrypted
-1. Which is true of hashing but NOT of encryption?
+1. Which is true of hashing but NOT of encryption? {ais12-privacy-q016}
    - It is one-way and cannot be reversed
    - It requires a key
    - Its output is about the same size as its input
    - It keeps information secret
-1. Why do well-designed systems store the hash of a password instead of the password itself?
+1. Why do well-designed systems store the hash of a password instead of the password itself? {ais12-privacy-q017}
    - If the password file is stolen, the thief gets hashes instead of passwords
    - Hashes are easier for users to remember
    - Hashes can be decrypted when the user forgets the password
    - Hashing makes the password longer
-1. How is a digital signature created?
+1. How is a digital signature created? {ais12-privacy-q018}
    - The creator hashes the document, then encrypts the hash with their private key
    - The creator encrypts the document with the recipient's public key
    - The creator types their name at the bottom of an email
    - The creator hashes the document, then encrypts the hash with their public key
-1. A buyer signs a purchase contract with a digital signature, then later claims she never agreed to it. What property of digital signatures prevents this?
+1. A buyer signs a purchase contract with a digital signature, then later claims she never agreed to it. What property of digital signatures prevents this? {ais12-privacy-q019}
    - Nonrepudiation
    - Data masking
    - Opt-in consent
    - Key escrow
-1. What does a digital certificate do?
+1. What does a digital certificate do? {ais12-privacy-q020}
    - Ties a public key to the identity of its owner
    - Stores a backup copy of a private key
    - Encrypts data in transit
    - Blocks outgoing emails with sensitive data
-1. Why is it so difficult to alter a record in a blockchain?
+1. Why is it so difficult to alter a record in a blockchain? {ais12-privacy-q021}
    - Changing a document changes its hash, which breaks every later block and won't match other computers' copies
    - Blockchains are stored on a single secure server
    - Blockchain documents are encrypted with symmetric keys
    - Blockchains do not use hashing
-1. In blockchain mining, what is the nonce?
+1. In blockchain mining, what is the nonce? {ais12-privacy-q022}
    - A random number tried repeatedly to produce a hash with the required number of leading zeros
    - The private key of the miner
    - The first document in the chain

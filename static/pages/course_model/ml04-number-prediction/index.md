@@ -301,97 +301,97 @@ Similarly, **weight_kg vs. bmi** (r ≈ 0.86) is high because BMI is *calculated
 
 ## Practice Questions
 
-1. What does Pearson's r measure?
+1. What does Pearson's r measure? {ml04-number-prediction-q001}
    - The strength and direction of a linear relationship between two continuous variables
    - Whether one variable causes another
    - The probability that a correlation is due to chance
    - The average difference between two variables
-1. What is the range of possible values for r?
+1. What is the range of possible values for r? {ml04-number-prediction-q002}
    - -1 to +1
    - 0 to 1
    - 0 to 100
    - Any real number
-1. Which correlation is the strongest?
+1. Which correlation is the strongest? {ml04-number-prediction-q003}
    - r = -0.8
    - r = 0.5
    - r = 0.1
    - r = 0.0
-1. What does r = -0.6 tell you?
+1. What does r = -0.6 tell you? {ml04-number-prediction-q004}
    - As one variable goes up, the other tends to go down, with a strong relationship
    - There is almost no relationship
    - As one variable goes up, the other tends to go up
    - The relationship is weaker than r = +0.6
-1. Using the rules of thumb in this module, how would you describe r = 0.4?
+1. Using the rules of thumb in this module, how would you describe r = 0.4? {ml04-number-prediction-q005}
    - Moderate
    - Negligible
    - Weak
    - Strong
-1. A scatterplot shows a clear U-shaped pattern, but r is close to 0. Why?
+1. A scatterplot shows a clear U-shaped pattern, but r is close to 0. Why? {ml04-number-prediction-q006}
    - r only measures straight-line relationships
    - The sample is too small
    - The p-value is too high
    - U-shaped data always has a negative correlation
-1. What effect can a few outliers have on r?
+1. What effect can a few outliers have on r? {ml04-number-prediction-q007}
    - They can push r up or down a lot
    - None, since r ignores extreme values
    - They always make r closer to 0
    - They always make r closer to 1
-1. What is the null hypothesis when testing a correlation?
+1. What is the null hypothesis when testing a correlation? {ml04-number-prediction-q008}
    - There is no correlation in the population (r = 0)
    - There is a perfect correlation (r = 1)
    - One variable causes the other
    - The sample is representative of the population
-1. What does the p-value represent?
+1. What does the p-value represent? {ml04-number-prediction-q009}
    - The probability of seeing a correlation at least this strong if there were no real relationship
    - The probability that the correlation is strong
    - The share of variation explained by the model
    - The probability that one variable causes the other
-1. Which p-value is conventionally called statistically significant?
+1. Which p-value is conventionally called statistically significant? {ml04-number-prediction-q010}
    - 0.05
    - 0.20
    - 0.50
    - 0.90
-1. Strength (r) and statistical significance (p-value) are:
+1. Strength (r) and statistical significance (p-value) are: {ml04-number-prediction-q011}
    - Different things; a correlation can be significant but weak
    - The same thing measured two ways
    - Always in agreement: strong means significant and weak means not significant
    - Only meaningful when r is negative
-1. Why can a tiny correlation like r = 0.06 still be statistically significant?
+1. Why can a tiny correlation like r = 0.06 still be statistically significant? {ml04-number-prediction-q012}
    - With a large sample, even a small correlation is unlikely to be exactly zero
    - Because small correlations are always significant
    - Because the p-value measures strength
    - Because BMI is calculated from height
-1. Height and weight have r ≈ 0.55 and a tiny p-value. What is the best interpretation?
+1. Height and weight have r ≈ 0.55 and a tiny p-value. What is the best interpretation? {ml04-number-prediction-q013}
    - A strong positive relationship that is very unlikely to be due to chance
    - Height causes weight
    - Height perfectly predicts weight
    - A weak relationship that is probably due to chance
-1. What does the best-fit line from linear regression let you do?
+1. What does the best-fit line from linear regression let you do? {ml04-number-prediction-q014}
    - Predict one number from another, such as weight from height
    - Prove that one variable causes the other
    - Calculate the p-value
    - Remove outliers from the data
-1. What does a pairplot show?
+1. What does a pairplot show? {ml04-number-prediction-q015}
    - A scatterplot for every pair of columns, with histograms on the diagonal
    - Only the correlation values as numbers
    - A single best-fit line
    - The p-value for every pair
-1. Why is the diagonal of a correlation heatmap always 1?
+1. Why is the diagonal of a correlation heatmap always 1? {ml04-number-prediction-q016}
    - Every column is perfectly correlated with itself
    - The diagonal shows the strongest pair in the data
    - The heatmap rounds all values up
    - The diagonal shows the p-values
-1. Arm length and weight are correlated (r ≈ 0.47). What is the best explanation?
+1. Arm length and weight are correlated (r ≈ 0.47). What is the best explanation? {ml04-number-prediction-q017}
    - Height is a confounder that drives both
    - Longer arms cause people to weigh more
    - Heavier people grow longer arms
    - The correlation is a coincidence with no explanation
-1. Why is weight strongly correlated with BMI (r ≈ 0.86)?
+1. Why is weight strongly correlated with BMI (r ≈ 0.86)? {ml04-number-prediction-q018}
    - BMI is calculated from weight, so the correlation is built in
    - Heavier people are always taller
    - Weight causes BMI to change over time
    - It is a spurious correlation caused by chance
-1. A study finds that ice cream sales and drowning deaths are correlated. What is the most likely explanation?
+1. A study finds that ice cream sales and drowning deaths are correlated. What is the most likely explanation? {ml04-number-prediction-q019}
    - A confounder, such as hot weather, drives both
    - Eating ice cream causes drowning
    - Drowning causes people to buy ice cream

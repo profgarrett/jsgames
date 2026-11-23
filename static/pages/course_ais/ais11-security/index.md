@@ -201,102 +201,102 @@ The **Internet of Things (IoT)** embeds sensors and network connections in every
 
 ## Practice Questions
 
-1. Which Trust Services principle is the foundation for the other four?
+1. Which Trust Services principle is the foundation for the other four? {ais11-security-q001}
    - Security
    - Confidentiality
    - Privacy
    - Availability
-1. Which Trust Services principle means data is processed accurately, completely, and only with proper authorization?
+1. Which Trust Services principle means data is processed accurately, completely, and only with proper authorization? {ais11-security-q002}
    - Processing integrity
    - Availability
    - Confidentiality
    - Security
-1. Preventive controls can delay an attacker for 10 minutes. It takes 6 minutes to detect an attack and 7 minutes to respond. According to the time-based model, is the system secure?
+1. Preventive controls can delay an attacker for 10 minutes. It takes 6 minutes to detect an attack and 7 minutes to respond. According to the time-based model, is the system secure? {ais11-security-q003}
    - No, because detection plus response (13 minutes) is longer than prevention (10 minutes)
    - Yes, because prevention (10 minutes) is longer than detection alone (6 minutes)
    - Yes, because any system with preventive controls is secure
    - It cannot be determined
-1. Using multiple layers of controls so that no single failure lets an attacker in is called:
+1. Using multiple layers of controls so that no single failure lets an attacker in is called: {ais11-security-q004}
    - Defense-in-depth
    - Hardening
    - Packet filtering
    - Multimodal authentication
-1. Which is an example of multifactor authentication?
+1. Which is an example of multifactor authentication? {ais11-security-q005}
    - A password plus a code sent to the user's phone
    - A password plus a security question
    - Two different passwords
    - A user ID plus a password
-1. A system requires a password and the answer to a security question. What is this?
+1. A system requires a password and the answer to a security question. What is this? {ais11-security-q006}
    - Multimodal authentication
    - Multifactor authentication
    - Biometric authentication
    - Authorization
-1. A salesperson logs into the payroll system by guessing the payroll supervisor's password. Which control would best prevent this?
+1. A salesperson logs into the payroll system by guessing the payroll supervisor's password. Which control would best prevent this? {ais11-security-q007}
    - Multifactor authentication
    - A honeypot
    - Log analysis
    - Packet filtering
-1. What is the difference between authentication and authorization?
+1. What is the difference between authentication and authorization? {ais11-security-q008}
    - Authentication verifies who you are; authorization determines what you can do
    - Authentication determines what you can do; authorization verifies who you are
    - They are two names for the same control
    - Authentication applies to devices; authorization applies to people
-1. When a user tries to open a file, the system checks the access control matrix to see whether that user may open it. What is this check called?
+1. When a user tries to open a file, the system checks the access control matrix to see whether that user may open it. What is this check called? {ais11-security-q009}
    - Compatibility test
    - Penetration test
    - Deep packet inspection
    - Vulnerability scan
-1. Where should a company place its public web server?
+1. Where should a company place its public web server? {ais11-security-q010}
    - In the demilitarized zone (DMZ)
    - On the internal accounting network
    - Outside the border router with no protection
    - On the same server as the payroll database
-1. Which examines only the source and destination in a packet's header?
+1. Which examines only the source and destination in a packet's header? {ais11-security-q011}
    - Packet filtering
    - Deep packet inspection
    - An intrusion prevention system
    - A honeypot
-1. What is the difference between an intrusion detection system (IDS) and an intrusion prevention system (IPS)?
+1. What is the difference between an intrusion detection system (IDS) and an intrusion prevention system (IPS)? {ais11-security-q012}
    - An IDS detects and alerts; an IPS also blocks attacks automatically
    - An IDS blocks attacks; an IPS only logs them
    - An IDS is hardware; an IPS is a written policy
    - There is no difference
-1. Turning off unneeded programs and changing default settings on a new server is called:
+1. Turning off unneeded programs and changing default settings on a new server is called: {ais11-security-q013}
    - Hardening
    - Patch management
    - Log analysis
    - Penetration testing
-1. A decoy server with fake "confidential" files is set up so that anyone accessing it can be flagged. What is this?
+1. A decoy server with fake "confidential" files is set up so that anyone accessing it can be flagged. What is this? {ais11-security-q014}
    - Honeypot
    - Demilitarized zone
    - Border router
    - Evil twin
-1. After an attack on the company website is discovered, it takes over 30 minutes to figure out whom to contact. Which control would best fix this?
+1. After an attack on the company website is discovered, it takes over 30 minutes to figure out whom to contact. Which control would best fix this? {ais11-security-q015}
    - A computer incident response team (CIRT) with a documented response plan
    - A stronger firewall
    - Deep packet inspection
    - Hardening
-1. A company hires an outside firm to try to break into its systems, including through social engineering. What is this?
+1. A company hires an outside firm to try to break into its systems, including through social engineering. What is this? {ais11-security-q016}
    - Penetration test
    - Vulnerability scan
    - Compatibility test
    - Log analysis
-1. An employee finds a USB drive in the parking lot and plugs it into her laptop, which installs a keylogger. Which control would best prevent this?
+1. An employee finds a USB drive in the parking lot and plugs it into her laptop, which installs a keylogger. Which control would best prevent this? {ais11-security-q017}
    - Security awareness training, plus antimalware software
    - Packet filtering at the border router
    - A demilitarized zone
    - A post-implementation review
-1. A store manager installs a wireless access point without telling IT, and attackers use it to break in. Which control best addresses this?
+1. A store manager installs a wireless access point without telling IT, and attackers use it to break in. Which control best addresses this? {ais11-security-q018}
    - Policies against unauthorized devices, plus regular scans for rogue access points
    - Multimodal authentication
    - A larger DMZ
    - Cycle billing
-1. Why should program changes be tested in a separate environment rather than on the live system?
+1. Why should program changes be tested in a separate environment rather than on the live system? {ais11-security-q019}
    - Errors in the change could disrupt or corrupt the live system
    - Testing on the live system is illegal
    - It makes the change faster
    - Live systems cannot run new code
-1. Why do Internet of Things (IoT) devices increase security risk?
+1. Why do Internet of Things (IoT) devices increase security risk? {ais11-security-q020}
    - Each device is another endpoint that could be used to get into the network
    - IoT devices cannot be connected to networks
    - IoT devices always encrypt their data

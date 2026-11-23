@@ -355,112 +355,112 @@ Monitoring checks that controls are working, and fixes them when they're not:
 
 ## Practice Questions
 
-1. A threat has an impact of $50,000 and a likelihood of 10%. What is the expected loss?
+1. A threat has an impact of $50,000 and a likelihood of 10%. What is the expected loss? {ais10-controls-q001}
    - $5,000
    - $50,000
    - $500,000
    - $45,000
-1. A control would reduce the expected loss from a threat from $8,000 to $2,000. When is it worth implementing?
+1. A control would reduce the expected loss from a threat from $8,000 to $2,000. When is it worth implementing? {ais10-controls-q002}
    - When it costs less than $6,000
    - When it costs less than $8,000
    - When it costs less than $2,000
    - Always, since it reduces risk
-1. A bank reconciliation reveals an unrecorded withdrawal. What type of control is the bank reconciliation?
+1. A bank reconciliation reveals an unrecorded withdrawal. What type of control is the bank reconciliation? {ais10-controls-q003}
    - Detective
    - Preventive
    - Corrective
    - Diagnostic
-1. Requiring a password before an employee can log in is what type of control?
+1. Requiring a password before an employee can log in is what type of control? {ais10-controls-q004}
    - Preventive
    - Detective
    - Corrective
    - Interactive
-1. An edit check rejects a sales order with a negative quantity. What type of control is this?
+1. An edit check rejects a sales order with a negative quantity. What type of control is this? {ais10-controls-q005}
    - Application control
    - General control
    - Boundary system
    - Corrective control
-1. Which law requires public companies to maintain a system of internal accounting controls and prohibits bribing foreign officials?
+1. Which law requires public companies to maintain a system of internal accounting controls and prohibits bribing foreign officials? {ais10-controls-q006}
    - Foreign Corrupt Practices Act (FCPA)
    - Sarbanes-Oxley Act (SOX)
    - General Data Protection Regulation (GDPR)
    - Health Insurance Portability and Accountability Act (HIPAA)
-1. Which organization was created by the Sarbanes-Oxley Act to regulate audits of public companies?
+1. Which organization was created by the Sarbanes-Oxley Act to regulate audits of public companies? {ais10-controls-q007}
    - Public Company Accounting Oversight Board (PCAOB)
    - Committee of Sponsoring Organizations (COSO)
    - ISACA
    - Financial Accounting Standards Board (FASB)
-1. Which framework focuses specifically on IT governance and control?
+1. Which framework focuses specifically on IT governance and control? {ais10-controls-q008}
    - COBIT
    - COSO Internal Control–Integrated Framework
    - COSO-ERM
    - GAAP
-1. Which is NOT one of the five components of the COSO Internal Control–Integrated Framework?
+1. Which is NOT one of the five components of the COSO Internal Control–Integrated Framework? {ais10-controls-q009}
    - Segregation of duties
    - Control environment
    - Risk assessment
    - Monitoring
-1. Which COSO component is the foundation for all of the others?
+1. Which COSO component is the foundation for all of the others? {ais10-controls-q010}
    - Control environment
    - Control activities
    - Monitoring
    - Information and communication
-1. A company's audit committee is made up of the controller, treasurer, and financial vice president. What is the problem?
+1. A company's audit committee is made up of the controller, treasurer, and financial vice president. What is the problem? {ais10-controls-q011}
    - The audit committee should be made up of independent outside directors
    - The audit committee is too small
    - The controller should not be on any committees
    - There is no problem
-1. A company buys insurance against fire damage to its warehouse. Which risk response is this?
+1. A company buys insurance against fire damage to its warehouse. Which risk response is this? {ais10-controls-q012}
    - Share
    - Reduce
    - Accept
    - Avoid
-1. A company stops selling a product line because of product liability risk. Which risk response is this?
+1. A company stops selling a product line because of product liability risk. Which risk response is this? {ais10-controls-q013}
    - Avoid
    - Share
    - Accept
    - Reduce
-1. What is residual risk?
+1. What is residual risk? {ais10-controls-q014}
    - The risk that remains after controls are put in place
    - The risk that exists before any controls are put in place
    - The amount of risk a company is willing to accept
    - The probability that a threat will occur
-1. Which three functions should be segregated?
+1. Which three functions should be segregated? {ais10-controls-q015}
    - Authorization, recording, and custody
    - Planning, organizing, and controlling
    - Input, processing, and output
    - Preventive, detective, and corrective
-1. An employee who receives customer checks in the mail also posts payments to customer accounts. Which two functions are combined?
+1. An employee who receives customer checks in the mail also posts payments to customer accounts. Which two functions are combined? {ais10-controls-q016}
    - Custody and recording
    - Authorization and custody
    - Authorization and recording
    - Recording and monitoring
-1. Segregation of duties is least effective against which threat?
+1. Segregation of duties is least effective against which threat? {ais10-controls-q017}
    - Collusion between two employees
    - A single employee stealing cash
    - Recording fictitious transactions
    - Unauthorized purchases
-1. Why should programmers not have access to run programs on live company data?
+1. Why should programmers not have access to run programs on live company data? {ais10-controls-q018}
    - They could change a program to commit fraud and then run it
    - Programmers do not understand accounting
    - It slows down processing
    - It violates the FCPA
-1. A cashier can ring up routine sales without a manager's approval. What type of authorization is this?
+1. A cashier can ring up routine sales without a manager's approval. What type of authorization is this? {ais10-controls-q019}
    - General authorization
    - Specific authorization
    - Digital signature
    - Boundary system
-1. At a movie theater, the cashier sells prenumbered tickets and a separate employee collects them at the door. Which risk remains?
+1. At a movie theater, the cashier sells prenumbered tickets and a separate employee collects them at the door. Which risk remains? {ais10-controls-q020}
    - The cashier and ticket taker could collude
    - The cashier could keep cash without issuing tickets
    - Customers could enter without a ticket
    - Ticket sales could not be reconciled to cash
-1. A company has reported higher earnings for 25 straight quarters, but earnings are now leveling off. Why does this concern an auditor?
+1. A company has reported higher earnings for 25 straight quarters, but earnings are now leveling off. Why does this concern an auditor? {ais10-controls-q021}
    - It creates pressure on management to misstate results
    - It shows the control environment is strong
    - It means the company has no inherent risk
    - It violates COBIT
-1. Purchasing agents wear clothing from major vendors and the purchasing manager vacations on a vendor's boat. What should an auditor be concerned about?
+1. Purchasing agents wear clothing from major vendors and the purchasing manager vacations on a vendor's boat. What should an auditor be concerned about? {ais10-controls-q022}
    - Kickbacks influencing which suppliers are chosen
    - Lapping
    - Inaccurate inventory counts

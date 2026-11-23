@@ -397,152 +397,152 @@ Before scaling, a $1,000 salary difference swamps a 10-year experience differenc
 
 ## Practice Questions
 
-1. Which type of data can take on any value within a range, with its precision set by the measuring tool?
+1. Which type of data can take on any value within a range, with its precision set by the measuring tool? {ml02-data-and-distributions-q001}
    - Continuous
    - Discrete
    - Categorical
    - Binomial
-1. A survey asks respondents to rate a course from 1 to 5. What type of data is the rating?
+1. A survey asks respondents to rate a course from 1 to 5. What type of data is the rating? {ml02-data-and-distributions-q002}
    - Discrete
    - Continuous
    - Categorical
    - Uniform
-1. A dataset stores zip codes as the numbers 26501, 26505, and 26508. What type of data is this?
+1. A dataset stores zip codes as the numbers 26501, 26505, and 26508. What type of data is this? {ml02-data-and-distributions-q003}
    - Categorical, because the numbers name places rather than measure anything
    - Continuous, because the values are numeric
    - Discrete, because there is a limited number of zip codes
    - It depends on whether they are stored as int or float
-1. Which quick test best identifies categorical data?
+1. Which quick test best identifies categorical data? {ml02-data-and-distributions-q004}
    - Ask whether the average of the values is meaningful
    - Check whether Python stores it as a string
    - Check whether the values are whole numbers
    - Count whether there are fewer than 10 unique values
-1. Why is a bar chart a poor choice for continuous data?
+1. Why is a bar chart a poor choice for continuous data? {ml02-data-and-distributions-q005}
    - It produces many very small bars that are hard to read
    - Bar charts cannot display numeric values
    - It implies values exist between the categories
    - Bar charts require exactly two variables
-1. Why is a line chart a poor choice for categorical data?
+1. Why is a line chart a poor choice for categorical data? {ml02-data-and-distributions-q006}
    - It implies meaningful values exist between the categories
    - Categories cannot be sorted
    - Lines can only show continuous time
    - It hides the count of each category
-1. What is "jitter" used for?
+1. What is "jitter" used for? {ml02-data-and-distributions-q007}
    - Spreading out overlapping points on a scatterplot so they can be seen
    - Removing outliers before plotting
    - Smoothing a line chart
    - Randomly sampling a large dataset
-1. Which measure of central tendency works for categorical data?
+1. Which measure of central tendency works for categorical data? {ml02-data-and-distributions-q008}
    - Mode
    - Mean
    - Median
    - Variance
-1. Which measure of central tendency is most affected by an outlier?
+1. Which measure of central tendency is most affected by an outlier? {ml02-data-and-distributions-q009}
    - Mean
    - Median
    - Mode
    - Interquartile range
-1. A dataset has mean 193 and median 53.5. What does this suggest?
+1. A dataset has mean 193 and median 53.5. What does this suggest? {ml02-data-and-distributions-q010}
    - A strong positive skew, with a long right tail
    - A strong negative skew, with a long left tail
    - A symmetric distribution
    - A uniform distribution
-1. In a positively skewed distribution, what is the typical ordering?
+1. In a positively skewed distribution, what is the typical ordering? {ml02-data-and-distributions-q011}
    - Mean > median > mode
    - Mean < median < mode
    - Mean = median = mode
    - Median > mean > mode
-1. How is variance defined?
+1. How is variance defined? {ml02-data-and-distributions-q012}
    - The mean of the squared distances between each value and the mean
    - The difference between the largest and smallest value
    - The square root of the standard deviation
    - The distance between the mean and the median
-1. Why is standard deviation usually reported instead of variance?
+1. Why is standard deviation usually reported instead of variance? {ml02-data-and-distributions-q013}
    - It is in the same units as the original data
    - It is always a smaller number
    - It is not affected by outliers
    - It does not require calculating the mean
-1. Quartiles split sorted data into how many groups?
+1. Quartiles split sorted data into how many groups? {ml02-data-and-distributions-q014}
    - 4
    - 10
    - 25
    - 100
-1. Quantiles that split data into 10 groups are called what?
+1. Quantiles that split data into 10 groups are called what? {ml02-data-and-distributions-q015}
    - Deciles
    - Quartiles
    - Percentiles
    - Outliers
-1. What is the IQR?
+1. What is the IQR? {ml02-data-and-distributions-q016}
    - Q3 minus Q1, covering the middle half of the data
    - The largest value minus the smallest value
    - The mean plus or minus one standard deviation
    - The number of outliers in the dataset
-1. Under the common outlier rule, a value is flagged when it falls how far beyond the quartiles?
+1. Under the common outlier rule, a value is flagged when it falls how far beyond the quartiles? {ml02-data-and-distributions-q017}
    - More than 1.5 IQRs
    - More than 1 standard deviation
    - More than 2 IQRs
    - Outside the 10th and 90th percentiles
-1. `scores.std()` in pandas returns 8.59 but `np.std(scores)` returns 7.95. Why?
+1. `scores.std()` in pandas returns 8.59 but `np.std(scores)` returns 7.95. Why? {ml02-data-and-distributions-q018}
    - Pandas defaults to the sample standard deviation and NumPy to the population version
    - NumPy rounds its result
    - Pandas excludes outliers automatically
    - One of the two is calculating variance instead
-1. Which pandas method returns count, mean, standard deviation, min, quartiles, and max in one call?
+1. Which pandas method returns count, mean, standard deviation, min, quartiles, and max in one call? {ml02-data-and-distributions-q019}
    - `describe()`
    - `summary()`
    - `value_counts()`
    - `info()`
-1. Which distribution is symmetric and bell-shaped, with most values near the mean?
+1. Which distribution is symmetric and bell-shaped, with most values near the mean? {ml02-data-and-distributions-q020}
    - Normal
    - Uniform
    - Binomial
    - Skewed
-1. Under the 68-95-99.7 rule, about what share of values falls within two standard deviations of the mean?
+1. Under the 68-95-99.7 rule, about what share of values falls within two standard deviations of the mean? {ml02-data-and-distributions-q021}
    - 95%
    - 68%
    - 99.7%
    - 50%
-1. Rolling a fair die produces which distribution?
+1. Rolling a fair die produces which distribution? {ml02-data-and-distributions-q022}
    - Uniform
    - Normal
    - Binomial
    - Lognormal
-1. You count how many heads appear in 10 coin flips, repeated many times. Which distribution describes the counts?
+1. You count how many heads appear in 10 coin flips, repeated many times. Which distribution describes the counts? {ml02-data-and-distributions-q023}
    - Binomial
    - Bernoulli
    - Uniform
    - Normal
-1. What is the difference between a Bernoulli trial and a binomial distribution?
+1. What is the difference between a Bernoulli trial and a binomial distribution? {ml02-data-and-distributions-q024}
    - A Bernoulli trial is a single yes/no outcome; the binomial counts successes across many trials
    - A Bernoulli trial applies to dice and the binomial to coins
    - They are two names for the same thing
    - A Bernoulli trial requires a normal distribution
-1. Which transformation is most useful for a right-skewed variable such as income?
+1. Which transformation is most useful for a right-skewed variable such as income? {ml02-data-and-distributions-q025}
    - Log transformation
    - Min-max scaling
    - Z-score scaling
    - No transformation, since skew does not affect models
-1. After a z-score transformation, what are the mean and standard deviation of the data?
+1. After a z-score transformation, what are the mean and standard deviation of the data? {ml02-data-and-distributions-q026}
    - Mean 0 and standard deviation 1
    - Mean 1 and standard deviation 0
    - Mean 0 and standard deviation 0
    - Unchanged from the original data
-1. What range does min-max scaling produce?
+1. What range does min-max scaling produce? {ml02-data-and-distributions-q027}
    - 0 to 1
    - -1 to 1
    - -3 to 3
    - The original range, recentered on zero
-1. Why standardize variables before k-means clustering?
+1. Why standardize variables before k-means clustering? {ml02-data-and-distributions-q028}
    - Otherwise a large-scale variable dominates the distance calculations
    - Clustering algorithms cannot read floats
    - It removes outliers from the dataset
    - It converts categorical data into numbers
-1. What happens when you run `np.log(0)`?
+1. What happens when you run `np.log(0)`? {ml02-data-and-distributions-q029}
    - It returns `-inf` with a warning, so use `np.log1p()` when the data contains zeros
    - It returns 0
    - It returns 1
    - It silently drops the value from the dataset
-1. Being flagged as an outlier by the 1.5 IQR rule means what?
+1. Being flagged as an outlier by the 1.5 IQR rule means what? {ml02-data-and-distributions-q030}
    - The value deserves investigation, which may or may not lead to removing it
    - The value is definitely a data-entry error and should be deleted
    - The dataset is not normally distributed

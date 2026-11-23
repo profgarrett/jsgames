@@ -299,162 +299,162 @@ The equipment picker is a separate question from the threshold. It swaps in a di
 
 ## Practice Questions
 
-1. What kind of variable does a classification model predict?
+1. What kind of variable does a classification model predict? {ml03-category-prediction-q001}
    - A category, such as yes/no
    - A continuous number, such as price
    - A date
    - A probability distribution's variance
-1. In a confusion matrix, what does a False Positive mean?
+1. In a confusion matrix, what does a False Positive mean? {ml03-category-prediction-q002}
    - The model predicted positive, but the actual value was negative
    - The model predicted negative, but the actual value was positive
    - The model predicted negative, and the actual value was negative
    - The model predicted positive, and the actual value was positive
-1. A hunter's model says "deer" when the shape is actually Kermit. Which cell is this?
+1. A hunter's model says "deer" when the shape is actually Kermit. Which cell is this? {ml03-category-prediction-q003}
    - False Positive
    - False Negative
    - True Positive
    - True Negative
-1. A hunter's model says "Kermit" when the shape is actually a deer. Which cell is this?
+1. A hunter's model says "Kermit" when the shape is actually a deer. Which cell is this? {ml03-category-prediction-q004}
    - False Negative
    - False Positive
    - True Negative
    - True Positive
-1. In a fraud model, which outcome should be labeled the positive class?
+1. In a fraud model, which outcome should be labeled the positive class? {ml03-category-prediction-q005}
    - Fraud, because it is the outcome you are trying to detect
    - Ok, because it is the more common outcome
    - Whichever appears first alphabetically
    - Whichever is more desirable in real life
-1. What is the formula for accuracy?
+1. What is the formula for accuracy? {ml03-category-prediction-q006}
    - (TP + TN) / (TP + TN + FP + FN)
    - TP / (TP + FP)
    - TP / (TP + FN)
    - TN / (TN + FP)
-1. What is the formula for precision?
+1. What is the formula for precision? {ml03-category-prediction-q007}
    - TP / (TP + FP)
    - TP / (TP + FN)
    - (TP + TN) / (TP + TN + FP + FN)
    - TN / (TN + FP)
-1. What is the formula for recall?
+1. What is the formula for recall? {ml03-category-prediction-q008}
    - TP / (TP + FN)
    - TP / (TP + FP)
    - TN / (TN + FP)
    - (TP + TN) / (TP + TN + FP + FN)
-1. Which question does precision answer?
+1. Which question does precision answer? {ml03-category-prediction-q009}
    - When the model predicted positive, how often was it right?
    - Of all the actual positives, how many did the model catch?
    - How often was the model right about anything?
    - How many negatives did the model correctly clear?
-1. Which question does recall answer?
+1. Which question does recall answer? {ml03-category-prediction-q010}
    - Of all the actual positives, how many did the model catch?
    - When the model predicted positive, how often was it right?
    - How often was the model right about anything?
    - How many predictions did the model make in total?
-1. In the fraud example (TP=2, FN=1, FP=2, TN=1), what is the accuracy?
+1. In the fraud example (TP=2, FN=1, FP=2, TN=1), what is the accuracy? {ml03-category-prediction-q011}
    - 50%
    - 67%
    - 33%
    - 75%
-1. In the fraud example (TP=2, FN=1, FP=2, TN=1), what is the precision?
+1. In the fraud example (TP=2, FN=1, FP=2, TN=1), what is the precision? {ml03-category-prediction-q012}
    - 50%
    - 67%
    - 33%
    - 100%
-1. In the fraud example (TP=2, FN=1, FP=2, TN=1), what is the recall?
+1. In the fraud example (TP=2, FN=1, FP=2, TN=1), what is the recall? {ml03-category-prediction-q013}
    - 67%
    - 50%
    - 33%
    - 100%
-1. What is the F1 score?
+1. What is the F1 score? {ml03-category-prediction-q014}
    - The harmonic mean of precision and recall
    - The simple average of precision and recall
    - Accuracy adjusted for class imbalance
    - The area under the ROC curve
-1. Why does F1 use the harmonic mean rather than a simple average?
+1. Why does F1 use the harmonic mean rather than a simple average? {ml03-category-prediction-q015}
    - So a model that scores 1.0 on one metric and 0.0 on the other gets 0, not 0.5
    - Because it is faster to compute
    - Because precision is always larger than recall
    - So the result is always above 0.5
-1. A model predicts "not fraud" for all 1,000 transactions, 10 of which are fraud. What is its accuracy?
+1. A model predicts "not fraud" for all 1,000 transactions, 10 of which are fraud. What is its accuracy? {ml03-category-prediction-q016}
    - 99%
    - 0%
    - 50%
    - 1%
-1. A model predicts "not fraud" for all 1,000 transactions, 10 of which are fraud. What is its recall?
+1. A model predicts "not fraud" for all 1,000 transactions, 10 of which are fraud. What is its recall? {ml03-category-prediction-q017}
    - 0%
    - 99%
    - 50%
    - 100%
-1. What is the accuracy paradox?
+1. What is the accuracy paradox? {ml03-category-prediction-q018}
    - A useless model can score high accuracy by always predicting the majority class
    - Accuracy decreases as a model improves
    - Precision and recall cannot both be high
    - Accuracy is undefined when classes are balanced
-1. Which metric is least trustworthy when one class is very rare?
+1. Which metric is least trustworthy when one class is very rare? {ml03-category-prediction-q019}
    - Accuracy
    - Recall
    - Precision
    - F1
-1. How can a model achieve 100% recall?
+1. How can a model achieve 100% recall? {ml03-category-prediction-q020}
    - By predicting positive for every case
    - By predicting negative for every case
    - By predicting positive only when certain
    - By balancing the classes first
-1. For a cancer screening test, which metric matters most?
+1. For a cancer screening test, which metric matters most? {ml03-category-prediction-q021}
    - Recall, because missing a sick patient is the costly error
    - Precision, because a false alarm is the costly error
    - Specificity, because most patients are healthy
    - Accuracy, because it uses all four cells
-1. For a spam filter, which metric matters most?
+1. For a spam filter, which metric matters most? {ml03-category-prediction-q022}
    - Precision, because sending a real email to junk is the costly error
    - Recall, because missing spam is the costly error
    - Accuracy, because spam and real mail are balanced
    - Support, because it counts the messages
-1. Why might two fraud models call for different metrics?
+1. Why might two fraud models call for different metrics? {ml03-category-prediction-q023}
    - Because the cost of a false positive depends on what the prediction triggers
    - Because fraud rates differ by industry
    - Because one uses a confusion matrix and one does not
    - Because precision is undefined for some models
-1. What does the "support" column in `classification_report()` show?
+1. What does the "support" column in `classification_report()` show? {ml03-category-prediction-q024}
    - The number of actual cases in each class
    - The confidence of the model's predictions
    - The number of features used
    - The threshold applied to each class
-1. Most classifiers actually output what, before a category is assigned?
+1. Most classifiers actually output what, before a category is assigned? {ml03-category-prediction-q025}
    - A probability, converted to a category by a threshold
    - A confusion matrix
    - An accuracy score
    - A category directly, with no intermediate step
-1. What happens when you raise the classification threshold from 0.5 to 0.7?
+1. What happens when you raise the classification threshold from 0.5 to 0.7? {ml03-category-prediction-q026}
    - Precision generally rises and recall generally falls
    - Precision generally falls and recall generally rises
    - Both rise
    - Neither changes, since the model is unchanged
-1. What does the ROC curve plot?
+1. What does the ROC curve plot? {ml03-category-prediction-q027}
    - Recall against the false positive rate, across all thresholds
    - Precision against recall, at a fixed threshold
    - Accuracy against the number of predictions
    - True positives against true negatives
-1. What is the false positive rate equal to?
+1. What is the false positive rate equal to? {ml03-category-prediction-q028}
    - 1 − specificity
    - 1 − recall
    - 1 − precision
    - 1 − accuracy
-1. What does an AUC of 0.5 indicate?
+1. What does an AUC of 0.5 indicate? {ml03-category-prediction-q029}
    - The model performs no better than a coin flip
    - The model is perfect
    - Half of the predictions were positive
    - The classes are perfectly balanced
-1. How can you interpret an AUC of 0.81?
+1. How can you interpret an AUC of 0.81? {ml03-category-prediction-q030}
    - A randomly chosen positive case scores higher than a randomly chosen negative case about 81% of the time
    - The model is correct on 81% of predictions
    - 81% of positive cases were caught
    - 81% of positive predictions were correct
-1. What is the main advantage of AUC over accuracy?
+1. What is the main advantage of AUC over accuracy? {ml03-category-prediction-q031}
    - It evaluates the model across all thresholds rather than just one
    - It is always higher than accuracy
    - It does not require a confusion matrix
    - It works on continuous target variables
-1. An AUC below 0.5 usually indicates what?
+1. An AUC below 0.5 usually indicates what? {ml03-category-prediction-q032}
    - Something is wrong, often reversed labels
    - An unusually difficult dataset
    - A perfectly calibrated model

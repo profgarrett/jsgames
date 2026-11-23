@@ -368,151 +368,151 @@ Potential problems include:
 
 ## Practice Questions
 
-1. Why are data errors described as "silent"?
+1. Why are data errors described as "silent"? {dv20-data-q001}
    - The software will not warn you when you make a mistake
    - The errors are hidden in fields you cannot open
    - The errors only appear after the chart is published
    - The errors are too small to change any results
 
-1. A field's *storage type* describes:
+1. A field's *storage type* describes: {dv20-data-q002}
    - How the software stores the value
    - Which comparisons and calculations are meaningful
    - How many rows the table contains
    - Whether the field is a primary or foreign key
 
-1. Why should a ZIP Code be stored as text rather than a number?
+1. Why should a ZIP Code be stored as text rather than a number? {dv20-data-q003}
    - To preserve leading zeros
    - To allow it to be summed
    - To make it sort numerically
    - To let the software treat it as an ordinal value
 
-1. A key that uniquely identifies a row in *another* table is a:
+1. A key that uniquely identifies a row in *another* table is a: {dv20-data-q004}
    - Foreign key
    - Primary key
    - Composite key
    - Surrogate key
 
-1. Two or more fields combined to identify a record form a:
+1. Two or more fields combined to identify a record form a: {dv20-data-q005}
    - Composite key
    - Foreign key
    - Nominal key
    - Coded key
 
-1. Which field is measured on a nominal scale?
+1. Which field is measured on a nominal scale? {dv20-data-q006}
    - State
    - Revenue
    - Temperature in Celsius
    - A 1-5 star rating
 
-1. A 1-5 satisfaction rating is best described as:
+1. A 1-5 satisfaction rating is best described as: {dv20-data-q007}
    - Ordinal
    - Nominal
    - Interval
    - Ratio
 
-1. Temperature in Fahrenheit is an interval variable because:
+1. Temperature in Fahrenheit is an interval variable because: {dv20-data-q008}
    - Distances between values are equal, but there is no meaningful zero
    - Both the distances and the zero point are meaningful
    - The categories have an order but unequal distances
    - The values have no inherent order
 
-1. Which statement is true of a ratio variable?
+1. Which statement is true of a ratio variable? {dv20-data-q009}
    - $200 in revenue is meaningfully twice $100
    - 60°F is twice as hot as 30°F
    - A 4-star rating is twice as good as a 2-star rating
    - Customer ID 200 is twice customer ID 100
 
-1. `Male`, `M`, and `male` appearing in the same field is a problem of:
+1. `Male`, `M`, and `male` appearing in the same field is a problem of: {dv20-data-q010}
    - Coding
    - Storage type
    - Measurement scale
    - Aggregation
 
-1. A document explaining what fields and coded values mean is a:
+1. A document explaining what fields and coded values mean is a: {dv20-data-q011}
    - Data dictionary or codebook
    - Primary key
    - Roll-up table
    - Data provenance report
 
-1. A table showing each student's current GPA, one row per student, for Fall 2026 is:
+1. A table showing each student's current GPA, one row per student, for Fall 2026 is: {dv20-data-q012}
    - Cross-sectional data
    - Longitudinal data
    - Roll-up data
    - Wide data
 
-1. Longitudinal data means that:
+1. Longitudinal data means that: {dv20-data-q013}
    - The same person or item can appear in multiple rows
    - Each entity appears exactly once
    - The table contains summary rows
    - The values of one variable are spread across columns
 
-1. What is the main risk of roll-up data?
+1. What is the main risk of roll-up data? {dv20-data-q014}
    - Summing every row double-counts the totals
    - Values are stored with the wrong storage type
    - The measurement scale is ambiguous
    - Categories are coded inconsistently
 
-1. Which is *not* a common way to identify a summary row?
+1. Which is *not* a common way to identify a summary row? {dv20-data-q015}
    - The number of decimal places in the value
    - A label such as `Total`, `Subtotal`, or `All`
    - A blank key value
    - A flag supplied by the data source
 
-1. In a table with columns for Math, English, and History scores, the data is:
+1. In a table with columns for Math, English, and History scores, the data is: {dv20-data-q016}
    - Wide
    - Long
    - Longitudinal
    - Cross-sectional
 
-1. Long data is generally preferred for:
+1. Long data is generally preferred for: {dv20-data-q017}
    - Data visualization
    - Human-readable printed reports
    - Reducing the number of rows
    - Storing primary keys
 
-1. Which is *not* a common representation of a missing value?
+1. Which is *not* a common representation of a missing value? {dv20-data-q018}
    - `0.00`
    - `NULL`
    - `"N/A"`
    - `-999`
 
-1. Before removing or replacing missing values, an analyst should:
+1. Before removing or replacing missing values, an analyst should: {dv20-data-q019}
    - Determine why they are missing
    - Replace them with the column mean
    - Delete the affected rows
    - Convert them to zero
 
-1. An employee age of `150` is best described as:
+1. An employee age of `150` is best described as: {dv20-data-q020}
    - An invalid value
    - A missing value
    - An outlier
    - A duplicate
 
-1. Why should outliers not be removed automatically?
+1. Why should outliers not be removed automatically? {dv20-data-q021}
    - Unusual observations may be the most important records in the dataset
    - Removing them requires a data dictionary
    - Outliers are always caused by data-entry errors
    - Most software cannot detect them
 
-1. Which is *not* listed as a common method for identifying outliers?
+1. Which is *not* listed as a common method for identifying outliers? {dv20-data-q022}
    - Checking for leading zeros
    - Examining minimum and maximum values
    - Using a box plot
    - Calculating the interquartile range
 
-1. A customer ID appearing many times in a transaction table:
+1. A customer ID appearing many times in a transaction table: {dv20-data-q023}
    - Is expected, because a customer can make many purchases
    - Always indicates duplicate records
    - Means the field is a composite key
    - Means the table is cross-sectional
 
-1. Which aggregation is appropriate for a ZIP Code field?
+1. Which aggregation is appropriate for a ZIP Code field? {dv20-data-q024}
    - Count or distinct count
    - Sum
    - Mean
    - Median
 
-1. Which is a discrete variable?
+1. Which is a discrete variable? {dv20-data-q025}
    - Customer Category
    - Delivery time
    - Product weight

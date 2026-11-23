@@ -16,6 +16,18 @@ const router = express.Router();
 
 import { user_require_logged_in, user_require_admin, nocache, log_error } from './network';
 import { run_mysql_query, to_utc, from_utc_to_myql } from './mysql';
+import { getStudyIndex } from './studyIndex';
+import type { IStudyChapter } from './../shared/studyPlan';
+
+// The course chapter a page slug belongs to, or null.
+const find_chapter_for_page = (page: string): IStudyChapter | null => {
+	const slug = page.replace(/^\/?(pages\/)?/, '').replace(/\/$/, '');
+	for (const course of getStudyIndex().courses.values()) {
+		const chapter = course.chapters.find((c) => c.slug === slug || c.slug === `${slug}/index`);
+		if (chapter) return chapter;
+	}
+	return null;
+};
 
 import type { Request, Response, NextFunction } from 'express';
 
@@ -179,6 +191,28 @@ router.get('/results',
 	try {
 		const page = sanitize_page(req.query.page);
 		if (page === null) return res.status(400).json({ error: 'invalid page' });
+
+		// Answers now live in the study answer log (src/server/app_study.ts),
+		// keyed by each question's code; old quizviews rows are imported into
+		// it by POST /api/study/admin/migrate-quizviews. Pages outside any
+		// course hub still read the old table.
+		const chapter = find_chapter_for_page(page);
+		if (chapter !== null) {
+			if (chapter.questionIds.length === 0) return res.json({ page, questions: [] });
+			const sql = `SELECT item_id, response AS answer, correct, COUNT(*) AS n
+				FROM study_answers
+				WHERE item_id IN (${chapter.questionIds.map(() => '?').join(', ')})
+				GROUP BY item_id, response, correct`;
+			const rows = await run_mysql_query(sql, chapter.questionIds);
+			const index = getStudyIndex();
+			const named = (Array.isArray(rows) ? rows : []).map((row: any) => ({
+				question: index.items.get(row.item_id)?.prompt ?? row.item_id,
+				answer: row.answer ?? '',
+				correct: row.correct,
+				n: row.n,
+			}));
+			return res.json({ page, questions: summarize_quizviews(named) });
+		}
 
 		// Group in SQL so only one row per (question, answer) crosses the wire.
 		const sql = `SELECT question, answer, correct, COUNT(*) AS n

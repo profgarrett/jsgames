@@ -388,102 +388,102 @@ print(list(range(0, 10, 2)))# [0, 2, 4, 6, 8]  step by 2
 
 ## Practice Questions
 
-1. What type is the value `3.14`?
+1. What type is the value `3.14`? {py01-syntax-q001}
    - Float
    - Integer
    - String
    - Boolean
-1. Which of these is a valid boolean in Python?
+1. Which of these is a valid boolean in Python? {py01-syntax-q002}
    - `True`
    - `TRUE`
    - `true`
    - `T`
-1. What does `print(7 == '7')` display?
+1. What does `print(7 == '7')` display? {py01-syntax-q003}
    - `False`, because an integer and a string are never equal
    - `True`, because both hold the value seven
    - `7`
    - An error, because you cannot compare different types
-1. What is the difference between `=` and `==`?
+1. What is the difference between `=` and `==`? {py01-syntax-q004}
    - `=` stores a value in a variable, `==` tests whether two values are equal
    - `=` tests whether two values are equal, `==` stores a value in a variable
    - They do the same thing, but `==` is preferred
    - `=` works on numbers and `==` works on strings
-1. What is the result of `'7' + '3'`?
+1. What is the result of `'7' + '3'`? {py01-syntax-q005}
    - `'73'`
    - `10`
    - `'10'`
    - An error, because you cannot add strings
-1. What is the result of `8 % 3`?
+1. What is the result of `8 % 3`? {py01-syntax-q006}
    - 2
    - 2.666
    - 3
    - 0
-1. What is the result of `10 // 3`?
+1. What is the result of `10 // 3`? {py01-syntax-q007}
    - 3
    - 3.333
    - 1
    - 4
-1. Which operator raises 2 to the power of 8?
+1. Which operator raises 2 to the power of 8? {py01-syntax-q008}
    - `2 ** 8`
    - `2 ^ 8`
    - `2 * * 8`
    - `2 exp 8`
-1. What is the result of `3 * 2 ** 2 + 1`?
+1. What is the result of `3 * 2 ** 2 + 1`? {py01-syntax-q009}
    - 13
    - 37
    - 19
    - 15
-1. What does `10 / 2` return?
+1. What does `10 / 2` return? {py01-syntax-q010}
    - `5.0`, a float
    - `5`, an integer
    - `5`, a string
    - An error, because the result is not fractional
-1. What symbol keeps Python from executing the rest of a line?
+1. What symbol keeps Python from executing the rest of a line? {py01-syntax-q011}
    - `#`
    - `//`
    - `--`
    - `%`
-1. Which index returns the first item of the list `my_list`?
+1. Which index returns the first item of the list `my_list`? {py01-syntax-q012}
    - `my_list[0]`
    - `my_list[1]`
    - `my_list[-1]`
    - `my_list.first()`
-1. Given `my_list = [10, 20, 30, 40, 50]`, what does `my_list[-1]` return?
+1. Given `my_list = [10, 20, 30, 40, 50]`, what does `my_list[-1]` return? {py01-syntax-q013}
    - 50
    - 10
    - 40
    - An error, because indexes cannot be negative
-1. Given `my_list = [10, 20, 30, 40, 50]`, what happens when you run `my_list[5]`?
+1. Given `my_list = [10, 20, 30, 40, 50]`, what happens when you run `my_list[5]`? {py01-syntax-q014}
    - An IndexError, because the valid indexes are 0 through 4
    - It returns 50, the fifth item
    - It returns `None`
    - It adds a sixth item to the list
-1. Given `my_list = [10, 20, 30, 40, 50]`, what does `my_list[1:3]` return?
+1. Given `my_list = [10, 20, 30, 40, 50]`, what does `my_list[1:3]` return? {py01-syntax-q015}
    - `[20, 30]`
    - `[20, 30, 40]`
    - `[10, 20, 30]`
    - `[10, 20]`
-1. Why does `my_list[1:3]` return two items rather than three?
+1. Why does `my_list[1:3]` return two items rather than three? {py01-syntax-q016}
    - The end of a slice is exclusive
    - The start of a slice is exclusive
    - Slices always drop the largest value
    - Lists are 1-based, so index 3 does not exist
-1. What happens when you try `my_tuple[1] = 25`?
+1. What happens when you try `my_tuple[1] = 25`? {py01-syntax-q017}
    - A TypeError, because tuples cannot be changed after they are created
    - The second item becomes 25
    - The tuple grows by one item
    - The tuple is converted to a list automatically
-1. What does the line `x, y = 1, 2` do?
+1. What does the line `x, y = 1, 2` do? {py01-syntax-q018}
    - Assigns 1 to `x` and 2 to `y` using a tuple
    - Assigns the tuple `(1, 2)` to both `x` and `y`
    - Creates a list containing `x`, `y`, 1, and 2
    - Raises an error, because you can only assign one variable per line
-1. What does `list(range(0, 10))` produce?
+1. What does `list(range(0, 10))` produce? {py01-syntax-q019}
    - The numbers 0 through 9
    - The numbers 0 through 10
    - The numbers 1 through 10
    - The numbers 1 through 9
-1. Which comparison operator means "not equal to"?
+1. Which comparison operator means "not equal to"? {py01-syntax-q020}
    - `!=`
    - `=!`
    - `<>`

@@ -195,97 +195,97 @@ People who make up numbers tend to spread first digits evenly. If 15% of a clerk
 
 ## Practice Questions
 
-1. Which type of threat to an AIS is most common?
+1. Which type of threat to an AIS is most common? {ais08-fraud-q001}
    - Unintentional acts, such as human error
    - Natural disasters
    - Sabotage
    - Equipment malfunctions
-1. Which is NOT one of the elements required for an act to be legally considered fraud?
+1. Which is NOT one of the elements required for an act to be legally considered fraud? {ais08-fraud-q002}
    - The perpetrator used a computer
    - A false statement or representation
    - An intent to deceive
    - The victim suffered a loss
-1. An employee takes inventory home and sells it online. What category of fraud is this?
+1. An employee takes inventory home and sells it online. What category of fraud is this? {ais08-fraud-q003}
    - Misappropriation of assets
    - Fraudulent financial reporting
    - Corruption
    - Investment fraud
-1. Executives record fictitious sales to meet analysts' earnings expectations. What category of fraud is this?
+1. Executives record fictitious sales to meet analysts' earnings expectations. What category of fraud is this? {ais08-fraud-q004}
    - Fraudulent financial reporting
    - Misappropriation of assets
    - Check kiting
    - Lapping
-1. Compared with misappropriation of assets, fraudulent financial reporting is:
+1. Compared with misappropriation of assets, fraudulent financial reporting is: {ais08-fraud-q005}
    - Less common, but much more costly per case
    - More common, and more costly per case
    - More common, but less costly per case
    - About equally common and equally costly
-1. What are the three sides of the fraud triangle?
+1. What are the three sides of the fraud triangle? {ais08-fraud-q006}
    - Pressure, opportunity, rationalization
    - Commit, conceal, convert
    - Preventive, detective, corrective
    - Input, processing, output
-1. Which side of the fraud triangle can an organization's internal controls most directly reduce?
+1. Which side of the fraud triangle can an organization's internal controls most directly reduce? {ais08-fraud-q007}
    - Opportunity
    - Pressure
    - Rationalization
    - None of them
-1. An employee says, "I'm only borrowing the money and will pay it back next month." This is an example of:
+1. An employee says, "I'm only borrowing the money and will pay it back next month." This is an example of: {ais08-fraud-q008}
    - Rationalization
    - Pressure
    - Opportunity
    - Conversion
-1. An employee has large gambling debts. Which part of the fraud triangle does this represent?
+1. An employee has large gambling debts. Which part of the fraud triangle does this represent? {ais08-fraud-q009}
    - Pressure
    - Opportunity
    - Rationalization
    - Concealment
-1. A fraudster needs the opportunity to commit, conceal, and convert. Which is usually the hardest?
+1. A fraudster needs the opportunity to commit, conceal, and convert. Which is usually the hardest? {ais08-fraud-q010}
    - Conceal
    - Commit
    - Convert
    - They are equally difficult
-1. A person writes checks between two bank accounts to take advantage of the time it takes checks to clear, making both accounts look funded. What is this?
+1. A person writes checks between two bank accounts to take advantage of the time it takes checks to clear, making both accounts look funded. What is this? {ais08-fraud-q011}
    - Check kiting
    - Lapping
    - Round-down fraud
    - Investment fraud
-1. A payroll clerk adds a fictitious employee to the payroll file and collects the paychecks. What type of computer fraud is this?
+1. A payroll clerk adds a fictitious employee to the payroll file and collects the paychecks. What type of computer fraud is this? {ais08-fraud-q012}
    - Input fraud
    - Processor fraud
    - Computer instructions fraud
    - Output fraud
-1. A programmer changes code so fractions of a cent from interest calculations go to her own account. What type of computer fraud is this?
+1. A programmer changes code so fractions of a cent from interest calculations go to her own account. What type of computer fraud is this? {ais08-fraud-q013}
    - Computer instructions fraud
    - Input fraud
    - Data fraud
    - Output fraud
-1. Someone pulls printed customer reports out of a company's dumpster. What type of computer fraud is this?
+1. Someone pulls printed customer reports out of a company's dumpster. What type of computer fraud is this? {ais08-fraud-q014}
    - Output fraud
    - Input fraud
    - Processor fraud
    - Computer instructions fraud
-1. How is occupational fraud most often detected?
+1. How is occupational fraud most often detected? {ais08-fraud-q015}
    - Tips
    - External audits
    - Data analytics software
    - Confessions
-1. Which statement about using data analytics to detect fraud is true?
+1. Which statement about using data analytics to detect fraud is true? {ais08-fraud-q016}
    - It flags unusual items, but a person must decide whether they are fraud
    - It proves that fraud occurred
    - It only works on a sample of transactions
    - It replaces the need for internal controls
-1. Under Benford's Law, about how often should the first digit of a naturally occurring number be 1?
+1. Under Benford's Law, about how often should the first digit of a naturally occurring number be 1? {ais08-fraud-q017}
    - About 30% of the time
    - About 11% of the time
    - About 50% of the time
    - About 5% of the time
-1. Which data set is LEAST appropriate for Benford's Law analysis?
+1. Which data set is LEAST appropriate for Benford's Law analysis? {ais08-fraud-q018}
    - Check numbers
    - Vendor invoice amounts
    - Employee expense claims
    - Customer sales amounts
-1. Which is an example of reducing fraud losses, rather than preventing fraud?
+1. Which is an example of reducing fraud losses, rather than preventing fraud? {ais08-fraud-q019}
    - Buying insurance
    - Segregating accounting duties
    - Creating a culture of integrity

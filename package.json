@@ -15,6 +15,8 @@
     "loadtest": "node scripts/loadtest.mjs",
     "createadmin": "node scripts/createadmin.cjs",
     "createuser": "node scripts/createuser.cjs",
+    "stamp-question-codes": "node scripts/stamp-question-codes.cjs",
+    "check-question-codes": "node scripts/check-question-codes.cjs",
     "lint": "eslint src",
     "buildwebpackclientside": "webpack --config webpack.production.config.js",
     "startreact": "webpack-dev-server --hot --config ./webpack.config.js --static build",

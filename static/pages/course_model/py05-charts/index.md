@@ -626,77 +626,77 @@ for col in text_columns:
 
 ## Practice Questions
 
-1. Why does `plt.title()` not work properly on a pair plot?
+1. Why does `plt.title()` not work properly on a pair plot? {py05-charts-q001}
    - A pair plot is a grid, so the title lands on the last subplot only
    - Pair plots do not support titles
    - The title must be set before the plot is drawn
    - `plt.title` works only on bar plots
-1. How do you title a pair plot correctly?
+1. How do you title a pair plot correctly? {py05-charts-q002}
    - Capture the returned grid and call `g.figure.suptitle()`
    - Call `plt.title()` twice
    - Pass `title=` to `sns.pairplot()`
    - Use `plt.xlabel()` instead
-1. Which functions set a chart's axis labels?
+1. Which functions set a chart's axis labels? {py05-charts-q003}
    - `plt.xlabel()` and `plt.ylabel()`
    - `plt.title()` and `plt.subtitle()`
    - `sns.xlabel()` and `sns.ylabel()`
    - `plt.axis()` alone
-1. Where must `plt.title()` be placed?
+1. Where must `plt.title()` be placed? {py05-charts-q004}
    - After the seaborn call and before `plt.show()`
    - Before the seaborn call
    - After `plt.show()`
    - Anywhere in the cell
-1. Why does a title sometimes fail to appear?
+1. Why does a title sometimes fail to appear? {py05-charts-q005}
    - It was written after `plt.show()`, which already rendered and cleared the figure
    - Seaborn overrides all Matplotlib titles
    - The title text was too long
    - The figure size was not set
-1. Which call changes the figure size, and where does it go?
+1. Which call changes the figure size, and where does it go? {py05-charts-q006}
    - `plt.figure(figsize=(10, 4))`, before the seaborn call
    - `plt.figure(figsize=(10, 4))`, after the seaborn call
    - `sns.set_size(10, 4)`, anywhere
    - `plt.resize(10, 4)`, after `plt.show()`
-1. How do you rotate long category labels?
+1. How do you rotate long category labels? {py05-charts-q007}
    - `plt.xticks(rotation=45)`
    - `plt.rotate(45)`
    - `sns.set_rotation(45)`
    - `plt.xlabel(rotation=45)`
-1. Which function sets the style and palette for every chart that follows?
+1. Which function sets the style and palette for every chart that follows? {py05-charts-q008}
    - `sns.set_theme()`
    - `sns.style()`
    - `plt.set_defaults()`
    - `sns.palette()`
-1. Which style gives a white background with grey gridlines?
+1. Which style gives a white background with grey gridlines? {py05-charts-q009}
    - `whitegrid`
    - `darkgrid`
    - `ticks`
    - `white`
-1. Which type of palette suits unordered categories?
+1. Which type of palette suits unordered categories? {py05-charts-q010}
    - Categorical, such as `deep` or `colorblind`
    - Sequential, such as `viridis`
    - Diverging, such as `coolwarm`
    - Any of them, since palette type does not matter
-1. When should you use a sequential palette such as `viridis`?
+1. When should you use a sequential palette such as `viridis`? {py05-charts-q011}
    - For ordered or numeric values
    - For unordered categories
    - For values above and below a meaningful midpoint
    - Only for box plots
-1. Why prefer the `colorblind` palette?
+1. Why prefer the `colorblind` palette? {py05-charts-q012}
    - Roughly 8% of men cannot distinguish the standard red-green pairing
    - It uses fewer colors, so charts render faster
    - It is the only palette that works in print
    - It automatically sorts the categories
-1. Besides color, what makes a chart readable for colorblind viewers?
+1. Besides color, what makes a chart readable for colorblind viewers? {py05-charts-q013}
    - Also varying marker shape, so color is not the only signal
    - Using more colors
    - Increasing the figure size
    - Removing the legend
-1. In the sample code, why use `select_dtypes(exclude=['number'])` for text columns?
+1. In the sample code, why use `select_dtypes(exclude=['number'])` for text columns? {py05-charts-q014}
    - It works the same across pandas versions, unlike naming the string types
    - It runs faster than `include`
    - It also captures numeric columns with missing values
    - `include` does not accept a list
-1. What does `plt.subplot(1, 2, 1)` mean?
+1. What does `plt.subplot(1, 2, 1)` mean? {py05-charts-q015}
    - One row, two columns, draw in the first position
    - One chart, two variables, one axis
    - Draw at coordinates (1, 2, 1)

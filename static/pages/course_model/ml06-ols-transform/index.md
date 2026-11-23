@@ -217,102 +217,102 @@ Model Evaluation:
 
 ## Practice Questions
 
-1. What is the first step in the overall model-building process?
+1. What is the first step in the overall model-building process? {ml06-ols-transform-q001}
    - Check field types and values to understand how the data is stored
    - Fit the model and read the p-values
    - Add as many new features as possible
    - Remove all outliers
-1. What does "granularity" of a dataset mean?
+1. What does "granularity" of a dataset mean? {ml06-ols-transform-q002}
    - The level of detail each row represents, such as one sale or one store
    - The number of columns in the dataset
    - The share of missing values
    - The precision of the numbers after the decimal point
-1. Why should you start with a simple model of one input and one output?
+1. Why should you start with a simple model of one input and one output? {ml06-ols-transform-q003}
    - It helps you understand the relationship and how coefficients change as you add inputs
    - Simple models always have the highest R²
    - Regression cannot handle more than one input at first
    - It removes the need to check for outliers
-1. A `price` column contains values like "$1,200" stored as text. What must you do before using it in a regression?
+1. A `price` column contains values like "$1,200" stored as text. What must you do before using it in a regression? {ml06-ols-transform-q004}
    - Remove the "$" and "," characters, then convert with `astype(float)`
    - Convert it to dummy variables
    - Use `clip` to cap the values
    - Nothing; regression reads text numbers automatically
-1. What does `df.dropna(subset=['profit'])` do?
+1. What does `df.dropna(subset=['profit'])` do? {ml06-ols-transform-q005}
    - Removes rows where profit is missing
    - Removes the profit column
    - Fills missing profit values with 0
    - Removes rows where profit is 0
-1. What is the main risk of dropping rows with missing values?
+1. What is the main risk of dropping rows with missing values? {ml06-ols-transform-q006}
    - You may throw out a lot of data and introduce bias if the missing values are not random
    - It always lowers R² to zero
    - It converts numeric columns to text
    - It creates multicollinearity
-1. When is it usually best to drop an entire column?
+1. When is it usually best to drop an entire column? {ml06-ols-transform-q007}
    - When a large share of its values, such as 50%, are missing
    - When it has a single missing value
    - When it is strongly correlated with the output
    - When its values are all numeric
-1. What is imputation?
+1. What is imputation? {ml06-ols-transform-q008}
    - Filling in a missing value with a reasonable substitute
    - Removing rows with missing values
    - Converting text to numbers
    - Combining categories into fewer groups
-1. For which column is imputing a missing value as 0 most reasonable?
+1. For which column is imputing a missing value as 0 most reasonable? {ml06-ols-transform-q009}
    - Number of children, if a blank likely means none
    - Annual income
    - Customer age
    - House sale price
-1. Which pandas function fills in missing values?
+1. Which pandas function fills in missing values? {ml06-ols-transform-q010}
    - `fillna`
    - `dropna`
    - `astype`
    - `clip`
-1. What does `np.where(df['state'] == 'ny', 1, 0)` create?
+1. What does `np.where(df['state'] == 'ny', 1, 0)` create? {ml06-ols-transform-q011}
    - A 1/0 column that is 1 for NY rows and 0 otherwise
    - A dataset with only NY rows
    - A text column with the value "ny"
    - A column counting the number of NY rows
-1. A `color` column has four levels: red, blue, green, and yellow. How many dummy columns should go into a regression?
+1. A `color` column has four levels: red, blue, green, and yellow. How many dummy columns should go into a regression? {ml06-ols-transform-q012}
    - Three, with one level left out as the reference
    - Four, one for every level
    - One, coded 1 to 4
    - Two, for the two most common colors
-1. Why do we drop the first category when one-hot encoding?
+1. Why do we drop the first category when one-hot encoding? {ml06-ols-transform-q013}
    - Including every level makes the columns perfectly redundant, and the dropped level becomes the reference
    - The first category is always the least important
    - It reduces the number of rows
    - Regression can only handle an odd number of columns
-1. A column has 200 different zip codes. What is a good way to make it usable in a regression?
+1. A column has 200 different zip codes. What is a good way to make it usable in a regression? {ml06-ols-transform-q014}
    - Bin the zip codes into a few regions with `replace` or a lookup table
    - Create 199 dummy variables
    - Convert the zip codes to numbers and use them directly
    - Drop every row with a rare zip code
-1. What does `df['office_size'].clip(upper=10)` do?
+1. What does `df['office_size'].clip(upper=10)` do? {ml06-ols-transform-q015}
    - Sets any office size above 10 to exactly 10
    - Removes rows where office size is above 10
    - Divides every office size by 10
    - Keeps only the first 10 rows
-1. What is a common rule for identifying an outlier?
+1. What is a common rule for identifying an outlier? {ml06-ols-transform-q016}
    - A value more than 3 standard deviations from the mean
    - Any value above the median
    - Any value that appears only once
    - Any negative value
-1. How can a single outlier affect a regression model?
+1. How can a single outlier affect a regression model? {ml06-ols-transform-q017}
    - It can pull the fitted line and change the coefficients a lot
    - It has no effect because regression uses averages
    - It always increases the p-values to 1
    - It removes the intercept
-1. A scatterplot shows the output rising steeply at first and then leveling off. What is a reasonable fix?
+1. A scatterplot shows the output rising steeply at first and then leveling off. What is a reasonable fix? {ml06-ols-transform-q018}
    - Take the log of the input to make the relationship more linear
    - Clip the output variable
    - Add a dummy variable for every row
    - Drop the input from the model
-1. A model has an R² of 0.97. What should you suspect?
+1. A model has an R² of 0.97. What should you suspect? {ml06-ols-transform-q019}
    - A possible problem, such as multicollinearity or an input that leaks the answer
    - The model is perfect and needs no further checks
    - The sample size is too small to compute p-values
    - The output variable is categorical
-1. With a very large dataset, an input has p < 0.001 but a tiny coefficient. What should you conclude?
+1. With a very large dataset, an input has p < 0.001 but a tiny coefficient. What should you conclude? {ml06-ols-transform-q020}
    - The effect is probably real but may be too small to matter; check the coefficient size and confidence interval
    - The input is the most important variable in the model
    - The p-value must be wrong

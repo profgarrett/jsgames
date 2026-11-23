@@ -246,77 +246,77 @@ Different laws define it differently. GDPR's **personal data** is broader and ex
 
 ## Practice Questions
 
-1. Which statement best describes the relationship between law and ethics in data work?
+1. Which statement best describes the relationship between law and ethics in data work? {ml30-ethics-q001}
     - Legal compliance is the minimum; an action can be legal and still unethical.
     - If an action is legal, it is ethical.
     - Ethics applies to academic research, while law applies to companies.
     - Ethics and law always agree once a law has been in place long enough.
-1. Which of these is NOT one of the elements of informed consent?
+1. Which of these is NOT one of the elements of informed consent? {ml30-ethics-q002}
     - The person is paid for taking part.
     - The person understands the nature and purpose of the data use.
     - The person agrees voluntarily.
     - The person can withdraw.
-1. An A/B test of a new checkout page is usually considered acceptable without explicit consent, while Facebook's emotional contagion study was widely criticized. What best explains the difference?
+1. An A/B test of a new checkout page is usually considered acceptable without explicit consent, while Facebook's emotional contagion study was widely criticized. What best explains the difference? {ml30-ethics-q003}
     - The A/B test carries little risk and changes the product, while Facebook's study deliberately tried to change users' emotions.
     - A/B tests are always approved by an IRB.
     - Checkout pages don't involve any user data.
     - Users consent to A/B tests by making a purchase.
-1. Which statement best describes who controls personal data held by a U.S. company?
+1. Which statement best describes who controls personal data held by a U.S. company? {ml30-ethics-q004}
     - The company controls it through possession, contracts and terms of service; individuals have rights only where a specific law grants them.
     - The individual legally owns all data about them.
     - The federal government owns all personal data collected by companies.
     - Data becomes public domain once it is collected.
-1. A hospital releases patient records with names and Social Security numbers removed, but keeps 5-digit ZIP code, full birth date and sex. Why is this risky?
+1. A hospital releases patient records with names and Social Security numbers removed, but keeps 5-digit ZIP code, full birth date and sex. Why is this risky? {ml30-ethics-q005}
     - That combination is unique for most Americans, so records can be linked to public lists such as voter rolls.
     - ZIP codes are protected under ECOA.
     - The records can be re-identified only if the hospital also releases the Social Security numbers.
     - Once names are removed, the only risk comes from hackers.
-1. Which technique adds calibrated random noise so published results barely change whether or not any one person is in the data?
+1. Which technique adds calibrated random noise so published results barely change whether or not any one person is in the data? {ml30-ethics-q006}
     - Differential privacy
     - k-anonymity
     - Tokenization
     - Data minimization
-1. A loan model has no race column, but it uses ZIP code, which strongly correlates with race in the area it serves. What role is ZIP code playing?
+1. A loan model has no race column, but it uses ZIP code, which strongly correlates with race in the area it serves. What role is ZIP code playing? {ml30-ethics-q007}
     - A proxy variable
     - A protected class
     - A calibration variable
     - A tokenized identifier
-1. In the COMPAS debate, ProPublica showed unequal false positive rates across groups, while the vendor showed the scores were equally calibrated. What is the main lesson?
+1. In the COMPAS debate, ProPublica showed unequal false positive rates across groups, while the vendor showed the scores were equally calibrated. What is the main lesson? {ml30-ethics-q008}
     - When groups have different base rates, a model generally can't satisfy both definitions at once, so choosing a fairness definition is a value judgment.
     - One of the two analyses must have contained a math error.
     - Removing race from the inputs would have satisfied both definitions.
     - Calibration and equal error rates are two names for the same thing.
-1. Amsterdam's Smart Check excluded gender, nationality and age from its inputs. What happened in the live pilot?
+1. Amsterdam's Smart Check excluded gender, nationality and age from its inputs. What happened in the live pilot? {ml30-ethics-q009}
     - The model wrongly flagged Dutch nationals and women more often, and the city ended the pilot.
     - The bias disappeared, and the city expanded the system citywide.
     - The model flagged fewer applicants and outperformed caseworkers.
     - The EU AI Act blocked the model before the pilot began.
-1. A fitness-tracker app collects users' heart rate and sleep data. Which statement is most accurate?
+1. A fitness-tracker app collects users' heart rate and sleep data. Which statement is most accurate? {ml30-ethics-q010}
     - HIPAA usually doesn't apply, because the app maker is not a covered entity.
     - HIPAA applies to all health-related data, regardless of who holds it.
     - PCI-DSS governs this data.
     - FERPA applies because the data describes individuals.
-1. Which statement about PCI-DSS is correct?
+1. Which statement about PCI-DSS is correct? {ml30-ethics-q011}
     - It is a contractual standard set by the card networks, not a law.
     - It is a federal law enforced by the FTC.
     - It applies only to banks.
     - It requires raw card numbers to be kept in analytics warehouses for auditing.
-1. A U.S. online retailer with no EU offices sells and ships products to customers in France. Does GDPR apply?
+1. A U.S. online retailer with no EU offices sells and ships products to customers in France. Does GDPR apply? {ml30-ethics-q012}
     - Yes, because it offers goods to people in the EU.
     - No, because the company has no EU offices.
     - Only if the customers are French citizens.
     - Only if the fine would exceed €20 million.
-1. A hiring practice leads to far lower selection rates for one protected group, even though the employer never intended that result. What is this kind of claim called?
+1. A hiring practice leads to far lower selection rates for one protected group, even though the employer never intended that result. What is this kind of claim called? {ml30-ethics-q013}
     - Disparate impact
     - Disparate treatment
     - Calibration error
     - Secondary use
-1. Under FERPA, which use of course data is most likely a problem?
+1. Under FERPA, which use of course data is most likely a problem? {ml30-ethics-q014}
     - Sending an LMS export with student names to an outside analytics vendor without a data-sharing agreement.
     - An instructor analyzing quiz scores for their own course.
     - A school official with a legitimate educational interest reviewing a student's record.
     - Sharing a class's average exam score with the class.
-1. An intern pastes a spreadsheet of client tax returns into a free public chatbot to get a summary. What is the main problem?
+1. An intern pastes a spreadsheet of client tax returns into a free public chatbot to get a summary. What is the main problem? {ml30-ethics-q015}
     - Confidential client data has been shared with an outside vendor without an agreement covering how it is used or stored.
     - Chatbots can't read spreadsheets.
     - The chatbot vendor would own the copyright on the summary.

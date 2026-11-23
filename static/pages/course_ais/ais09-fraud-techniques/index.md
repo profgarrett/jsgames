@@ -265,102 +265,102 @@ A few habits stop most of the attacks in this chapter:
 
 ## Practice Questions
 
-1. Which describes the difference between hacking and social engineering?
+1. Which describes the difference between hacking and social engineering? {ais09-fraud-techniques-q001}
    - Hacking attacks the system; social engineering attacks the people
    - Hacking is legal; social engineering is not
    - Hacking requires malware; social engineering does not use computers
    - There is no difference
-1. Thousands of hijacked computers send requests to a company's website at the same time, so customers cannot reach it. What is this?
+1. Thousands of hijacked computers send requests to a company's website at the same time, so customers cannot reach it. What is this? {ais09-fraud-techniques-q002}
    - A denial-of-service attack using a botnet
    - A man-in-the-middle attack
    - Pharming
    - A zero-day attack
-1. Software tries millions of password combinations until it finds one that works. What is this?
+1. Software tries millions of password combinations until it finds one that works. What is this? {ais09-fraud-techniques-q003}
    - Brute force attack
    - Phishing
    - Pretexting
    - Skimming
-1. An email appears to come from your bank and asks you to click a link and confirm your account number. What is this?
+1. An email appears to come from your bank and asks you to click a link and confirm your account number. What is this? {ais09-fraud-techniques-q004}
    - Phishing
    - Vishing
    - Bluesnarfing
    - War driving
-1. A caller claims to be from the IT help desk and says they need your password to finish a system upgrade. What technique is this?
+1. A caller claims to be from the IT help desk and says they need your password to finish a system upgrade. What technique is this? {ais09-fraud-techniques-q005}
    - Pretexting
    - Typosquatting
    - Salami technique
    - Packet sniffing
-1. An attacker types database commands into a website's login box to get the database to return customer records. What is this?
+1. An attacker types database commands into a website's login box to get the database to return customer records. What is this? {ais09-fraud-techniques-q006}
    - SQL injection attack
    - Buffer overflow attack
    - Cross-site scripting
    - Dictionary attack
-1. Attackers exploit a software flaw before the vendor has released a patch for it. What is this?
+1. Attackers exploit a software flaw before the vendor has released a patch for it. What is this? {ais09-fraud-techniques-q007}
    - Zero-day attack
    - Trap door
    - Round-down fraud
    - Evil twin
-1. A programmer writes code that sends the fractions of a cent from interest calculations to her own account. What is this?
+1. A programmer writes code that sends the fractions of a cent from interest calculations to her own account. What is this? {ais09-fraud-techniques-q008}
    - Round-down fraud
    - Click fraud
    - Pump-and-dump fraud
    - Lebanese looping
-1. A user mistypes a bank's web address and lands on a look-alike site that collects her password. What is this?
+1. A user mistypes a bank's web address and lands on a look-alike site that collects her password. What is this? {ais09-fraud-techniques-q009}
    - Typosquatting/URL hijacking
    - Spamming
    - Hijacking
    - Chipping
-1. At a coffee shop, a customer connects to a Wi-Fi network with the same name as the shop's real network. The attacker reads all of her traffic. What is this?
+1. At a coffee shop, a customer connects to a Wi-Fi network with the same name as the shop's real network. The attacker reads all of her traffic. What is this? {ais09-fraud-techniques-q010}
    - Evil twin
    - War dialing
    - Phreaking
    - Torpedo software
-1. Someone watches over a customer's shoulder at an ATM as she enters her PIN. What is this?
+1. Someone watches over a customer's shoulder at an ATM as she enters her PIN. What is this? {ais09-fraud-techniques-q011}
    - Shoulder surfing
    - Scavenging
    - Skimming
    - Eavesdropping
-1. A thief installs a hidden card reader on a gas pump that copies the data from every card swiped. What is this?
+1. A thief installs a hidden card reader on a gas pump that copies the data from every card swiped. What is this? {ais09-fraud-techniques-q012}
    - Skimming
    - Carding
    - Posing
    - Pharming
-1. An email says, "Your account will be closed in 24 hours unless you verify your information now." Which reason for falling victim does it exploit?
+1. An email says, "Your account will be closed in 24 hours unless you verify your information now." Which reason for falling victim does it exploit? {ais09-fraud-techniques-q013}
    - Urgency
    - Vanity
    - Compassion
    - Sloth
-1. Malware encrypts all of a company's files and demands payment in cryptocurrency to unlock them. What is this?
+1. Malware encrypts all of a company's files and demands payment in cryptocurrency to unlock them. What is this? {ais09-fraud-techniques-q014}
    - Ransomware
    - Adware
    - Rootkit
    - Packet sniffer
-1. A disgruntled programmer writes code that will delete the payroll files if his name is ever removed from the payroll. What is this?
+1. A disgruntled programmer writes code that will delete the payroll files if his name is ever removed from the payroll. What is this? {ais09-fraud-techniques-q015}
    - Logic bomb
    - Trojan horse
    - Worm
    - Keylogger
-1. What is the main difference between a virus and a worm?
+1. What is the main difference between a virus and a worm? {ais09-fraud-techniques-q016}
    - A worm spreads by itself over networks; a virus needs a person to run the infected file
    - A virus spreads by itself; a worm needs a person to run it
    - A worm only infects phones
    - A virus cannot damage files
-1. A free game works as advertised, but it also secretly installs a program that sends the user's files to an attacker. What is this?
+1. A free game works as advertised, but it also secretly installs a program that sends the user's files to an attacker. What is this? {ais09-fraud-techniques-q017}
    - Trojan horse
    - Worm
    - Scareware
    - Torpedo software
-1. Software secretly records every key a user types, including passwords. What is this?
+1. Software secretly records every key a user types, including passwords. What is this? {ais09-fraud-techniques-q018}
    - Keylogger
    - Steganography program
    - Spamming
    - Bluebugging
-1. Which is the best defense against an urgent email from your "CEO" asking you to wire money to a new vendor?
+1. Which is the best defense against an urgent email from your "CEO" asking you to wire money to a new vendor? {ais09-fraud-techniques-q019}
    - Verify the request through a second channel, such as calling the CEO at a known number
    - Reply to the email asking if it is real
    - Wire the money quickly, since it is urgent
    - Forward the email to the vendor
-1. Why is a long passphrase of four random words often stronger than a short password with symbols?
+1. Why is a long passphrase of four random words often stronger than a short password with symbols? {ais09-fraud-techniques-q020}
    - Length makes brute force attacks take far longer
    - Symbols are not allowed in most passwords
    - Passphrases are stored without encryption

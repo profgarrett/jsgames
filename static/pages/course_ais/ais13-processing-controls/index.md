@@ -233,117 +233,117 @@ Many important business decisions run on spreadsheets that have none of the cont
 
 ## Practice Questions
 
-1. An employee's hours worked was entered as 400 instead of 40. Which control would best catch this?
+1. An employee's hours worked was entered as 400 instead of 40. Which control would best catch this? {ais13-processing-controls-q001}
    - Limit check
    - Field check
    - Validity check
    - Parity checking
-1. A clerk typed the letter "O" instead of the digit 0 in a payment amount. Which control would best catch this?
+1. A clerk typed the letter "O" instead of the digit 0 in a payment amount. Which control would best catch this? {ais13-processing-controls-q002}
    - Field check
    - Sign check
    - Completeness check
    - Record count
-1. A customer order was saved without a shipping address, so it shipped late. Which control would best prevent this?
+1. A customer order was saved without a shipping address, so it shipped late. Which control would best prevent this? {ais13-processing-controls-q003}
    - Completeness check
    - Range check
    - Hash total
    - Zero-balance test
-1. A website visitor entered 400 characters into a 5-digit zip code field, crashing the server. Which control would best prevent this?
+1. A website visitor entered 400 characters into a 5-digit zip code field, crashing the server. Which control would best prevent this? {ais13-processing-controls-q004}
    - Size check
    - Sign check
    - Reasonableness test
    - Concurrent update control
-1. A clerk entered a customer account number that does not exist. Which control would catch this by checking the master file?
+1. A clerk entered a customer account number that does not exist. Which control would catch this by checking the master file? {ais13-processing-controls-q005}
    - Validity check
    - Field check
    - Size check
    - Sign check
-1. Which control can catch a transposed account number (45892 typed as 45982) without looking up the master file?
+1. Which control can catch a transposed account number (45892 typed as 45982) without looking up the master file? {ais13-processing-controls-q006}
    - Check digit verification
    - Validity check
    - Record count
    - Cross-footing balance test
-1. After processing sales, the inventory report showed negative quantities on hand for several items. Which control would best prevent this?
+1. After processing sales, the inventory report showed negative quantities on hand for several items. Which control would best prevent this? {ais13-processing-controls-q007}
    - Sign check
    - Size check
    - Field check
    - Header record
-1. A salesperson enters an item number and the screen displays "Laser printer," letting him see he meant toner cartridges. What control is this?
+1. A salesperson enters an item number and the screen displays "Laser printer," letting him see he meant toner cartridges. What control is this? {ais13-processing-controls-q008}
    - Closed-loop verification
    - Prompting
    - Parity checking
    - Check digit verification
-1. A batch of time sheets has employee numbers 101, 205, and 310, and hours of 40, 38, and 45. What is the hash total of the employee numbers?
+1. A batch of time sheets has employee numbers 101, 205, and 310, and hours of 40, 38, and 45. What is the hash total of the employee numbers? {ais13-processing-controls-q009}
    - 616
    - 123
    - 3
    - 739
-1. In the same batch of three time sheets, what is the record count?
+1. In the same batch of three time sheets, what is the record count? {ais13-processing-controls-q010}
    - 3
    - 123
    - 616
    - 739
-1. A batch of 73 time sheets was sent to payroll, but one was never processed. Which control would have caught this before payday?
+1. A batch of 73 time sheets was sent to payroll, but one was never processed. Which control would have caught this before payday? {ais13-processing-controls-q011}
    - Record count
    - Field check
    - Sign check
    - Closed-loop verification
-1. Two salespeople in different states each sold the same 55 units in stock at the same time. Which control would prevent this?
+1. Two salespeople in different states each sold the same 55 units in stock at the same time. Which control would prevent this? {ais13-processing-controls-q012}
    - Concurrent update controls
    - Zero-balance test
    - Cross-footing balance test
    - Parity checking
-1. The accounts receivable file was destroyed because it was accidentally used to update accounts payable. Which control would best prevent this?
+1. The accounts receivable file was destroyed because it was accidentally used to update accounts payable. Which control would best prevent this? {ais13-processing-controls-q013}
    - File labels (checking the header record)
    - Sign check
    - Check digit verification
    - A hot site
-1. After payroll is processed, the payroll clearing account should have a balance of zero. What control is this?
+1. After payroll is processed, the payroll clearing account should have a balance of zero. What control is this? {ais13-processing-controls-q014}
    - Zero-balance test
    - Cross-footing balance test
    - Reasonableness test
    - Limit check
-1. Some data sent to a regional office was corrupted in transmission and not discovered for days. Which control would best catch this?
+1. Some data sent to a regional office was corrupted in transmission and not discovered for days. Which control would best catch this? {ais13-processing-controls-q015}
    - Parity checking or a checksum
    - Completeness check
    - Concurrent update controls
    - Cold site
-1. A 20-minute power brownout crashed a critical database server. Which control would best prevent this?
+1. A 20-minute power brownout crashed a critical database server. Which control would best prevent this? {ais13-processing-controls-q016}
    - Uninterruptible power supply (UPS)
    - RAID
    - Differential backup
    - Business continuity plan
-1. A fire destroyed the data center, including all backup copies of the accounts receivable files. What was the main control failure?
+1. A fire destroyed the data center, including all backup copies of the accounts receivable files. What was the main control failure? {ais13-processing-controls-q017}
    - Backups were not stored off-site
    - The company did not use a check digit
    - The company used differential backups
    - There was no limit check
-1. A company does a full backup every Sunday and differential backups every other night. The system crashes Thursday morning. What must be restored?
+1. A company does a full backup every Sunday and differential backups every other night. The system crashes Thursday morning. What must be restored? {ais13-processing-controls-q018}
    - Sunday's full backup and Wednesday's differential backup
    - Sunday's full backup and the Monday, Tuesday, and Wednesday differential backups
    - Only Wednesday's differential backup
    - Only Sunday's full backup
-1. A company does a full backup every Sunday and incremental backups every other night. The system crashes Thursday morning. What must be restored?
+1. A company does a full backup every Sunday and incremental backups every other night. The system crashes Thursday morning. What must be restored? {ais13-processing-controls-q019}
    - Sunday's full backup and the Monday, Tuesday, and Wednesday incremental backups
    - Sunday's full backup and Wednesday's incremental backup
    - Only Wednesday's incremental backup
    - Only Sunday's full backup
-1. A company decides it can lose no more than one hour of transaction data. Which objective has it set?
+1. A company decides it can lose no more than one hour of transaction data. Which objective has it set? {ais13-processing-controls-q020}
    - Recovery point objective (RPO)
    - Recovery time objective (RTO)
    - Business continuity plan
    - Fault tolerance
-1. Which disaster recovery option is fully equipped with hardware and software and can be running within hours?
+1. Which disaster recovery option is fully equipped with hardware and software and can be running within hours? {ais13-processing-controls-q021}
    - Hot site
    - Cold site
    - Archive
    - Incremental backup
-1. What is the difference between a disaster recovery plan and a business continuity plan?
+1. What is the difference between a disaster recovery plan and a business continuity plan? {ais13-processing-controls-q022}
    - A DRP restores IT; a BCP resumes all business operations
    - A DRP resumes all business operations; a BCP restores IT
    - A DRP is for fires; a BCP is for floods
    - They are the same
-1. According to Panko's research, about what share of errors does one person find when checking a spreadsheet?
+1. According to Panko's research, about what share of errors does one person find when checking a spreadsheet? {ais13-processing-controls-q023}
    - About half
    - Nearly all
    - About 10%

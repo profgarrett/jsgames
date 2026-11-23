@@ -387,112 +387,112 @@ Use a tuple when the grouping is fixed and small — a coordinate, a date range,
 
 ## Practice Questions
 
-1. Which data structure is immutable?
+1. Which data structure is immutable? {py02-data-structures-q001}
    - Tuple
    - List
    - Dictionary
    - NumPy array
-1. Which data structure would you use to look up a value by a name rather than a position?
+1. Which data structure would you use to look up a value by a name rather than a position? {py02-data-structures-q002}
    - Dictionary
    - List
    - Tuple
    - NumPy array
-1. What does `numbers[-1]` return?
+1. What does `numbers[-1]` return? {py02-data-structures-q003}
    - The last element
    - The first element
    - An error, because indexes cannot be negative
    - The element before the one you asked for
-1. Given `numbers = [10, 20, 30, 40]`, what does `numbers[1:3]` return?
+1. Given `numbers = [10, 20, 30, 40]`, what does `numbers[1:3]` return? {py02-data-structures-q004}
    - `[20, 30]`
    - `[20, 30, 40]`
    - `[10, 20, 30]`
    - `[20]`
-1. What is the difference between `numbers.remove(20)` and `del numbers[0]`?
+1. What is the difference between `numbers.remove(20)` and `del numbers[0]`? {py02-data-structures-q005}
    - `remove` deletes by value, `del` deletes by position
    - `remove` deletes by position, `del` deletes by value
    - They do the same thing
    - `remove` empties the whole list
-1. Given `arr = np.array([1, 2, 3])`, what does `arr + 5` return?
+1. Given `arr = np.array([1, 2, 3])`, what does `arr + 5` return? {py02-data-structures-q006}
    - `[6 7 8]`
    - `[1 2 3 5]`
    - `[15]`
    - A TypeError, matching the behavior of a list
-1. What is the term for applying an operation to every element of an array at once, with no loop?
+1. What is the term for applying an operation to every element of an array at once, with no loop? {py02-data-structures-q007}
    - Vectorization
    - Aggregation
    - Indexing
    - Unpacking
-1. What is the dtype of `np.array([1.0, 2, 3])`?
+1. What is the dtype of `np.array([1.0, 2, 3])`? {py02-data-structures-q008}
    - float64, because one float makes every element a float
    - int64, because two of the three values are integers
    - A mix of float64 and int64
    - object, because the types do not match
-1. Why is a NumPy array usually faster than a list for math?
+1. Why is a NumPy array usually faster than a list for math? {py02-data-structures-q009}
    - Every element shares one type, so the operation runs in compiled code instead of a Python loop
    - Arrays are stored on the hard drive rather than in memory
    - Arrays are smaller because they drop duplicate values
    - Arrays skip the elements that would not change
-1. Given `arr = np.array([1, 2, 3])`, what does `arr > 1` return?
+1. Given `arr = np.array([1, 2, 3])`, what does `arr > 1` return? {py02-data-structures-q010}
    - `[False  True  True]`
    - `[2 3]`
    - `True`
    - `2`
-1. Given `arr = np.array([1, 2, 3])`, what does `arr[arr > 1]` return?
+1. Given `arr = np.array([1, 2, 3])`, what does `arr[arr > 1]` return? {py02-data-structures-q011}
    - `[2 3]`
    - `[False  True  True]`
    - `[1 2 3]`
    - `2`
-1. Which function returns the average of a NumPy array?
+1. Which function returns the average of a NumPy array? {py02-data-structures-q012}
    - `np.mean(arr)`
    - `np.avg(arr)`
    - `np.median(arr)`
    - `np.sum(arr)`
-1. By default, `np.std()` computes which standard deviation?
+1. By default, `np.std()` computes which standard deviation? {py02-data-structures-q013}
    - Population, dividing by n
    - Sample, dividing by n-1
    - Whichever fits the data better
    - Neither, it returns the variance
-1. How do you add a new key `'c'` with the value 3 to a dictionary `d`?
+1. How do you add a new key `'c'` with the value 3 to a dictionary `d`? {py02-data-structures-q014}
    - `d['c'] = 3`
    - `d.append('c', 3)`
    - `d['c'].add(3)`
    - `d + {'c': 3}`
-1. What happens when you request a key that does not exist, as in `d['gizmo']`?
+1. What happens when you request a key that does not exist, as in `d['gizmo']`? {py02-data-structures-q015}
    - A KeyError
    - It returns `None`
    - It returns 0
    - It creates the key with an empty value
-1. Which method returns the values of a dictionary safely, giving a default instead of an error when the key is missing?
+1. Which method returns the values of a dictionary safely, giving a default instead of an error when the key is missing? {py02-data-structures-q016}
    - `d.get(key, default)`
    - `d[key]`
    - `d.items()`
    - `d.default(key)`
-1. Which of these can be used as a dictionary key?
+1. Which of these can be used as a dictionary key? {py02-data-structures-q017}
    - A tuple, because it is immutable
    - A list, because it is ordered
    - Any object at all
    - Only strings
-1. What does `d.items()` return for each entry?
+1. What does `d.items()` return for each entry? {py02-data-structures-q018}
    - A tuple of the key and the value
    - Just the keys
    - Just the values
    - A list of two separate dictionaries
-1. What does the line `lo, hi = min_max([3, 1, 4])` do?
+1. What does the line `lo, hi = min_max([3, 1, 4])` do? {py02-data-structures-q019}
    - Unpacks the returned tuple into two variables
    - Calls the function twice, once for each variable
    - Assigns the whole list to both variables
    - Raises an error, because a function can only return one value
-1. What happens when you run `t[1] = 5` on the tuple `t = (1, 2, 3)`?
+1. What happens when you run `t[1] = 5` on the tuple `t = (1, 2, 3)`? {py02-data-structures-q020}
    - A TypeError, because tuples do not support item assignment
    - The second item becomes 5
    - A new tuple `(1, 5, 3)` is returned
    - The tuple is converted to a list automatically
-1. What actually creates a tuple in `t = 1, 2, 3`?
+1. What actually creates a tuple in `t = 1, 2, 3`? {py02-data-structures-q021}
    - The commas
    - The parentheses, which are required
    - The assignment operator
    - The variable name
-1. You have a column of 50,000 sales figures and need to add sales tax to each one. Which structure fits best?
+1. You have a column of 50,000 sales figures and need to add sales tax to each one. Which structure fits best? {py02-data-structures-q022}
    - A NumPy array, because the arithmetic is elementwise and fast
    - A list, because it can grow
    - A dictionary, because each sale needs a label

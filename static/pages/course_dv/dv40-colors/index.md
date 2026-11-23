@@ -157,121 +157,121 @@ Crowding together lines of text makes it less readable, and your eye fills in de
 
 ## Practice questions
 
-1. Roughly what share of men and women of Northern European descent have red-green color vision deficiency?
+1. Roughly what share of men and women of Northern European descent have red-green color vision deficiency? {dv40-colors-q001}
    - About 8% of men and 0.5% of women
    - About 1% of men and 8% of women
    - About 8% of men and 8% of women
    - About 25% of men and 5% of women
 
-1. What is the most common specific form of color vision deficiency?
+1. What is the most common specific form of color vision deficiency? {dv40-colors-q002}
    - Deuteranomaly, a shift in the green cone's sensitivity toward red
    - Tritanopia, the absence of the blue cone
    - Monochromacy, the complete absence of color perception
    - Protanopia, the absence of the red cone
 
-1. A student says "people with red-green color blindness cannot see the color red." What is wrong with this claim?
+1. A student says "people with red-green color blindness cannot see the color red." What is wrong with this claim? {dv40-colors-q003}
    - Most have anomalous cones rather than missing ones, so they see red but cannot reliably distinguish it from green
    - Nothing — the claim is accurate
    - They cannot see green either, so the claim is incomplete
    - Red-green color blindness affects only printed material, not screens
 
-1. You are mapping profit and loss by region, where zero separates the two. Which color scale is correct?
+1. You are mapping profit and loss by region, where zero separates the two. Which color scale is correct? {dv40-colors-q004}
    - Diverging, because the data has a meaningful midpoint
    - Sequential, because profit ranges from low to high
    - Categorical, because regions are categories
    - Rainbow, because it covers the widest range of values
 
-1. You are shading a map by county population. Which color scale is correct?
+1. You are shading a map by county population. Which color scale is correct? {dv40-colors-q005}
    - Sequential, because the data is ordered with no meaningful midpoint
    - Diverging, because some counties are above average and some below
    - Categorical, because each county is a separate entity
    - Diverging, because population is always a good thing
 
-1. Which of these requires a diverging scale even though no value is "good" or "bad"?
+1. Which of these requires a diverging scale even though no value is "good" or "bad"? {dv40-colors-q006}
    - Temperature anomaly relative to the 20th-century average
    - Total units sold by product line
    - Number of employees per department
    - Days outstanding on accounts receivable
 
-1. Why does the rainbow (jet) color scale fail for numeric data?
+1. Why does the rainbow (jet) color scale fail for numeric data? {dv40-colors-q007}
    - Its lightness rises and falls, creating false boundaries and hiding real differences
    - It contains too few distinct hues to show a range of values
    - It cannot be printed on a color printer
    - It uses red and green, which is its only real problem
 
-1. Which channel do readers rely on most when decoding a number from a color?
+1. Which channel do readers rely on most when decoding a number from a color? {dv40-colors-q008}
    - Lightness
    - Hue
    - The name of the palette
    - The number of colors in the legend
 
-1. What is a quick test of whether a sequential palette will work?
+1. What is a quick test of whether a sequential palette will work? {dv40-colors-q009}
    - Convert the chart to grayscale and check that the ordering still reads correctly
    - Count the number of distinct hues it contains
    - Confirm that it starts with blue and ends with red
    - Check that no two adjacent colors share a hue
 
-1. Your chart needs the reader to compare eight regional revenue figures precisely. What should carry the quantity?
+1. Your chart needs the reader to compare eight regional revenue figures precisely. What should carry the quantity? {dv40-colors-q010}
    - Position or length, such as a sorted bar chart
    - Fill color on a sequential scale, with a legend
    - Fill color on a map of the regions
    - Circle area, sized proportionally to revenue
 
-1. About how many hues can a categorical palette use before readers can no longer match a mark to its legend entry?
+1. About how many hues can a categorical palette use before readers can no longer match a mark to its legend entry? {dv40-colors-q011}
    - About seven
    - About three
    - About twelve
    - There is no practical limit if a legend is provided
 
-1. You have twenty product lines to show in one chart. Which is *not* an appropriate fix?
+1. You have twenty product lines to show in one chart. Which is *not* an appropriate fix? {dv40-colors-q012}
    - Assign each product line its own distinct hue and add a legend
    - Group the smallest lines into an "Other" category
    - Split the chart into small multiples
    - Label the important series directly and drop the legend
 
-1. Your point is that the Northeast region collapsed while the other seventeen held steady. What is the strongest use of color?
+1. Your point is that the Northeast region collapsed while the other seventeen held steady. What is the strongest use of color? {dv40-colors-q013}
    - Draw all other regions in light gray and the Northeast in one saturated color
    - Give each of the eighteen regions a distinct color and add a legend
    - Use a diverging scale across all eighteen regions
    - Remove the other seventeen regions from the chart
 
-1. Why is "a chart where every series is colored" a problem?
+1. Why is "a chart where every series is colored" a problem? {dv40-colors-q014}
    - Coloring everything means nothing is emphasized, so the palette makes no argument
    - Colored series always print poorly in grayscale
    - Charts are limited to four colors by most software
    - Colored series cannot be read by people with color vision deficiency
 
-1. A palette looks well balanced on your bar chart, but the same colors look washed out on your line chart. Why?
+1. A palette looks well balanced on your bar chart, but the same colors look washed out on your line chart. Why? {dv40-colors-q015}
    - Perceived intensity depends on the area covered, so small marks need more saturation than large fills
    - Line charts render colors at a lower resolution than bar charts
    - The palette was built for a diverging scale rather than a categorical one
    - Line charts require a legend, and legends reduce color contrast
 
-1. A US-based analyst uses red bars for gains and green bars for losses in a report for a Shanghai audience. What is the problem?
+1. A US-based analyst uses red bars for gains and green bars for losses in a report for a Shanghai audience. What is the problem? {dv40-colors-q016}
    - In several East Asian markets red conventionally signals gains and green signals losses, so the chart reads backwards
    - Red and green are the only colors that reproduce correctly in print
    - Red and green cannot be used together in any bar chart
    - The colors are fine; only the axis labels need translation
 
-1. When is a red/green palette acceptable?
+1. When is a red/green palette acceptable? {dv40-colors-q017}
    - When the same information is also carried by another channel, such as shape or a direct label
    - When the chart is intended for an internal audience
    - When the red and green are far apart on the page
    - Never, under any circumstances
 
-1. Which principle does WCAG 1.4.1 ("Use of Color") state?
+1. Which principle does WCAG 1.4.1 ("Use of Color") state? {dv40-colors-q018}
    - Color must not be the only means of conveying information
    - Charts must use at least a 4.5:1 contrast ratio between series
    - Charts must not use more than seven colors
    - Red and green must never appear in the same visualization
 
-1. Two counties are shaded nearly the same blue but sit on opposite sides of a large map. Why should you not ask readers to compare them?
+1. Two counties are shaded nearly the same blue but sit on opposite sides of a large map. Why should you not ask readers to compare them? {dv40-colors-q019}
    - Simultaneous contrast makes a color look different depending on its surroundings, so non-adjacent comparisons are unreliable
    - Maps always use diverging scales, which are not comparable
    - Readers can compare only three colors at a time
    - Blue is the hardest hue for the eye to distinguish
 
-1. What is the correct order of operations when building a palette?
+1. What is the correct order of operations when building a palette? {dv40-colors-q020}
    - Identify the data type, choose a scale type, then test the palette at the mark size you will actually use
    - Choose colors you like, build the chart, then adjust if someone complains
    - Pick the software default, then swap in your organization's brand colors

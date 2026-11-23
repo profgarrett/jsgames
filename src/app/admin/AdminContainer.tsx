@@ -230,6 +230,10 @@ export default function AdminContainer(): ReactElement {
 					<Link to='/admin/bulkenroll'>
 						<Button variant='outline-info'>Bulk add to section</Button>
 					</Link>
+					{' '}
+					<Link to='/admin/study'>
+						<Button variant='outline-info'>Study system</Button>
+					</Link>
 				</div>
 				<Message message={message} style={messageStyle} />
 				<Loading loading={isLoading} />

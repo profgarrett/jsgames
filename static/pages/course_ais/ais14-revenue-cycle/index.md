@@ -185,97 +185,97 @@ A **cash flow budget** projects cash inflows and outflows for a period. It tells
 
 ## Practice Questions
 
-1. What are the four activities of the revenue cycle, in order?
+1. What are the four activities of the revenue cycle, in order? {ais14-revenue-cycle-q001}
    - Sales order entry, shipping, billing, cash collections
    - Billing, sales order entry, shipping, cash collections
    - Ordering, receiving, approving supplier invoices, cash disbursements
    - Sales order entry, billing, cash collections, shipping
-1. Which revenue cycle activity does not create a general ledger entry?
+1. Which revenue cycle activity does not create a general ledger entry? {ais14-revenue-cycle-q002}
    - Sales order entry
    - Shipping
    - Billing
    - Cash collections
-1. A customer with a $5,000 credit limit and a $4,200 balance places a $1,500 order. What should happen?
+1. A customer with a $5,000 credit limit and a $4,200 balance places a $1,500 order. What should happen? {ais14-revenue-cycle-q003}
    - The order is held until the credit manager specifically approves it
    - The order ships, since the customer has paid on time in the past
    - The salesperson approves the order
    - The order is automatically cancelled
-1. Why should credit be approved by someone other than the salesperson?
+1. Why should credit be approved by someone other than the salesperson? {ais14-revenue-cycle-q004}
    - Salespeople paid on commission have an incentive to approve every sale
    - Salespeople do not have access to the customer master file
    - Credit approval must be done after shipping
    - Credit approval is a billing function
-1. Which report helps a company identify customers who are slow to pay?
+1. Which report helps a company identify customers who are slow to pay? {ais14-revenue-cycle-q005}
    - Accounts receivable aging report
    - Remittance list
    - Packing slip
    - Cash flow budget
-1. A customer orders 100 units, but only 60 are in stock. What document is created for the other 40?
+1. A customer orders 100 units, but only 60 are in stock. What document is created for the other 40? {ais14-revenue-cycle-q006}
    - Back order
    - Credit memo
    - Bill of lading
    - Remittance advice
-1. Which document authorizes the warehouse to release goods to shipping?
+1. Which document authorizes the warehouse to release goods to shipping? {ais14-revenue-cycle-q007}
    - Picking ticket
    - Packing slip
    - Sales invoice
    - Remittance advice
-1. Which document is a legal contract that defines responsibility for goods while they are in transit?
+1. Which document is a legal contract that defines responsibility for goods while they are in transit? {ais14-revenue-cycle-q008}
    - Bill of lading
    - Packing slip
    - Sales order
    - Picking ticket
-1. Why should shipping and billing be separate functions?
+1. Why should shipping and billing be separate functions? {ais14-revenue-cycle-q009}
    - So one person cannot ship goods without billing the customer
    - So that billing can happen before shipping
    - So that customers receive their goods faster
    - Because billing is part of the warehouse
-1. A utility customer pays the total shown on their monthly statement, rather than paying each bill separately. Which method is this?
+1. A utility customer pays the total shown on their monthly statement, rather than paying each bill separately. Which method is this? {ais14-revenue-cycle-q010}
    - Balance-forward method
    - Open-invoice method
    - Cycle billing
    - Lockbox
-1. A company sends statements to customers with last names A–F on the 1st of the month, G–L on the 8th, and so on. What is this?
+1. A company sends statements to customers with last names A–F on the 1st of the month, G–L on the 8th, and so on. What is this? {ais14-revenue-cycle-q011}
    - Cycle billing
    - Balance-forward method
    - Open-invoice method
    - Lapping
-1. Which control best catches posting errors in accounts receivable?
+1. Which control best catches posting errors in accounts receivable? {ais14-revenue-cycle-q012}
    - Reconcile the AR subsidiary ledger total to the AR control account in the general ledger
    - Use a lockbox
    - Use bar codes in the warehouse
    - Require a signature on the sales order
-1. A customer returns damaged goods. Which document authorizes reducing the customer's balance?
+1. A customer returns damaged goods. Which document authorizes reducing the customer's balance? {ais14-revenue-cycle-q013}
    - Credit memo
    - Remittance advice
    - Sales invoice
    - Back order
-1. What is the purpose of a remittance advice?
+1. What is the purpose of a remittance advice? {ais14-revenue-cycle-q014}
    - Show which invoices a customer's payment is for
    - Authorize the release of inventory
    - List the items in a shipment
    - Reduce a customer's balance for returned goods
-1. Customers mail their payments to a P.O. box maintained by the company's bank, which deposits the checks. What is this?
+1. Customers mail their payments to a P.O. box maintained by the company's bank, which deposits the checks. What is this? {ais14-revenue-cycle-q015}
    - Lockbox
    - Electronic funds transfer
    - Remittance list
    - Cycle billing
-1. Which combination of duties creates the greatest risk of theft of cash?
+1. Which combination of duties creates the greatest risk of theft of cash? {ais14-revenue-cycle-q016}
    - Handling customer checks and posting payments to customer accounts
    - Taking sales orders and responding to customer inquiries
    - Picking and packing orders
    - Preparing the cash flow budget and reviewing sales forecasts
-1. An employee steals Customer A's payment and hides it by applying Customer B's payment to A's account. What is this called?
+1. An employee steals Customer A's payment and hides it by applying Customer B's payment to A's account. What is this called? {ais14-revenue-cycle-q017}
    - Lapping
    - A kickback
    - Cycle billing
    - Tokenization
-1. Which control best reduces the risk of customers' credit card numbers being stolen from the company's systems?
+1. Which control best reduces the risk of customers' credit card numbers being stolen from the company's systems? {ais14-revenue-cycle-q018}
    - Tokenization of customer personal information
    - Cycle billing
    - Physical inventory counts
    - Discounts for early payment
-1. What combines electronic funds transfer with remittance data in one electronic package?
+1. What combines electronic funds transfer with remittance data in one electronic package? {ais14-revenue-cycle-q019}
    - Financial electronic data interchange (FEDI)
    - Universal payment identification code (UPIC)
    - Customer relationship management (CRM) system

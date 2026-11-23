@@ -87,47 +87,47 @@ A common mistake is to include steps done by other people when the question asks
 
 ## Practice Questions
 
-1. Which flowchart symbol represents a decision?
+1. Which flowchart symbol represents a decision? {ais03-flowcharts-q001}
    - Diamond
    - Rectangle
    - Cylinder
    - Rectangle with a wavy bottom
-1. Which flowchart symbol represents a document, such as an invoice?
+1. Which flowchart symbol represents a document, such as an invoice? {ais03-flowcharts-q002}
    - Rectangle with a wavy bottom
    - Diamond
    - Cylinder
    - Circle
-1. Which flowchart symbol represents data stored in a database?
+1. Which flowchart symbol represents data stored in a database? {ais03-flowcharts-q003}
    - Cylinder
    - Trapezoid
    - Pentagon
    - Diamond
-1. What does a terminal symbol represent?
+1. What does a terminal symbol represent? {ais03-flowcharts-q004}
    - The start or end of a process, or an external party
    - A computer processing step
    - A paper file
    - A decision
-1. In which direction should a flowchart normally read?
+1. In which direction should a flowchart normally read? {ais03-flowcharts-q005}
    - Top to bottom and left to right
    - Bottom to top and right to left
    - Clockwise in a circle
    - Any direction, as long as arrows are used
-1. Which law requires management to assess internal controls, making documentation important?
+1. Which law requires management to assess internal controls, making documentation important? {ais03-flowcharts-q006}
    - Sarbanes-Oxley Act
    - Foreign Corrupt Practices Act
    - Dodd-Frank Act
    - Securities Act of 1933
-1. What is a key strength of flowcharts compared to a written narrative?
+1. What is a key strength of flowcharts compared to a written narrative? {ais03-flowcharts-q007}
    - They show decision points (often controls) and manual versus automated steps clearly
    - They show the dollar value of each transaction
    - They replace the need for internal controls
    - They can only be read by IT staff
-1. A process says, "Invoices over $10,000 receive review by the CFO." How should this appear in a flowchart?
+1. A process says, "Invoices over $10,000 receive review by the CFO." How should this appear in a flowchart? {ais03-flowcharts-q008}
    - A decision diamond with labeled yes and no branches
    - A document symbol
    - An annotation only
    - A database symbol
-1. Why would an auditor read a client's flowcharts?
+1. Why would an auditor read a client's flowcharts? {ais03-flowcharts-q009}
    - To understand how the system works and assess risk
    - To calculate depreciation
    - To write the client's software

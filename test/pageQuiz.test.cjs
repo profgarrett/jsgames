@@ -223,11 +223,10 @@ describe('shuffle / buildQuiz', () => {
 
 describe('logQuizAnswer', () => {
 	const ENTRY = {
-		page: 'course_dv/dv01-eda/index',
-		question: 'Who first introduced Exploratory Data Analysis?',
+		code: 'dv01-eda-q001',
 		answer: 'John Tukey',
-		correct: true,
 	};
+	const BODY = { item_id: 'dv01-eda-q001', setting: 'practice', response: 'John Tukey', first_try: true };
 
 	// The Authentication module caches the user, so drive it through its own
 	// loader with a stubbed fetch to simulate logged-in / logged-out state.
@@ -236,7 +235,7 @@ describe('logQuizAnswer', () => {
 		await loadUserFromServer();
 	};
 
-	test('posts the answer to /api/quizviews when logged in', async () => {
+	test('posts the answer to the study answer log when logged in', async () => {
 		await setUser('student1');
 
 		const calls = [];
@@ -248,10 +247,20 @@ describe('logQuizAnswer', () => {
 		logQuizAnswer(ENTRY);
 
 		assert.strictEqual(calls.length, 1);
-		assert.strictEqual(calls[0].url, '/api/quizviews');
+		assert.strictEqual(calls[0].url, '/api/study/answer');
 		assert.strictEqual(calls[0].options.method, 'POST');
 		assert.strictEqual(calls[0].options.credentials, 'include');
-		assert.deepStrictEqual(JSON.parse(calls[0].options.body), ENTRY);
+		assert.deepStrictEqual(JSON.parse(calls[0].options.body), BODY);
+	});
+
+	test('skips a question with no study code', async () => {
+		await setUser('student1');
+
+		let called = false;
+		global.fetch = () => { called = true; return Promise.resolve({ ok: true }); };
+
+		logQuizAnswer({ answer: 'John Tukey' });
+		assert.strictEqual(called, false);
 	});
 
 	test('sends a row per submission, so a retake logs again', async () => {

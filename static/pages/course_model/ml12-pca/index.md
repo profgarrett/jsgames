@@ -282,102 +282,102 @@ This image shows the PCA training process on a dataset with three features reduc
 
 ## Practice Questions
 
-1. What is the main purpose of PCA?
+1. What is the main purpose of PCA? {ml12-pca-q001}
    - To reduce the number of columns while retaining as much information as possible
    - To predict a dependent variable from several inputs
    - To group rows into K clusters
    - To fill in missing values
-1. What does "dimensionality reduction" mean?
+1. What does "dimensionality reduction" mean? {ml12-pca-q002}
    - Turning many features into fewer features
    - Removing rows from the dataset
    - Rounding numbers to fewer decimal places
    - Splitting the data into training and test sets
-1. What does PCA try to preserve as it reduces the number of features?
+1. What does PCA try to preserve as it reduces the number of features? {ml12-pca-q003}
    - As much variance as possible
    - The original column names
    - The number of rows in each cluster
    - The p-value of each feature
-1. What is variance?
+1. What is variance? {ml12-pca-q004}
    - How spread out the values of a feature are around their mean
    - The average value of a feature
    - The number of features in a dataset
    - The correlation between two features
-1. What is a principal component?
+1. What is a principal component? {ml12-pca-q005}
    - A new feature made from a linear combination of the original features
    - The original feature with the largest values
    - A cluster of similar rows
    - The dependent variable in the model
-1. What does it mean that principal components are orthogonal?
+1. What does it mean that principal components are orthogonal? {ml12-pca-q006}
    - They are perpendicular to each other, so they are uncorrelated
    - They are identical to each other
    - They each use only one original feature
    - They are sorted alphabetically
-1. How are the principal components ordered?
+1. How are the principal components ordered? {ml12-pca-q007}
    - PC1 explains the most variance, PC2 the second most, and so on
    - Alphabetically by the name of the largest feature
    - In the same order as the original columns
    - Randomly each time the model runs
-1. What is the correlation between PC1 and PC2?
+1. What is the correlation between PC1 and PC2? {ml12-pca-q008}
    - Zero, because principal components are uncorrelated
    - 1, because they come from the same data
    - -1, because they point in opposite directions
    - It depends on the units of the original features
-1. Why do we standardize the features before running PCA?
+1. Why do we standardize the features before running PCA? {ml12-pca-q009}
    - Otherwise features with large units, such as price, would dominate the variance
    - PCA cannot read numbers larger than 1
    - Standardizing removes the correlated features
    - Standardizing chooses the number of components
-1. Our car dataset has 8 numeric features and we use `PCA(n_components=2)`. How many columns does `X_pca` have?
+1. Our car dataset has 8 numeric features and we use `PCA(n_components=2)`. How many columns does `X_pca` have? {ml12-pca-q010}
    - 2
    - 8
    - 10
    - 16
-1. In our example, PC1 explains about 96% of the variance and PC2 about 2.5%. What does this tell you?
+1. In our example, PC1 explains about 96% of the variance and PC2 about 2.5%. What does this tell you? {ml12-pca-q011}
    - Two components keep nearly 99% of the information that was in the 8 features
    - The model is 96% accurate
    - 96% of the cars are sports cars
    - PC2 is more important than PC1
-1. Why can one component capture so much of the variance in the car data?
+1. Why can one component capture so much of the variance in the car data? {ml12-pca-q012}
    - The features are highly correlated: bigger engines come with more power, weight, and price, and lower mpg
    - The dataset only has 20 rows
    - The features were standardized
    - PCA always puts 96% of the variance in PC1
-1. What does a loading tell you?
+1. What does a loading tell you? {ml12-pca-q013}
    - How strongly an original feature contributes to a principal component
    - How many rows are in the dataset
    - The share of variance explained by a component
    - The predicted value for a row
-1. In our example, `mpg` has a PC1 loading of about -0.35 while `weight` has about +0.36. What does this mean?
+1. In our example, `mpg` has a PC1 loading of about -0.35 while `weight` has about +0.36. What does this mean? {ml12-pca-q014}
    - Cars with a high PC1 score tend to be heavy and have low mpg
    - Cars with a high PC1 score tend to be light and have high mpg
    - mpg is not used in PC1
    - mpg and weight are uncorrelated
-1. Why would we want to reduce the number of columns in a dataset?
+1. Why would we want to reduce the number of columns in a dataset? {ml12-pca-q015}
    - Fewer columns are easier to graph and understand, and they remove redundant, correlated features
    - Fewer columns always raise the accuracy of a model
    - Datasets cannot have more than two columns
    - It removes rows with missing values
-1. Why might we add the PCs back onto the original dataset?
+1. Why might we add the PCs back onto the original dataset? {ml12-pca-q016}
    - So we can use them alongside the original columns for further analysis, such as graphing or as inputs to another model
    - So the original columns can be deleted automatically
    - Because PCA cannot run without them
    - To increase the number of rows
-1. How does graphing PC1 against PC2 help us understand the data?
+1. How does graphing PC1 against PC2 help us understand the data? {ml12-pca-q017}
    - It shows many features in a single two-dimensional plot, revealing groups and patterns
    - It shows the p-value of each feature
    - It shows which rows have missing values
    - It replaces the need to standardize the data
-1. In the PCA plot, sports cars sit on the right and economy cars on the left. What does this show?
+1. In the PCA plot, sports cars sit on the right and economy cars on the left. What does this show? {ml12-pca-q018}
    - PC1 separates the two types, even though PCA was never given the car type
    - PCA was trained to predict the car type
    - PC2 separates the two types
    - The car types were assigned at random
-1. What is a downside of using principal components in place of the original features?
+1. What is a downside of using principal components in place of the original features? {ml12-pca-q019}
    - They are harder to interpret, because each one is a mix of all the original features
    - They are always highly correlated with each other
    - They cannot be graphed
    - They require a dependent variable
-1. Is PCA supervised or unsupervised?
+1. Is PCA supervised or unsupervised? {ml12-pca-q020}
    - Unsupervised, because it uses no dependent variable
    - Supervised, because it predicts the car type
    - Supervised, because it requires a train/test split

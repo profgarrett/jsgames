@@ -417,112 +417,112 @@ plt.show()
 
 ## Practice Questions
 
-1. How does a decision tree make a prediction?
+1. How does a decision tree make a prediction? {ml10-dt-q001}
    - It follows a series of yes/no splits on the features until it reaches a leaf
    - It multiplies each feature by a coefficient and adds them up
    - It measures the distance to the nearest rows in the data
    - It groups rows without using a known outcome
-1. Which kinds of outcomes can a decision tree predict?
+1. Which kinds of outcomes can a decision tree predict? {ml10-dt-q002}
    - Both categories (classification) and continuous numbers (regression)
    - Only categories
    - Only continuous numbers
    - Only 0/1 outcomes
-1. Which scikit-learn class would you use to predict `mpg`, a continuous number?
+1. Which scikit-learn class would you use to predict `mpg`, a continuous number? {ml10-dt-q003}
    - `DecisionTreeRegressor`
    - `DecisionTreeClassifier`
    - `OneHotEncoder`
    - `train_test_split`
-1. In a regression tree, what value does a leaf predict?
+1. In a regression tree, what value does a leaf predict? {ml10-dt-q004}
    - The average outcome of the training rows that landed in that leaf
    - The most common class in that leaf
    - The largest outcome in that leaf
    - The outcome of the first row in that leaf
-1. What is the root node of a decision tree?
+1. What is the root node of a decision tree? {ml10-dt-q005}
    - The first split at the top, which contains all of the training rows
    - The final node where a prediction is made
    - The node with the fewest rows
    - The feature with the lowest importance
-1. Why do decision trees not require scaling the numeric features?
+1. Why do decision trees not require scaling the numeric features? {ml10-dt-q006}
    - They are not distance-based; each split only compares one feature to a cutoff
    - Scaling is done automatically by `get_dummies`
    - Trees only accept values between 0 and 1
    - Scaling would remove the outliers that trees depend on
-1. How do we prepare a text column such as `make` for a decision tree?
+1. How do we prepare a text column such as `make` for a decision tree? {ml10-dt-q007}
    - One-hot encode it into 1/0 columns with `pd.get_dummies`
    - Leave it as text; scikit-learn trees read text directly
    - Drop every row that contains text
    - Convert each make to its alphabetical rank
-1. What does overfitting mean for a decision tree?
+1. What does overfitting mean for a decision tree? {ml10-dt-q008}
    - The tree grows so elaborate that it memorizes the training data and does poorly on new data
    - The tree has too few splits to capture the pattern
    - The tree uses too many rows for testing
    - The tree cannot handle categorical features
-1. Which settings help reduce overfitting in a decision tree?
+1. Which settings help reduce overfitting in a decision tree? {ml10-dt-q009}
    - Limiting `max_depth` and raising `min_samples_leaf`
    - Removing the test set
    - Scaling all of the numeric features
    - Letting the tree grow until every leaf is pure
-1. What does `min_samples_leaf=5` do?
+1. What does `min_samples_leaf=5` do? {ml10-dt-q010}
    - Prevents any split that would leave a leaf with fewer than 5 training rows
    - Limits the tree to 5 leaves
    - Limits the tree to 5 levels of splits
    - Uses only 5 features
-1. Why do we split the data into training and test sets?
+1. Why do we split the data into training and test sets? {ml10-dt-q011}
    - To measure how well the model performs on data it has not seen
    - To make the model train faster
    - To remove rows with missing values
    - To calculate p-values for each feature
-1. The mpg dataset has 392 rows and we use `test_size=0.25`. About how many rows are in the test set?
+1. The mpg dataset has 392 rows and we use `test_size=0.25`. About how many rows are in the test set? {ml10-dt-q012}
    - 98
    - 25
    - 294
    - 196
-1. A tree has an R² of 0.99 on the training set but 0.55 on the test set. What does this suggest?
+1. A tree has an R² of 0.99 on the training set but 0.55 on the test set. What does this suggest? {ml10-dt-q013}
    - The tree is overfit and has memorized the training data
    - The tree is too simple
    - The test set is too large
    - The model generalizes very well
-1. In the test/train approach, what do we focus on instead of coefficient p-values?
+1. In the test/train approach, what do we focus on instead of coefficient p-values? {ml10-dt-q014}
    - Overall predictive performance on the test set
    - The significance of each individual feature
    - The intercept of the model
    - The number of rows in the training set
-1. What is the basic idea of cross-validation?
+1. What is the basic idea of cross-validation? {ml10-dt-q015}
    - Split the data into subsets and repeat training and validation so every row is used for both
    - Train the model once on all of the data and test it on the same data
    - Remove the features with the lowest importance
    - Run the model on two different datasets and compare the results
-1. A node contains 8 usa cars and 2 japan cars. What is its gini impurity?
+1. A node contains 8 usa cars and 2 japan cars. What is its gini impurity? {ml10-dt-q016}
    - 0.32, because 1 - (0.8² + 0.2²)
    - 0.20
    - 0.80
    - 0
-1. What is the gini impurity of a node where every row belongs to the same class?
+1. What is the gini impurity of a node where every row belongs to the same class? {ml10-dt-q017}
    - 0, the node is pure
    - 0.5
    - 1
    - It cannot be calculated
-1. What does feature importance tell you?
+1. What does feature importance tell you? {ml10-dt-q018}
    - Which features contributed most to reducing error across the tree's splits
    - Whether a feature raises or lowers the prediction
    - The p-value of each feature
    - How many missing values each feature has
-1. A model predicts 10 cars are from japan, and 8 of them really are. What is the precision for japan?
+1. A model predicts 10 cars are from japan, and 8 of them really are. What is the precision for japan? {ml10-dt-q019}
    - 0.80, because 8 of the 10 predicted are correct
    - 0.20
    - 8
    - It cannot be found without the recall
-1. There are 20 japan cars in the test set and the model correctly identifies 8 of them. What is the recall for japan?
+1. There are 20 japan cars in the test set and the model correctly identifies 8 of them. What is the recall for japan? {ml10-dt-q020}
    - 0.40, because it found 8 of the 20 actual japan cars
    - 0.80
    - 0.60
    - 12
-1. What does a confusion matrix show?
+1. What does a confusion matrix show? {ml10-dt-q021}
    - Counts of predictions broken down by actual class and predicted class
    - The correlation between each pair of features
    - The importance of each feature
    - The splits used at each level of the tree
-1. What is the difference between a whitebox and a blackbox model?
+1. What is the difference between a whitebox and a blackbox model? {ml10-dt-q022}
    - A whitebox model's reasoning can be read and explained; a blackbox model predicts without an easily interpretable explanation
    - A whitebox model uses a test set; a blackbox model does not
    - A whitebox model predicts categories; a blackbox model predicts numbers
