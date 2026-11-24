@@ -2,18 +2,16 @@ const { test, describe } = require('node:test');
 const assert = require('node:assert');
 
 const {
-	selectSessionItems,
+	selectLevelItems,
 	buildStudyQuestion,
 	checkAnswer,
 	summarizeDashboard,
-	summarizeLevel,
-	summarizeWeeklyReviews,
+	summarizeElement,
+	reviewOptions,
 	estimateMinutes,
-	SET_SIZE,
-	DAILY_CAP,
 } = require('../src/shared/studyPlan.ts');
 
-// A small course: week 0 (two chapters), week 1 (one chapter, the current week).
+// A small course: c1 (two terms, one question), c2 (one term), c3 (one term, one question).
 const term = (folder, name, definition) => ({
 	id: `term:${folder}:${name.toLowerCase()}`, kind: 'term', course: 'course_x', folder,
 	chapterSlug: `course_x/${folder}/index`, term: name, definition,
@@ -23,26 +21,23 @@ const question = (folder, n, answers) => ({
 	chapterSlug: `course_x/${folder}/index`, prompt: `Question ${n} in ${folder}?`, answers,
 });
 
-const makeIndex = (extraTerms = 0) => {
+const makeIndex = () => {
 	const items = {};
 	const chapters = [];
-	const addChapter = (folder, weekIndex, terms, questions) => {
+	const addChapter = (folder, module, terms, questions) => {
 		for (const t of terms) items[t.id] = t;
 		for (const q of questions) items[q.id] = q;
 		chapters.push({
-			slug: `course_x/${folder}/index`, folder, title: folder.toUpperCase(), module: 'Module 1',
-			week: `Week ${weekIndex + 1}`, weekIndex, weekDate: null,
+			slug: `course_x/${folder}/index`, folder, title: folder.toUpperCase(), module,
+			week: '', weekIndex: -1, weekDate: null,
 			termIds: terms.map((t) => t.id), questionIds: questions.map((q) => q.id),
 		});
 	};
-	const many = Array.from({ length: extraTerms }, (_, i) => term('c3', `Extra ${i}`, `Extra definition ${i}`));
-	addChapter('c1', 0, [term('c1', 'Alpha', 'First letter'), term('c1', 'Beta', 'Second letter')], [question('c1', 1, ['Right', 'Wrong', 'Also wrong'])]);
-	addChapter('c2', 0, [term('c2', 'Gamma', 'Third letter')], []);
-	addChapter('c3', 1, [term('c3', 'Delta', 'Fourth letter'), ...many], [question('c3', 1, ['Yes', 'No'])]);
+	addChapter('c1', 'Module 1', [term('c1', 'Alpha', 'First letter'), term('c1', 'Beta', 'Second letter')], [question('c1', 1, ['Right', 'Wrong', 'Also wrong'])]);
+	addChapter('c2', 'Module 1', [term('c2', 'Gamma', 'Third letter')], []);
+	addChapter('c3', 'Module 2', [term('c3', 'Delta', 'Fourth letter')], [question('c3', 1, ['Yes', 'No'])]);
 	return {
-		course: 'course_x', title: 'Course X',
-		weeks: [{ label: 'Week 1', module: 'Module 1', index: 0, date: null }, { label: 'Week 2', module: 'Module 1', index: 1, date: null }],
-		chapters, items,
+		course: 'course_x', title: 'Course X', chapters, items,
 		exams: [{ slug: 'course_x/exams/exam1', title: 'Exam 1 Review', folders: ['c1', 'c2'] }],
 	};
 };
@@ -50,93 +45,48 @@ const makeIndex = (extraTerms = 0) => {
 const st = (over = {}) => ({ step: 0, due_day: '2026-11-24', miss_count: 0, correct_count: 1, answer_count: 1, first_correct: true, ...over });
 const TODAY = '2026-11-23';
 const noShuffle = () => 0.999999;
+// Stored datetimes (UTC) at noon Eastern, `days` before TODAY.
+const daysAgo = (days) => {
+	const d = new Date(Date.UTC(2026, 10, 23 - days, 17, 0, 0));
+	return d.toISOString().slice(0, 19).replace('T', ' ');
+};
 
-describe('selectSessionItems', () => {
-	test('a level asks the chapter items not yet answered correctly', () => {
-		const index = makeIndex();
-		const states = new Map([['term:c1:alpha', st()]]);
-		const sel = selectSessionItems('level1', { index, states, today: TODAY, weekIndex: 1, chapter: 'c1' });
-		assert.deepStrictEqual(sel.ids, ['term:c1:beta']);
-		assert.strictEqual(sel.total, 1);
+describe('selectLevelItems', () => {
+	const index = makeIndex();
+	const c1 = index.chapters[0];
+
+	test('a level never started asks every item, all at once', () => {
+		const sel = selectLevelItems(c1, 'level1', undefined, new Map(), TODAY, noShuffle);
+		assert.deepStrictEqual(sel.ids.slice().sort(), ['term:c1:alpha', 'term:c1:beta']);
+		assert.strictEqual(sel.total, 2);
 		assert.strictEqual(sel.practiceAll, false);
 	});
 
-	test('a completed level offers the whole chapter again as practice', () => {
-		const index = makeIndex();
-		const states = new Map([['term:c1:alpha', st()], ['term:c1:beta', st()]]);
-		const sel = selectSessionItems('level1', { index, states, today: TODAY, weekIndex: 1, chapter: 'c1' });
-		assert.strictEqual(sel.ids.length, 2);
+	test('a pass in progress asks only what it still needs', () => {
+		const mark = { completedAt: null, passStartedAt: daysAgo(2) };
+		const last = new Map([['term:c1:alpha', daysAgo(1)], ['term:c1:beta', daysAgo(5)]]); // beta: before this pass
+		const sel = selectLevelItems(c1, 'level1', mark, last, TODAY, noShuffle);
+		assert.deepStrictEqual(sel.ids, ['term:c1:beta']);
+	});
+
+	test('a pass left for three weeks lapses: everything again', () => {
+		const mark = { completedAt: null, passStartedAt: daysAgo(21) };
+		const last = new Map([['term:c1:alpha', daysAgo(20)]]);
+		assert.strictEqual(selectLevelItems(c1, 'level1', mark, last, TODAY, noShuffle).ids.length, 2);
+	});
+
+	test('a finished level is offered again in full, as practice', () => {
+		const mark = { completedAt: daysAgo(3), passStartedAt: null };
+		const sel = selectLevelItems(c1, 'level2', mark, new Map(), TODAY, noShuffle);
+		assert.deepStrictEqual(sel.ids, ['c1-q001']);
 		assert.strictEqual(sel.practiceAll, true);
 	});
 
-	test('a missed item still counts as not yet correct', () => {
-		const index = makeIndex();
-		const states = new Map([['c1-q001', st({ correct_count: 0, miss_count: 1, first_correct: false })]]);
-		const sel = selectSessionItems('level2', { index, states, today: TODAY, weekIndex: 1, chapter: 'c1' });
-		assert.deepStrictEqual(sel.ids, ['c1-q001']);
-	});
-
-	test('levels come in sets', () => {
-		const index = makeIndex(40);
-		const sel = selectSessionItems('level1', { index, states: new Map(), today: TODAY, weekIndex: 1, chapter: 'c3' });
-		assert.strictEqual(sel.ids.length, SET_SIZE);
-		assert.strictEqual(sel.total, 41);
-	});
-
-	test('an unknown chapter gives an empty session', () => {
-		const sel = selectSessionItems('level1', { index: makeIndex(), states: new Map(), today: TODAY, weekIndex: 1, chapter: 'nope' });
-		assert.deepStrictEqual(sel, { ids: [], total: 0, practiceAll: false });
-	});
-
-	test('the daily review holds terms and questions due today, most overdue first', () => {
-		const index = makeIndex();
-		const states = new Map([
-			['term:c1:alpha', st({ due_day: '2026-11-23' })],
-			['c1-q001', st({ due_day: '2026-11-01' })],
-			['term:c1:beta', st({ due_day: '2026-11-25' })],
-		]);
-		const sel = selectSessionItems('daily', { index, states, today: TODAY, weekIndex: 1 });
-		assert.deepStrictEqual(sel.ids, ['c1-q001', 'term:c1:alpha']);
-	});
-
-	test('the daily review is capped', () => {
-		const index = makeIndex(80);
-		const states = new Map(Object.keys(index.items).map((id) => [id, st({ due_day: '2026-11-20' })]));
-		const sel = selectSessionItems('daily', { index, states, today: TODAY, weekIndex: 1 });
-		assert.strictEqual(sel.ids.length, DAILY_CAP);
-		assert.strictEqual(sel.total, Object.keys(index.items).length);
-	});
-
-	test('old term review: due terms from earlier weeks only, no questions', () => {
-		const index = makeIndex();
-		const states = new Map([
-			['term:c1:alpha', st({ due_day: '2026-11-20' })],
-			['term:c2:gamma', st({ due_day: '2026-11-30' })],
-			['term:c3:delta', st({ due_day: '2026-11-20' })], // this week's chapter
-			['c1-q001', st({ due_day: '2026-11-20' })], // a question
-		]);
-		const sel = selectSessionItems('old_terms', { index, states, today: TODAY, weekIndex: 1 });
-		assert.deepStrictEqual(sel.ids, ['term:c1:alpha']);
-	});
-
-	test('new term refreshing: this week\'s terms plus earlier terms not yet learned', () => {
-		const index = makeIndex();
-		const states = new Map([
-			['term:c1:alpha', st()], // learned
-			['term:c1:beta', st({ correct_count: 0, miss_count: 2 })], // missed, never right
-			['term:c3:delta', st()], // this week, learned -- still refreshed
-		]);
-		const sel = selectSessionItems('new_terms', { index, states, today: TODAY, weekIndex: 1 });
-		assert.deepStrictEqual(sel.ids, ['term:c3:delta', 'term:c1:beta', 'term:c2:gamma']);
-	});
-
-	test('new term refreshing skips what this week\'s refresh already covered', () => {
-		const index = makeIndex();
-		const sel = selectSessionItems('new_terms', {
-			index, states: new Map(), today: TODAY, weekIndex: 1,
-			refreshedThisWeek: new Set(['term:c3:delta', 'term:c1:alpha']),
-		});
-		assert.deepStrictEqual(sel.ids, ['term:c1:beta', 'term:c2:gamma']);
+	test('a level finished 3+ weeks ago (black) is a full redo, not practice', () => {
+		const mark = { completedAt: daysAgo(21), passStartedAt: null };
+		const sel = selectLevelItems(c1, 'level1', mark, new Map(), TODAY, noShuffle);
+		assert.strictEqual(sel.ids.length, 2);
+		assert.strictEqual(sel.practiceAll, false);
 	});
 });
 
@@ -160,7 +110,19 @@ describe('buildStudyQuestion', () => {
 		assert.strictEqual(new Set(q.options).size, q.options.length);
 	});
 
-	test('a term asked for its definition offers definitions', () => {
+	test('by default a term shows its definition and offers four terms', () => {
+		const index = makeIndex();
+		for (let i = 0; i < 20; i++) {
+			const q = buildStudyQuestion(index.items['term:c3:delta'], index);
+			assert.strictEqual(q.direction, 'term');
+			assert.strictEqual(q.prompt, 'Fourth letter');
+			assert.strictEqual(q.answer, 'Delta');
+			assert.strictEqual(q.options.length, 4);
+			assert.ok(q.options.every((o) => ['Alpha', 'Beta', 'Gamma', 'Delta'].includes(o)));
+		}
+	});
+
+	test('a term asked for its definition (live quizzes only) offers definitions', () => {
 		const index = makeIndex();
 		const q = buildStudyQuestion(index.items['term:c2:gamma'], index, noShuffle, 'definition');
 		assert.strictEqual(q.prompt, 'Gamma');
@@ -185,62 +147,79 @@ describe('checkAnswer', () => {
 });
 
 describe('summaries', () => {
-	test('level status and first-try counts', () => {
-		const states = new Map([['a', st()], ['b', st({ correct_count: 0, first_correct: false })]]);
-		assert.deepStrictEqual(summarizeLevel(['a', 'b', 'c'], states),
-			{ total: 3, done: 1, answered: 2, firstTryCorrect: 1, status: 'in_progress' });
-		assert.strictEqual(summarizeLevel([], states).status, 'none');
-		assert.strictEqual(summarizeLevel(['c'], states).status, 'not_started');
-		assert.strictEqual(summarizeLevel(['a'], states).status, 'complete');
+	const key = (folder, element) => `${folder}|${element}`;
+
+	test('an element: mark, pass progress, dates and first-try counts', () => {
+		const index = makeIndex();
+		const c1 = index.chapters[0];
+		const marks = new Map([
+			[key('c1', 'terms'), { completedAt: daysAgo(8), passStartedAt: null }],
+			[key('c1', 'questions'), { completedAt: null, passStartedAt: daysAgo(1) }],
+		]);
+		const input = { index, today: TODAY, marks, lastCorrectAt: new Map() };
+		const states = new Map([['term:c1:alpha', st()], ['term:c1:beta', st({ first_correct: false })]]);
+
+		const terms = summarizeElement(c1, 'terms', input, states);
+		assert.strictEqual(terms.mark, 'light');
+		assert.strictEqual(terms.done, 2);
+		assert.strictEqual(terms.completedDay, '2026-11-15');
+		assert.deepStrictEqual(terms.nextChange, { day: '2026-11-29', mark: 'red' });
+		assert.strictEqual(terms.answered, 2);
+		assert.strictEqual(terms.firstTryCorrect, 1);
+
+		const questions = summarizeElement(c1, 'questions', input);
+		assert.strictEqual(questions.mark, 'none');
+		assert.strictEqual(questions.done, 0); // pass running, nothing right yet
+		assert.strictEqual(questions.total, 1);
+
+		assert.strictEqual(summarizeElement(index.chapters[1], 'questions', input).total, 0);
 	});
 
-	test('the dashboard: review counts, next step, strength, weak spots, exam readiness', () => {
+	test('the dashboard: marks, review count, next step, weak spots, exam readiness', () => {
 		const index = makeIndex();
-		const states = new Map([
-			['term:c1:alpha', st({ step: 2, due_day: '2026-11-30' })], // strong
-			['term:c1:beta', st({ due_day: '2026-11-20', miss_count: 5, correct_count: 1 })], // due, stubborn
-			['c1-q001', st({ due_day: '2026-11-23', miss_count: 1 })], // due today
+		const marks = new Map([
+			[key('c1', 'terms'), { completedAt: daysAgo(2), passStartedAt: null }], // green
+			[key('c1', 'questions'), { completedAt: daysAgo(15), passStartedAt: null }], // red
+			[key('c2', 'terms'), { completedAt: daysAgo(30), passStartedAt: null }], // expired
+			[key('c3', 'terms'), { completedAt: daysAgo(7), passStartedAt: null }], // light
 		]);
-		const d = summarizeDashboard({ index, states, today: TODAY, weekIndex: 1, readingSecondsByFolder: new Map([['c1', 600]]) });
+		const states = new Map([
+			['term:c1:beta', st({ miss_count: 5 })],
+			['c1-q001', st({ miss_count: 1 })],
+		]);
+		const d = summarizeDashboard({ index, states, today: TODAY, marks, lastCorrectAt: new Map(), readingSecondsByFolder: new Map([['c1', 600]]) });
 
-		assert.strictEqual(d.review.daily, 2);
-		assert.strictEqual(d.review.oldTerms, 1); // beta
-		assert.strictEqual(d.review.newTerms, 2); // delta (this week) + gamma (never answered)
-		assert.deepStrictEqual(d.nextStep, { kind: 'level1', chapter: 'c3', chapterTitle: 'C3', label: 'C3: definitions' });
-
-		const c1 = d.chapters.find((c) => c.folder === 'c1');
-		assert.strictEqual(c1.definitions.status, 'complete');
-		assert.strictEqual(c1.strength, 1 / 3);
-		assert.strictEqual(c1.readingMinutes, 10);
-		assert.strictEqual(d.chapters.find((c) => c.folder === 'c3').isCurrentWeek, true);
-
+		assert.deepStrictEqual(d.chapters.map((c) => [c.definitions.mark, c.questions.mark]),
+			[['green', 'red'], ['expired', 'none'], ['light', 'none']]);
+		assert.strictEqual(d.reviewCount, 2);
+		assert.deepStrictEqual(d.nextStep, { kind: 'review', label: 'Review' });
+		assert.strictEqual(d.chapters[0].readingMinutes, 10);
 		assert.deepStrictEqual(d.weakSpots.map((w) => [w.item_id, w.stubborn]), [['term:c1:beta', true], ['c1-q001', false]]);
-		assert.strictEqual(d.examReadiness[0].items, 4);
-		assert.strictEqual(d.examReadiness[0].strength, 1 / 4);
-		assert.strictEqual(d.weekLabel, 'Week 2');
+		// Exam 1 covers c1 (terms green, questions red) and c2 (terms black): 1 of 3 ready.
+		assert.strictEqual(d.examReadiness[0].elements, 3);
+		assert.strictEqual(d.examReadiness[0].ready, 1 / 3);
 	});
 
-	test('next step falls back to the daily review when this week is done', () => {
+	test('with nothing to review, the next step is the first level not finished', () => {
 		const index = makeIndex();
-		const states = new Map([
-			['term:c3:delta', st()], ['c3-q001', st()],
-			['term:c1:alpha', st({ due_day: '2026-11-01' })],
-		]);
-		const d = summarizeDashboard({ index, states, today: TODAY, weekIndex: 1 });
-		assert.strictEqual(d.nextStep.kind, 'daily');
+		const marks = new Map([[key('c1', 'terms'), { completedAt: daysAgo(1), passStartedAt: null }]]);
+		const d = summarizeDashboard({ index, states: new Map(), today: TODAY, marks, lastCorrectAt: new Map() });
+		assert.strictEqual(d.reviewCount, 0);
+		assert.deepStrictEqual(d.nextStep, { kind: 'level2', chapter: 'c1', chapterTitle: 'C1', label: 'C1: multiple choice' });
 	});
 
-	test('weekly review history groups by week and review, newest first', () => {
-		const rows = [
-			{ review_week: '2026-11-16', setting: 'new_terms', item_id: 'a', correct: 1, first_try: 1 },
-			{ review_week: '2026-11-16', setting: 'new_terms', item_id: 'b', correct: 0, first_try: 1 },
-			{ review_week: '2026-11-16', setting: 'new_terms', item_id: 'b', correct: 1, first_try: 0 },
-			{ review_week: '2026-11-23', setting: 'old_terms', item_id: 'a', correct: 1, first_try: 1 },
-		];
-		assert.deepStrictEqual(summarizeWeeklyReviews(rows), [
-			{ week: '2026-11-23', setting: 'old_terms', answered: 1, firstTryCorrect: 1, firstTryTotal: 1 },
-			{ week: '2026-11-16', setting: 'new_terms', answered: 2, firstTryCorrect: 1, firstTryTotal: 2 },
+	test('review options: light green and red elements, with their size', () => {
+		const index = makeIndex();
+		const marks = new Map([
+			[key('c1', 'terms'), { completedAt: daysAgo(9), passStartedAt: null }],
+			[key('c1', 'questions'), { completedAt: daysAgo(3), passStartedAt: null }],
+			[key('c3', 'terms'), { completedAt: daysAgo(16), passStartedAt: null }],
 		]);
+		const options = reviewOptions({ index, today: TODAY, marks, lastCorrectAt: new Map() }, new Set(['term:c1:beta']));
+		assert.deepStrictEqual(options.map((o) => [o.folder, o.element, o.mark, o.items, o.missed]),
+			[['c1', 'terms', 'light', 2, 1], ['c3', 'terms', 'red', 1, 0]]);
+		assert.strictEqual(options[0].completedDay, '2026-11-14');
+		assert.strictEqual(options[0].module, 'Module 1');
 	});
 
 	test('time estimates', () => {

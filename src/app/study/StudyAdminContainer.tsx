@@ -14,14 +14,14 @@ import { chapterUrl } from './studyFormat';
 	  terms or no practice questions) and content problems from the item index.
 	- Which course hub each section uses.
 	- A one-time import of the old quizviews answers into the answer log.
+	- Rebuilding every student's chapter marks from the answer log.
 */
 
 interface IOverview {
 	courses: {
 		course: string;
 		title: string;
-		weeks: number;
-		chapters: { folder: string; slug: string; title: string; module: string; week: string; terms: number; questions: number }[];
+		chapters: { folder: string; slug: string; title: string; module: string; terms: number; questions: number }[];
 		exams: { slug: string; title: string; folders: string[] }[];
 	}[];
 	problems: string[];
@@ -43,6 +43,8 @@ export default function StudyAdminContainer(): ReactElement {
 	const [messageStyle, setMessageStyle] = useState('danger');
 	const [migrating, setMigrating] = useState(false);
 	const [migration, setMigration] = useState<IMigrateResult | null>(null);
+	const [rebuilding, setRebuilding] = useState(false);
+	const [rebuilt, setRebuilt] = useState<{ students: number; marks: number } | null>(null);
 
 	const load = (): void => {
 		setIsLoading(true);
@@ -64,6 +66,13 @@ export default function StudyAdminContainer(): ReactElement {
 		postJson<IMigrateResult>('/api/study/admin/migrate-quizviews', {}, { action: 'import the old quiz answers' })
 			.then((json) => { setMigration(json); setMigrating(false); })
 			.catch((e) => { setMessage(e.message); setMessageStyle('danger'); setMigrating(false); });
+	};
+
+	const rebuildMarks = (): void => {
+		setRebuilding(true);
+		postJson<{ students: number; marks: number }>('/api/study/admin/rebuild-marks', {}, { action: 'rebuild the marks' })
+			.then((json) => { setRebuilt(json); setRebuilding(false); })
+			.catch((e) => { setMessage(e.message); setMessageStyle('danger'); setRebuilding(false); });
 	};
 
 	return (
@@ -139,6 +148,17 @@ export default function StudyAdminContainer(): ReactElement {
 					</div>
 				) : null }
 
+				<div className='h5' style={{ marginTop: 20 }}>Rebuild chapter marks</div>
+				<p className='small text-muted'>
+					Recomputes when each student last finished each chapter level, from their level answers.
+					This ran once when marks were added; run it again only if marks look wrong.
+					A later finish from a review is kept.
+				</p>
+				<Button variant='outline-primary' onClick={rebuildMarks} disabled={rebuilding}>
+					{ rebuilding ? 'Rebuilding…' : 'Rebuild marks' }
+				</Button>
+				{ rebuilt ? <p style={{ marginTop: 10 }}>Rebuilt { rebuilt.marks } marks for { rebuilt.students } students.</p> : null }
+
 				{ overview ? overview.courses.map((course) => (
 					<div key={course.course} style={{ marginTop: 30 }}>
 						<div className='h5'>{ course.title }</div>
@@ -148,11 +168,11 @@ export default function StudyAdminContainer(): ReactElement {
 							A chapter with no terms or no questions only shows the level it has content for.
 						</p>
 						<Table size='sm' style={{ maxWidth: 900, fontSize: 13 }}>
-							<thead><tr><th>Week</th><th>Chapter</th><th>Terms</th><th>Questions</th></tr></thead>
+							<thead><tr><th>Module</th><th>Chapter</th><th>Terms</th><th>Questions</th></tr></thead>
 							<tbody>
 								{ course.chapters.map((c) => (
 									<tr key={c.folder}>
-										<td className='text-muted'>{ c.week }</td>
+										<td className='text-muted'>{ c.module }</td>
 										<td><Link to={chapterUrl(c.slug)}>{ c.folder }</Link> { c.title }</td>
 										<td className={c.terms === 0 ? 'text-warning' : undefined}>{ c.terms === 0 ? 'none' : c.terms }</td>
 										<td className={c.questions === 0 ? 'text-warning' : undefined}>{ c.questions === 0 ? 'none' : c.questions }</td>

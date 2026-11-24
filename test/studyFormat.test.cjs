@@ -2,9 +2,9 @@ const { test, describe } = require('node:test');
 const assert = require('node:assert');
 
 const {
-	formatShare, formatRatio, levelStatusText, levelFirstTryText, sessionUrl, chapterFromSlug, formatReviewWeek,
+	formatShare, formatRatio, elementStatus, levelFirstTryText, sessionUrl, reviewUrl, chapterFromSlug, formatShortDate,
 } = require('../src/app/study/studyFormat.ts');
-const { requeueMissed, promptLabel } = require('../src/app/study/StudySessionContainer.tsx');
+const { requeueMissed, promptLabel } = require('../src/app/study/StudyQuestions.tsx');
 
 describe('study formatting', () => {
 	test('shares and ratios', () => {
@@ -14,20 +14,28 @@ describe('study formatting', () => {
 		assert.strictEqual(formatRatio(0, 0), '—');
 	});
 
-	test('level status text', () => {
-		const level = (over) => ({ total: 20, done: 0, answered: 0, firstTryCorrect: 0, status: 'not_started', ...over });
-		assert.strictEqual(levelStatusText(level({ status: 'none', total: 0 })), '');
-		assert.strictEqual(levelStatusText(level({})), 'Not started');
-		assert.strictEqual(levelStatusText(level({ status: 'in_progress', done: 14, answered: 16 })), '14 of 20');
-		assert.strictEqual(levelStatusText(level({ status: 'complete', done: 20 })), 'Complete');
-		assert.strictEqual(levelFirstTryText(level({ answered: 20, firstTryCorrect: 17 })), '85% first try');
-		assert.strictEqual(levelFirstTryText(level({})), '');
+	test('what a chapter element cell says', () => {
+		const el = (over) => ({
+			element: 'terms', total: 20, mark: 'none', done: 0, completedDay: null, nextChange: null, answered: 0, firstTryCorrect: 0, ...over,
+		});
+		assert.deepStrictEqual(elementStatus(el({})), { text: 'Not done', detail: '' });
+		assert.deepStrictEqual(elementStatus(el({ done: 12 })), { text: '12 of 20', detail: '' });
+		assert.deepStrictEqual(elementStatus(el({ mark: 'green', done: 20, completedDay: '2026-11-20', nextChange: { day: '2026-11-27', mark: 'light' } })),
+			{ text: 'Done Nov 20', detail: 'Review from Nov 27' });
+		assert.deepStrictEqual(elementStatus(el({ mark: 'light', done: 20, completedDay: '2026-11-10', nextChange: { day: '2026-11-24', mark: 'red' } })),
+			{ text: 'Review', detail: 'Done Nov 10 · red on Nov 24' });
+		assert.deepStrictEqual(elementStatus(el({ mark: 'red', done: 20, completedDay: '2026-11-03', nextChange: { day: '2026-11-24', mark: 'expired' } })),
+			{ text: 'Review overdue', detail: 'Done Nov 3 · black on Nov 24' });
+		assert.deepStrictEqual(elementStatus(el({ mark: 'expired', completedDay: '2026-10-01' })), { text: 'Redo', detail: 'Last done Oct 1' });
+		assert.deepStrictEqual(elementStatus(el({ mark: 'expired', done: 5, completedDay: '2026-10-01' })), { text: 'Redo: 5 of 20', detail: 'Last done Oct 1' });
+		assert.strictEqual(levelFirstTryText(el({ answered: 20, firstTryCorrect: 17 })), '85% first try');
+		assert.strictEqual(levelFirstTryText(el({})), '');
 	});
 
-	test('session links', () => {
-		assert.strictEqual(sessionUrl('course_ais', 'daily'), '/study/session?course=course_ais&kind=daily');
+	test('session and review links', () => {
 		assert.strictEqual(sessionUrl('course_ais', 'level1', 'ais09-fraud-techniques'),
 			'/study/session?course=course_ais&kind=level1&chapter=ais09-fraud-techniques');
+		assert.strictEqual(reviewUrl('course_ais'), '/study/review?course=course_ais');
 	});
 
 	test('chapter pages are recognised from their slug', () => {
@@ -38,8 +46,10 @@ describe('study formatting', () => {
 		assert.strictEqual(chapterFromSlug('slides'), null);
 	});
 
-	test('review weeks read as dates', () => {
-		assert.strictEqual(formatReviewWeek('2026-11-16'), 'Week of Nov 16');
+	test('short dates', () => {
+		assert.strictEqual(formatShortDate('2026-11-16'), 'Nov 16');
+		assert.strictEqual(formatShortDate(null), '');
+		assert.strictEqual(formatShortDate('soon'), 'soon');
 	});
 });
 

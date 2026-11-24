@@ -6,13 +6,19 @@
 	the LMS.
 
 		GET  /courses                 courses, and the ones the user's sections link to
-		GET  /dashboard               a student's scores and status for one course
-		GET  /session                 the questions for one study session (or set)
-		POST /answer                  log one answer and move its item's schedule
+		GET  /dashboard               a student's marks and status for one course
+		GET  /session                 the questions for one chapter level
+		GET  /review/options          elements that need a review (light green or red)
+		POST /review                  start a review of chosen elements
+		POST /answer                  log one answer; may finish a level or a review element
 		GET  /class                   instructor view of a section
 		GET  /admin/overview          items per chapter, content gaps, section links
 		POST /admin/section-course    link a section to a course hub
 		POST /admin/migrate-quizviews import old practice quiz answers into the log
+		POST /admin/rebuild-marks     rebuild chapter marks from the answer log
+		POST /admin/shift-history     move the admin's own study history back N days (dashboard button: 7)
+
+	Marks and reviews: see src/shared/studyMarks.ts.
 */
 import express from 'express';
 
@@ -21,9 +27,10 @@ import { user_require_logged_in, user_require_admin, user_get_isadmin, nocache, 
 import { getStudyIndex, folderFromPagePath } from './studyIndex';
 import {
 	lookup_iduser, load_states, record_answer, recompute_states_for_user, find_item_by_prompt, from_stored_datetime,
+	load_marks, load_last_correct, load_missed, advance_level_pass, create_review, load_review, advance_review,
+	rebuild_study_marks, shift_study_history, IStoredReview,
 } from './studyStore';
-import { currentWeekIndex } from './../shared/courseContent';
-import { studyDay, weekStartDay, STUBBORN_MISS_COUNT } from './../shared/studySchedule';
+import { studyDay, STUBBORN_MISS_COUNT } from './../shared/studySchedule';
 import {
 	ICourseIndex,
 	StudySessionKind,
@@ -32,12 +39,18 @@ import {
 	STUDY_SETTINGS,
 	SESSION_LABELS,
 	TermDirection,
-	selectSessionItems,
+	selectLevelItems,
 	buildStudyQuestion,
 	checkAnswer,
 	summarizeDashboard,
+	summarizeElement,
+	reviewOptions,
+	elementItemIds,
 	itemLabel,
 } from './../shared/studyPlan';
+import {
+	Mark, MarkElement, MARK_ELEMENTS, ELEMENT_LABELS, elementKey, elementOfItem, elementOfLevel, markOf, selectReviewItems,
+} from './../shared/studyMarks';
 
 import type { Request, Response, NextFunction } from 'express';
 
@@ -127,14 +140,13 @@ const resolve_course = (req: Request, res: Response): ICourseIndex | null => {
 	return index;
 };
 
-// Terms already answered correctly in this week's New term refreshing.
-const refreshed_this_week = async (iduser: number, course: string, today: string): Promise<Set<string>> => {
-	const rows = await run_mysql_query(
-		`SELECT DISTINCT item_id FROM study_answers
-			WHERE iduser = ? AND course = ? AND setting = 'new_terms' AND review_week = ? AND correct = 1`,
-		[iduser, course, weekStartDay(today)]);
-	return new Set((Array.isArray(rows) ? rows : []).map((r: any) => r.item_id));
-};
+// What the client shows when an answer finishes an element: "Good job! <title>: Definitions is green again."
+const element_done = (index: ICourseIndex, folder: string, element: MarkElement): { chapter: string; title: string; element: MarkElement; label: string } => ({
+	chapter: folder,
+	title: index.chapters.find((c) => c.folder === folder)?.title ?? folder,
+	element,
+	label: ELEMENT_LABELS[element],
+});
 
 
 ////////////////////////////////////////////////////////////////////////
@@ -166,19 +178,14 @@ router.get('/dashboard',
 		if (target === null) return;
 
 		const today = studyDay();
-		const weekIndex = currentWeekIndex(index.weeks, today);
-
-		const [states, refreshed, readingRows, weeklyRows] = await Promise.all([
+		const [states, marks, lastCorrectAt, readingRows] = await Promise.all([
 			load_states(target.iduser, index.course),
-			refreshed_this_week(target.iduser, index.course, today),
+			load_marks(target.iduser, index.course),
+			load_last_correct(target.iduser, index.course),
 			run_mysql_query(
 				`SELECT page, SUM(active_seconds) AS seconds FROM pageviews
 					WHERE username = ? AND page LIKE ? GROUP BY page`,
 				[target.username, `/pages/${index.course}/%`]),
-			run_mysql_query(
-				`SELECT review_week, setting, item_id, correct, first_try FROM study_answers
-					WHERE iduser = ? AND course = ? AND setting IN ('old_terms', 'new_terms')`,
-				[target.iduser, index.course]),
 		]);
 
 		const reading = new Map<string, number>();
@@ -187,12 +194,7 @@ router.get('/dashboard',
 			if (folder) reading.set(folder, (reading.get(folder) ?? 0) + (Number(row.seconds) || 0));
 		}
 
-		const dashboard = summarizeDashboard({
-			index, states, today, weekIndex,
-			refreshedThisWeek: refreshed,
-			readingSecondsByFolder: reading,
-			weeklyRows: Array.isArray(weeklyRows) ? weeklyRows : [],
-		});
+		const dashboard = summarizeDashboard({ index, states, today, marks, lastCorrectAt, readingSecondsByFolder: reading });
 
 		res.json({
 			...dashboard,
@@ -205,6 +207,10 @@ router.get('/dashboard',
 });
 
 
+/*
+	One chapter level, all at once: every item the current pass still needs,
+	or the whole level again when it is already finished.
+*/
 router.get('/session',
 	nocache, user_require_logged_in,
 	async (req: Request, res: Response, next: NextFunction): Promise<any> => {
@@ -215,38 +221,112 @@ router.get('/session',
 		const kind = first_string(req.query.kind) as StudySessionKind;
 		if (!SESSION_KINDS.includes(kind)) return res.status(400).json({ error: 'unknown session kind' });
 
-		const chapterFolder = first_string(req.query.chapter);
-		const chapter = index.chapters.find((c) => c.folder === chapterFolder) ?? null;
-		if ((kind === 'level1' || kind === 'level2') && chapter === null) return res.status(400).json({ error: 'unknown chapter' });
+		const chapter = index.chapters.find((c) => c.folder === first_string(req.query.chapter)) ?? null;
+		if (chapter === null) return res.status(400).json({ error: 'unknown chapter' });
 
 		const iduser = await lookup_iduser((req as any).session.username);
 		if (iduser === null) return res.status(401).json({ error: 'unknown user' });
 
 		const today = studyDay();
-		const weekIndex = currentWeekIndex(index.weeks, today);
-		const [states, refreshed] = await Promise.all([
-			load_states(iduser, index.course),
-			kind === 'new_terms' ? refreshed_this_week(iduser, index.course, today) : Promise.resolve(new Set<string>()),
+		const element = elementOfLevel(kind);
+		const [marks, lastCorrectAt] = await Promise.all([
+			load_marks(iduser, index.course),
+			load_last_correct(iduser, index.course, chapter.folder),
 		]);
 
-		const selection = selectSessionItems(kind, {
-			index, states, today, weekIndex,
-			chapter: chapter?.folder,
-			refreshedThisWeek: refreshed,
-		});
-
-		const questions = selection.ids.map((id) => buildStudyQuestion(index.items[id], index));
+		const selection = selectLevelItems(chapter, kind, marks.get(elementKey(chapter.folder, element)), lastCorrectAt, today);
+		const summary = summarizeElement(chapter, element, { index, today, marks, lastCorrectAt });
 
 		res.json({
 			course: index.course,
 			courseTitle: index.title,
 			kind,
 			label: SESSION_LABELS[kind],
-			chapter: chapter ? { folder: chapter.folder, title: chapter.title, slug: chapter.slug } : null,
-			questions,
+			chapter: { folder: chapter.folder, title: chapter.title, slug: chapter.slug },
+			element,
+			mark: summary.mark,
+			questions: selection.ids.map((id) => buildStudyQuestion(index.items[id], index)),
 			total: selection.total,
-			remaining: selection.practiceAll ? 0 : Math.max(0, selection.total - questions.length),
+			done: selection.total - selection.ids.length,
 			practiceAll: selection.practiceAll,
+		});
+	} catch (e) {
+		log_error(e);
+		next(e);
+	}
+});
+
+
+// Elements that need a review now (light green or red), in hub order.
+router.get('/review/options',
+	nocache, user_require_logged_in,
+	async (req: Request, res: Response, next: NextFunction): Promise<any> => {
+	try {
+		const index = resolve_course(req, res);
+		if (index === null) return;
+		const iduser = await lookup_iduser((req as any).session.username);
+		if (iduser === null) return res.status(401).json({ error: 'unknown user' });
+
+		const today = studyDay();
+		const [marks, missed] = await Promise.all([load_marks(iduser, index.course), load_missed(iduser, index.course)]);
+		const options = reviewOptions({ index, today, marks, lastCorrectAt: new Map() }, missed);
+		res.json({ course: index.course, courseTitle: index.title, options });
+	} catch (e) {
+		log_error(e);
+		next(e);
+	}
+});
+
+
+/*
+	Start a review of the chosen elements: { course, elements: [{ chapter, element }] }.
+	Elements that don't need a review right now are skipped. Questions come
+	back grouped by element, in hub order.
+*/
+router.post('/review',
+	nocache, user_require_logged_in,
+	async (req: Request, res: Response, next: NextFunction): Promise<any> => {
+	try {
+		const body = req.body || {};
+		const index = getStudyIndex().courses.get(first_string(body.course));
+		if (!index) return res.status(400).json({ error: 'unknown course' });
+		const iduser = await lookup_iduser((req as any).session.username);
+		if (iduser === null) return res.status(401).json({ error: 'unknown user' });
+
+		const wanted = new Set((Array.isArray(body.elements) ? body.elements : [])
+			.filter((e: any) => e && MARK_ELEMENTS.includes(e.element))
+			.map((e: any) => elementKey(first_string(e.chapter), e.element)));
+
+		const today = studyDay();
+		const [marks, missed] = await Promise.all([load_marks(iduser, index.course), load_missed(iduser, index.course)]);
+		const chosen = reviewOptions({ index, today, marks, lastCorrectAt: new Map() }, missed)
+			.filter((o) => wanted.has(elementKey(o.folder, o.element)));
+		if (chosen.length === 0) return res.status(400).json({ error: 'nothing chosen needs a review' });
+
+		const groups = selectReviewItems(chosen.map((o) => {
+			const chapter = index.chapters.find((c) => c.folder === o.folder);
+			return { folder: o.folder, element: o.element, mark: o.mark, itemIds: chapter ? elementItemIds(chapter, o.element) : [] };
+		}), missed);
+
+		const idreview = await create_review(iduser, index.course, groups);
+
+		res.json({
+			idreview,
+			course: index.course,
+			courseTitle: index.title,
+			groups: groups.map((g) => {
+				const option = chosen.find((o) => o.folder === g.folder && o.element === g.element);
+				return {
+					chapter: g.folder,
+					title: option?.title ?? g.folder,
+					slug: option?.slug ?? '',
+					element: g.element,
+					label: ELEMENT_LABELS[g.element],
+					mark: g.mark,
+					missed: g.missed,
+					questions: g.ids.map((id) => buildStudyQuestion(index.items[id], index)),
+				};
+			}),
 		});
 	} catch (e) {
 		log_error(e);
@@ -274,11 +354,26 @@ router.post('/answer',
 		const iduser = await lookup_iduser((req as any).session.username);
 		if (iduser === null) return res.status(401).json({ error: 'unknown user' });
 
+		// A review answer must belong to one of the student's own reviews, and to an item it asked.
+		let review: IStoredReview | null = null;
+		if (setting === 'review') {
+			const idreview = Number(body.idreview);
+			review = Number.isInteger(idreview) ? await load_review(idreview, iduser) : null;
+			if (review === null || !review.items.has(item.id)) return res.status(400).json({ error: 'unknown review' });
+		}
+
 		// Judged here, never trusted from the browser.
 		const correct = checkAnswer(item, response, direction);
-		await record_answer({ iduser, item, setting, response, correct, first_try: body.first_try !== false });
+		const { at } = await record_answer({
+			iduser, item, setting, response, correct, first_try: body.first_try !== false, idreview: review?.idreview ?? null,
+		});
 
-		res.json({ correct });
+		const index = getStudyIndex().courses.get(item.course) as ICourseIndex;
+		const finished = review !== null
+			? correct && await advance_review(review, item, at)
+			: await advance_level_pass(index, iduser, item, setting, correct, at);
+
+		res.json({ correct, elementDone: finished ? element_done(index, item.folder, elementOfItem(item.kind)) : null });
 	} catch (e) {
 		log_error(e);
 		next(e);
@@ -332,22 +427,18 @@ router.get('/class',
 
 		const chapters = index.chapters
 			.filter((c) => c.termIds.length + c.questionIds.length > 0)
-			.map((c) => ({ folder: c.folder, slug: c.slug, title: c.title, week: c.week, terms: c.termIds.length, questions: c.questionIds.length }));
+			.map((c) => ({ folder: c.folder, slug: c.slug, title: c.title, terms: c.termIds.length, questions: c.questionIds.length }));
 
-		if (ids.length === 0) return res.json({ section, courses, course: index.course, chapters, students: [], weekly: [], items: [] });
+		if (ids.length === 0) return res.json({ section, courses, course: index.course, chapters, students: [], items: [] });
 
-		const [stateRows, weeklyRows, itemRows] = await Promise.all([
+		const [stateRows, markRows, itemRows] = await Promise.all([
 			run_mysql_query(
 				`SELECT iduser, item_id, chapter, correct_count, miss_count FROM study_item_states
 					WHERE course = ? AND iduser IN (${placeholders(ids.length)})`,
 				[index.course, ...ids]),
 			run_mysql_query(
-				`SELECT review_week, setting, COUNT(DISTINCT iduser) AS students,
-						SUM(first_try = 1 AND correct = 1) AS first_try_correct, SUM(first_try = 1) AS first_try_total
-					FROM study_answers
-					WHERE course = ? AND setting IN ('old_terms', 'new_terms') AND iduser IN (${placeholders(ids.length)})
-					GROUP BY review_week, setting
-					ORDER BY review_week DESC, setting`,
+				`SELECT iduser, chapter, element, DATE_FORMAT(completed_at, '%Y-%m-%d %H:%i:%s') AS completed_at FROM study_marks
+					WHERE course = ? AND completed_at IS NOT NULL AND iduser IN (${placeholders(ids.length)})`,
 				[index.course, ...ids]),
 			run_mysql_query(
 				`SELECT item_id, COUNT(*) AS answers, SUM(first_try = 1) AS first_try_total,
@@ -358,20 +449,20 @@ router.get('/class',
 				[index.course, ...ids]),
 		]);
 
-		// Per student and chapter: terms and questions answered correctly at least once.
-		const progress = new Map<number, Record<string, { d: number; q: number }>>();
+		// Per student and chapter: the mark of its definitions and its multiple choice.
+		const today = studyDay();
+		const progress = new Map<number, Record<string, Partial<Record<MarkElement, Mark>>>>();
+		for (const row of Array.isArray(markRows) ? markRows : []) {
+			if (!MARK_ELEMENTS.includes(row.element)) continue;
+			const mine = progress.get(row.iduser) ?? {};
+			mine[row.chapter] = { ...(mine[row.chapter] ?? {}), [row.element]: markOf(row.completed_at, today) };
+			progress.set(row.iduser, mine);
+		}
+
 		const stubborn = new Map<string, number>();
 		for (const row of Array.isArray(stateRows) ? stateRows : []) {
 			const item = index.items[row.item_id];
-			if (!item) continue;
-			if (Number(row.miss_count) >= STUBBORN_MISS_COUNT) stubborn.set(item.id, (stubborn.get(item.id) ?? 0) + 1);
-			if (Number(row.correct_count) <= 0) continue;
-			const mine = progress.get(row.iduser) ?? {};
-			const cell = mine[item.folder] ?? { d: 0, q: 0 };
-			if (item.kind === 'term') cell.d += 1;
-			else cell.q += 1;
-			mine[item.folder] = cell;
-			progress.set(row.iduser, mine);
+			if (item && Number(row.miss_count) >= STUBBORN_MISS_COUNT) stubborn.set(item.id, (stubborn.get(item.id) ?? 0) + 1);
 		}
 
 		// Item analysis: most-missed first (lowest first-try share), stubborn items included.
@@ -406,13 +497,6 @@ router.get('/class',
 			students: studentList.map((s: any) => ({
 				iduser: s.iduser, username: s.username, nickname: s.nickname ?? null, chapters: progress.get(s.iduser) ?? {},
 			})),
-			weekly: (Array.isArray(weeklyRows) ? weeklyRows : []).map((r: any) => ({
-				week: r.review_week,
-				setting: r.setting,
-				students: Number(r.students) || 0,
-				firstTryCorrect: Number(r.first_try_correct) || 0,
-				firstTryTotal: Number(r.first_try_total) || 0,
-			})),
 			items,
 		});
 	} catch (e) {
@@ -434,9 +518,8 @@ router.get('/admin/overview',
 		const courses = Array.from(index.courses.values()).map((c) => ({
 			course: c.course,
 			title: c.title,
-			weeks: c.weeks.length,
 			chapters: c.chapters.map((ch) => ({
-				folder: ch.folder, slug: ch.slug, title: ch.title, module: ch.module, week: ch.week,
+				folder: ch.folder, slug: ch.slug, title: ch.title, module: ch.module,
 				terms: ch.termIds.length, questions: ch.questionIds.length,
 			})),
 			exams: c.exams,
@@ -529,6 +612,44 @@ router.post('/admin/migrate-quizviews',
 			unmatched: unmatchedList,
 			oldest: inserts.length > 0 ? from_stored_datetime(inserts[0][9]).toISOString() : null,
 		});
+	} catch (e) {
+		log_error(e);
+		next(e);
+	}
+});
+
+
+/*
+	Rebuild every student's chapter marks from their level answers. Runs by
+	itself when the marks tables are created (GET /api/sql); this is for
+	running it again by hand.
+*/
+router.post('/admin/rebuild-marks',
+	nocache, user_require_logged_in, user_require_admin,
+	async (req: Request, res: Response, next: NextFunction): Promise<any> => {
+	try {
+		res.json(await rebuild_study_marks());
+	} catch (e) {
+		log_error(e);
+		next(e);
+	}
+});
+
+
+/*
+	Move the calling admin's own study history back { days } days (default 1),
+	to watch marks age without waiting. Never touches other users' rows.
+*/
+router.post('/admin/shift-history',
+	nocache, user_require_logged_in, user_require_admin,
+	async (req: Request, res: Response, next: NextFunction): Promise<any> => {
+	try {
+		const days = req.body?.days === undefined ? 1 : Number(req.body.days);
+		if (!Number.isInteger(days) || days < 1 || days > 60) return res.status(400).json({ error: 'days must be a whole number from 1 to 60' });
+		const iduser = await lookup_iduser((req as any).session.username);
+		if (iduser === null) return res.status(401).json({ error: 'unknown user' });
+		const moved = await shift_study_history(iduser, days);
+		res.json({ days, ...moved });
 	} catch (e) {
 		log_error(e);
 		next(e);

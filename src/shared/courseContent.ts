@@ -445,24 +445,6 @@ export const parseCourseHub = (markdown: string, course: string): ICourseHub => 
 	return hub;
 };
 
-/*
-	Index of the hub week that contains `today` (a "YYYY-MM-DD" string): the
-	last dated week whose date is on or before today. Before the first dated
-	week, returns the first week; with no dated weeks at all, the last week.
-	Returns -1 for a hub with no weeks.
-*/
-export const currentWeekIndex = (weeks: IHubWeek[], today: string): number => {
-	if (!weeks || weeks.length === 0) return -1;
-	const dated = weeks.filter((w) => w.date !== null);
-	if (dated.length === 0) return weeks[weeks.length - 1].index;
-
-	let current = -1;
-	for (const w of dated) {
-		if ((w.date as string) <= today) current = w.index;
-	}
-	return current === -1 ? dated[0].index : current;
-};
-
 
 ////////////////////////////////////////////////////////////////////////
 //  Exam review pages

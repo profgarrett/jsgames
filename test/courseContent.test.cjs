@@ -10,7 +10,6 @@ const {
 	termItemId,
 	parseWeekDate,
 	parseCourseHub,
-	currentWeekIndex,
 	extractExamChapterFolders,
 } = require('../src/shared/courseContent.ts');
 
@@ -139,15 +138,6 @@ describe('course hubs', () => {
 		assert.strictEqual(parseWeekDate('Week 3 (Aug. 31, 2026)'), '2026-08-31');
 		assert.strictEqual(parseWeekDate('Week 3 - 8/31/2026'), '2026-08-31');
 		assert.strictEqual(parseWeekDate('Week 3'), null);
-	});
-
-	test('current week is the last dated week on or before today', () => {
-		const weeks = parseCourseHub(HUB, 'course_ais').weeks;
-		assert.strictEqual(currentWeekIndex(weeks, '2026-08-01'), 0); // before the first week
-		assert.strictEqual(currentWeekIndex(weeks, '2026-08-24'), 1);
-		assert.strictEqual(currentWeekIndex(weeks, '2026-09-30'), 1);
-		assert.strictEqual(currentWeekIndex(weeks, '2026-12-01'), 2);
-		assert.strictEqual(currentWeekIndex([], '2026-12-01'), -1);
 	});
 });
 

@@ -9,34 +9,32 @@ import { getUserFromBrowser } from '../components/Authentication';
 import iSection from '../pages/iSection';
 import { faculty_sections } from '../if/ClassProgressContainer';
 import { format_section_label } from '../home/EnrolledSectionsBanner';
-import { formatRatio, formatReviewWeek, chapterUrl, REVIEW_SETTING_LABELS } from './studyFormat';
+import { Mark, MarkElement } from '../../shared/studyMarks';
+import { formatRatio, chapterUrl, MARK_NAMES } from './studyFormat';
+import MarkDot, { MarkLegend } from './MarkDot';
 
 /*
-	Instructor view of one section's self-study: who has worked through which
-	chapters, how the weekly term reviews are going, and which items the class
-	keeps missing. No grades, rosters or gradebook exports -- grading happens
-	in the LMS.
+	Instructor view of one section's self-study: each student's chapter marks
+	(see src/shared/studyMarks.ts) and which items the class keeps missing.
+	No grades, rosters or gradebook exports -- grading happens in the LMS.
 */
 
 interface IClassResponse {
 	section: { idsection: number; code: string; title: string; year: number; term: string; course: string | null };
 	courses: { course: string; title: string }[];
 	course: string | null;
-	chapters?: { folder: string; slug: string; title: string; week: string; terms: number; questions: number }[];
-	students?: { iduser: number; username: string; nickname: string | null; chapters: Record<string, { d: number; q: number }> }[];
-	weekly?: { week: string; setting: string; students: number; firstTryCorrect: number; firstTryTotal: number }[];
+	chapters?: { folder: string; slug: string; title: string; terms: number; questions: number }[];
+	// Per chapter folder: the mark of its definitions ('terms') and multiple choice ('questions'), when ever finished.
+	students?: { iduser: number; username: string; nickname: string | null; chapters: Record<string, Partial<Record<MarkElement, Mark>>> }[];
 	items?: {
 		item_id: string; kind: string; label: string; folder: string; chapterSlug: string;
 		firstTryCorrect: number; firstTryTotal: number; stubbornStudents: number;
 	}[];
 }
 
-// Background for a grid cell by share complete.
-const cellColor = (done: number, total: number): string | undefined => {
-	if (total === 0 || done === 0) return undefined;
-	if (done >= total) return '#e5f4e4';
-	return '#e7f1fb';
-};
+// One element in a grid cell: its dot, or a dash when the chapter has no content for it.
+const cellMark = (count: number, mark: Mark | undefined): ReactElement =>
+	count === 0 ? <span className='text-muted'>–</span> : <MarkDot mark={mark ?? 'none'} />;
 
 export default function StudyClassContainer(): ReactElement {
 	const { _idsection } = useParams();
@@ -124,9 +122,9 @@ export default function StudyClassContainer(): ReactElement {
 					<>
 						<div className='h5'>Class progress</div>
 						<p className='small text-muted'>
-							Each cell: definitions, then multiple-choice questions answered correctly at least once.
-							Green is complete.
+							Each cell: the definitions mark, then the multiple-choice mark. Hover a cell for details.
 						</p>
+						<MarkLegend />
 						{ students.length === 0 ? <p>No students in this section.</p> : (
 							<Table size='sm' bordered responsive style={{ fontSize: 13 }}>
 								<thead>
@@ -144,33 +142,15 @@ export default function StudyClassContainer(): ReactElement {
 												</Link>
 											</td>
 											{ chapters.map((c) => {
-												const cell = s.chapters[c.folder] ?? { d: 0, q: 0 };
-												const done = cell.d + cell.q;
-												const total = c.terms + c.questions;
+												const cell = s.chapters[c.folder] ?? {};
+												const describe = (count: number, mark: Mark | undefined): string => (count === 0 ? 'none' : MARK_NAMES[mark ?? 'none']);
 												return (
-													<td key={c.folder} style={{ background: cellColor(done, total), whiteSpace: 'nowrap' }}
-														title={`${c.title}: ${cell.d}/${c.terms} definitions, ${cell.q}/${c.questions} questions`}>
-														{ done === 0 ? '' : `${cell.d}/${c.terms} · ${cell.q}/${c.questions}` }
+													<td key={c.folder} style={{ whiteSpace: 'nowrap' }}
+														title={`${c.title}: definitions ${describe(c.terms, cell.terms)}, multiple choice ${describe(c.questions, cell.questions)}`}>
+														{ cellMark(c.terms, cell.terms) }{ cellMark(c.questions, cell.questions) }
 													</td>
 												);
 											}) }
-										</tr>
-									)) }
-								</tbody>
-							</Table>
-						) }
-
-						<div className='h5' style={{ marginTop: 25 }}>Weekly review activity</div>
-						{ (data.weekly ?? []).length === 0 ? <p className='small text-muted'>No weekly reviews yet.</p> : (
-							<Table size='sm' style={{ maxWidth: 700 }}>
-								<thead><tr><th>Week</th><th>Review</th><th>Students</th><th>Class first try</th></tr></thead>
-								<tbody>
-									{ (data.weekly ?? []).map((w) => (
-										<tr key={`${w.week}-${w.setting}`}>
-											<td>{ formatReviewWeek(w.week) }</td>
-											<td>{ REVIEW_SETTING_LABELS[w.setting] ?? w.setting }</td>
-											<td>{ w.students } of { students.length }</td>
-											<td>{ formatRatio(w.firstTryCorrect, w.firstTryTotal) }</td>
 										</tr>
 									)) }
 								</tbody>

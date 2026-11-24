@@ -1,7 +1,10 @@
 /*
-	Study system logic that does not touch the database: which items a study
+	Study system logic that does not touch the database: which items a level
 	session holds, how each item is asked as a multiple-choice question, how an
 	answer is checked, and the per-chapter summary the dashboard shows.
+
+	Chapter marks (green, light green, red, black) and what a review asks are
+	in studyMarks.ts.
 
 	Everything here is pure (randomness is injectable) so it is unit tested
 	directly; src/server/app_study.ts does the reading and writing.
@@ -9,8 +12,12 @@
 	Everything in the study system is optional and self-study. Nothing here is
 	a grade or a deadline: grades live in the LMS.
 */
-import { IHubChapter, IHubWeek } from './courseContent';
-import { IItemState, isDue, isStrong, isStubborn } from './studySchedule';
+import { IHubChapter } from './courseContent';
+import { IItemState, isStubborn } from './studySchedule';
+import {
+	Mark, MarkElement, ReviewMark, elementKey, elementOfLevel, markOf, isFinished, needsReview, nextMarkChange,
+	activePassStart, passDoneItems, reviewSize, storedDay, IMarkState,
+} from './studyMarks';
 
 export type StudyItemKind = 'term' | 'question';
 
@@ -44,34 +51,27 @@ export interface IExamPage {
 export interface ICourseIndex {
 	course: string;
 	title: string;
-	weeks: IHubWeek[];
 	chapters: IStudyChapter[];
 	items: Record<string, IStudyItem>;
 	exams: IExamPage[];
 }
 
-// Level 1 and 2 are per chapter; the other three are course-wide reviews.
-export type StudySessionKind = 'level1' | 'level2' | 'daily' | 'old_terms' | 'new_terms';
-export const SESSION_KINDS: StudySessionKind[] = ['level1', 'level2', 'daily', 'old_terms', 'new_terms'];
 
-// Where an answer came from, as stored in the answer log.
-export type StudySetting = StudySessionKind | 'practice' | 'live';
-export const STUDY_SETTINGS: StudySetting[] = [...SESSION_KINDS, 'practice', 'live'];
+// The two chapter levels. Reviews have their own route (POST /api/study/review).
+export type StudySessionKind = 'level1' | 'level2';
+export const SESSION_KINDS: StudySessionKind[] = ['level1', 'level2'];
+
+// Where an answer came from, as stored in the answer log. Older rows may also
+// hold 'daily', 'old_terms' or 'new_terms' from the weekly reviews this replaced.
+export type StudySetting = StudySessionKind | 'review' | 'practice' | 'live';
+export const STUDY_SETTINGS: StudySetting[] = [...SESSION_KINDS, 'review', 'practice', 'live'];
 
 export const SESSION_LABELS: Record<StudySessionKind, string> = {
 	level1: 'Definitions',
 	level2: 'Multiple choice',
-	daily: 'Daily review',
-	old_terms: 'Old term review',
-	new_terms: 'New term refreshing',
 };
 
-// Items per set for levels and the two weekly term reviews, so a long
-// chapter (ais09-fraud-techniques has 75 terms) can be done across sittings.
-export const SET_SIZE = 25;
-// A daily review holds at most this many items, roughly 15 minutes.
-export const DAILY_CAP = 60;
-// Used for the dashboard's time estimates.
+// Used for time estimates.
 export const SECONDS_PER_ITEM = 15;
 
 // Options on a term question: the right answer plus up to this many others.
@@ -89,84 +89,44 @@ const shuffled = <T>(items: T[], random: () => number): T[] => {
 	return copy;
 };
 
-const answeredCorrectly = (state: IItemState | undefined): boolean => Boolean(state) && (state as IItemState).correct_count > 0;
+// A chapter's items for one element: its terms, or its practice questions.
+export const elementItemIds = (chapter: IStudyChapter, element: MarkElement): string[] =>
+	element === 'terms' ? chapter.termIds : chapter.questionIds;
 
 
 ////////////////////////////////////////////////////////////////////////
-//  Choosing session items
+//  Choosing level items
 ////////////////////////////////////////////////////////////////////////
 
-export interface ISessionInput {
-	index: ICourseIndex;
-	states: Map<string, IItemState>;
-	today: string;
-	// Current hub week (see currentWeekIndex); -1 when the hub has no weeks.
-	weekIndex: number;
-	// Level sessions: the lesson folder.
-	chapter?: string;
-	// New term refreshing: terms already answered correctly in this week's refresh.
-	refreshedThisWeek?: Set<string>;
-	random?: () => number;
-}
-
-export interface ISessionSelection {
-	// Item ids for this set, in the order to ask them.
+export interface ILevelSelection {
+	// Item ids to ask, in order: every one the current pass still needs.
 	ids: string[];
-	// Items the session holds in all, this set included.
+	// Items in the level.
 	total: number;
-	// A level the student has already completed: everything again, as practice.
+	// The level was already finished (green, light green or red): going
+	// through it again counts as finishing it again.
 	practiceAll: boolean;
 }
 
-const byDueDay = (states: Map<string, IItemState>) => (a: string, b: string): number => {
-	const da = states.get(a)?.due_day ?? '';
-	const db = states.get(b)?.due_day ?? '';
-	return da < db ? -1 : da > db ? 1 : a < b ? -1 : a > b ? 1 : 0;
-};
-
 /*
-	Which items a session asks, in order. Sets are capped (SET_SIZE, or
-	DAILY_CAP for the daily review); asking for the next set re-runs this, and
-	anything answered correctly in the meantime has dropped out.
+	A level session asks, in one go, every item of the element not yet
+	answered correctly in the current pass (all of them when no pass is
+	running). `lastCorrectAt` maps item ids to their latest correct level
+	answer (stored datetime).
 */
-export const selectSessionItems = (kind: StudySessionKind, input: ISessionInput): ISessionSelection => {
-	const { index, states, today, weekIndex } = input;
-	const random = input.random ?? Math.random;
-
-	if (kind === 'level1' || kind === 'level2') {
-		const chapter = index.chapters.find((c) => c.folder === input.chapter);
-		if (!chapter) return { ids: [], total: 0, practiceAll: false };
-
-		const all = kind === 'level1' ? chapter.termIds : chapter.questionIds;
-		const pending = all.filter((id) => !answeredCorrectly(states.get(id)));
-
-		if (pending.length === 0) {
-			// Level complete: practice the whole chapter again, in one go.
-			return { ids: shuffled(all, random), total: all.length, practiceAll: all.length > 0 };
-		}
-		return { ids: shuffled(pending, random).slice(0, SET_SIZE), total: pending.length, practiceAll: false };
-	}
-
-	if (kind === 'daily') {
-		const due = Object.keys(index.items).filter((id) => isDue(states.get(id), today)).sort(byDueDay(states));
-		return { ids: due.slice(0, DAILY_CAP), total: due.length, practiceAll: false };
-	}
-
-	const earlier = index.chapters.filter((c) => c.weekIndex >= 0 && c.weekIndex < weekIndex);
-
-	if (kind === 'old_terms') {
-		// Terms from earlier weeks' chapters that are due (overdue included).
-		const due = earlier.flatMap((c) => c.termIds).filter((id) => isDue(states.get(id), today)).sort(byDueDay(states));
-		return { ids: due.slice(0, SET_SIZE), total: due.length, practiceAll: false };
-	}
-
-	// new_terms: every term from this week's chapters, plus any earlier term
-	// not yet answered correctly, less what this week's refresh already covered.
-	const refreshed = input.refreshedThisWeek ?? new Set<string>();
-	const current = index.chapters.filter((c) => c.weekIndex === weekIndex && weekIndex >= 0).flatMap((c) => c.termIds);
-	const missing = earlier.flatMap((c) => c.termIds).filter((id) => !answeredCorrectly(states.get(id)));
-	const ids = [...current, ...missing].filter((id, i, all) => all.indexOf(id) === i && !refreshed.has(id));
-	return { ids: ids.slice(0, SET_SIZE), total: ids.length, practiceAll: false };
+export const selectLevelItems = (
+	chapter: IStudyChapter,
+	kind: StudySessionKind,
+	mark: IMarkState | undefined,
+	lastCorrectAt: Map<string, string>,
+	today: string,
+	random: () => number = Math.random,
+): ILevelSelection => {
+	const all = elementItemIds(chapter, elementOfLevel(kind));
+	const pass = activePassStart(mark?.passStartedAt ?? null, today);
+	const done = new Set(passDoneItems(all, lastCorrectAt, pass));
+	const ids = shuffled(all.filter((id) => !done.has(id)), random);
+	return { ids, total: all.length, practiceAll: isFinished(markOf(mark?.completedAt ?? null, today)) };
 };
 
 
@@ -174,8 +134,10 @@ export const selectSessionItems = (kind: StudySessionKind, input: ISessionInput)
 //  Asking an item
 ////////////////////////////////////////////////////////////////////////
 
-// 'term': the definition is shown and the student picks the term.
-// 'definition': the term is shown and the student picks its definition.
+// 'term': the definition is shown and the student picks the term. Study
+// sessions always ask terms this way.
+// 'definition': the term is shown and the student picks its definition. Only
+// live class quizzes ask this way; checkAnswer still accepts it.
 export type TermDirection = 'term' | 'definition';
 
 export interface IStudyQuestion {
@@ -193,9 +155,9 @@ export interface IStudyQuestion {
 
 /*
 	Ask an item as multiple choice. A practice question uses its authored
-	answers. A term is asked either way round, with other terms (or their
-	definitions) from the same chapter as the wrong answers -- topped up from
-	the rest of the course when the chapter has too few terms.
+	answers. A term shows its definition and offers four terms: the right one
+	and TERM_DISTRACTORS others from the same chapter, topped up from the rest
+	of the course when the chapter has too few terms.
 */
 export const buildStudyQuestion = (
 	item: IStudyItem,
@@ -216,7 +178,7 @@ export const buildStudyQuestion = (
 		};
 	}
 
-	const way: TermDirection = direction ?? (random() < 0.5 ? 'term' : 'definition');
+	const way: TermDirection = direction ?? 'term';
 	const field = (other: IStudyItem): string => (way === 'term' ? other.term : other.definition) ?? '';
 	const right = field(item);
 
@@ -261,23 +223,25 @@ export const checkAnswer = (item: IStudyItem, response: string, direction?: Term
 // A short label for an item in lists: the term, or the question prompt.
 export const itemLabel = (item: IStudyItem): string => (item.kind === 'term' ? (item.term ?? '') : (item.prompt ?? ''));
 
-
 ////////////////////////////////////////////////////////////////////////
 //  Dashboard summary
 ////////////////////////////////////////////////////////////////////////
 
-export type LevelStatus = 'none' | 'not_started' | 'in_progress' | 'complete';
-
-export interface ILevelSummary {
-	// Items in the level; 0 when the chapter has no content for it.
+export interface IElementSummary {
+	element: MarkElement;
+	// Items in the element; 0 when the chapter has no content for it.
 	total: number;
-	// Answered correctly at least once.
+	mark: Mark;
+	// Answered correctly in the level pass in progress; all of them for a
+	// finished element with no pass running.
 	done: number;
-	// Answered at all.
+	// Eastern day it was last finished, "2026-11-20"; null if never.
+	completedDay: string | null;
+	// When the mark changes next by itself, and to what.
+	nextChange: { day: string; mark: Mark } | null;
+	// All-time: items answered at all, and right on the very first try.
 	answered: number;
-	// Of the answered items, how many were right on the very first try.
 	firstTryCorrect: number;
-	status: LevelStatus;
 }
 
 export interface IChapterSummary {
@@ -285,15 +249,22 @@ export interface IChapterSummary {
 	folder: string;
 	title: string;
 	module: string;
-	week: string;
-	weekIndex: number;
-	weekDate: string | null;
-	isCurrentWeek: boolean;
-	definitions: ILevelSummary;
-	questions: ILevelSummary;
-	// Share of the chapter's terms and questions that are strong, 0..1; null with no items.
-	strength: number | null;
+	definitions: IElementSummary;
+	questions: IElementSummary;
 	readingMinutes: number;
+}
+
+export interface IReviewOption {
+	folder: string;
+	title: string;
+	module: string;
+	slug: string;
+	element: MarkElement;
+	mark: ReviewMark;
+	completedDay: string;
+	// Items the review would ask, and how many of those were missed last time.
+	items: number;
+	missed: number;
 }
 
 export interface IWeakSpot {
@@ -309,28 +280,13 @@ export interface IWeakSpot {
 export interface IExamReadiness {
 	slug: string;
 	title: string;
-	strength: number | null;
-	items: number;
-}
-
-export interface IWeeklyReviewRow {
-	review_week: string;
-	setting: string;
-	item_id: string;
-	correct: number | boolean;
-	first_try: number | boolean;
-}
-
-export interface IWeeklyReviewSummary {
-	week: string;
-	setting: 'old_terms' | 'new_terms';
-	answered: number;
-	firstTryCorrect: number;
-	firstTryTotal: number;
+	// Share of the exam's chapter elements that are green or light green, 0..1; null with none.
+	ready: number | null;
+	elements: number;
 }
 
 export interface INextStep {
-	kind: StudySessionKind;
+	kind: StudySessionKind | 'review';
 	chapter?: string;
 	chapterTitle?: string;
 	label: string;
@@ -340,78 +296,87 @@ export interface IDashboard {
 	course: string;
 	title: string;
 	today: string;
-	weekIndex: number;
-	weekLabel: string;
-	review: {
-		daily: number;
-		dailyMinutes: number;
-		oldTerms: number;
-		oldTermsMinutes: number;
-		newTerms: number;
-		newTermsMinutes: number;
-	};
-	nextStep: INextStep | null;
 	chapters: IChapterSummary[];
+	// Elements that are light green or red.
+	reviewCount: number;
+	nextStep: INextStep | null;
 	weakSpots: IWeakSpot[];
 	examReadiness: IExamReadiness[];
-	weeklyHistory: IWeeklyReviewSummary[];
 }
 
-export const summarizeLevel = (ids: string[], states: Map<string, IItemState>): ILevelSummary => {
-	let done = 0;
+export interface IMarksInput {
+	index: ICourseIndex;
+	today: string;
+	// Stored marks by elementKey(folder, element).
+	marks: Map<string, IMarkState>;
+	// Latest correct level answer per item (stored datetime).
+	lastCorrectAt: Map<string, string>;
+}
+
+export interface IDashboardInput extends IMarksInput {
+	states: Map<string, IItemState>;
+	readingSecondsByFolder?: Map<string, number>;
+}
+
+export const summarizeElement = (
+	chapter: IStudyChapter, element: MarkElement, input: IMarksInput, states: Map<string, IItemState> = new Map(),
+): IElementSummary => {
+	const ids = elementItemIds(chapter, element);
+	const stored = input.marks.get(elementKey(chapter.folder, element));
+	const completedAt = ids.length > 0 ? stored?.completedAt ?? null : null;
+	const mark = markOf(completedAt, input.today);
+	const pass = activePassStart(stored?.passStartedAt ?? null, input.today);
+	const done = pass
+		? passDoneItems(ids, input.lastCorrectAt, pass).length
+		: isFinished(mark) ? ids.length : 0;
+
 	let answered = 0;
 	let firstTryCorrect = 0;
 	for (const id of ids) {
 		const state = states.get(id);
 		if (!state) continue;
 		answered += 1;
-		if (state.correct_count > 0) done += 1;
 		if (state.first_correct) firstTryCorrect += 1;
 	}
-	const status: LevelStatus = ids.length === 0
-		? 'none'
-		: done === ids.length ? 'complete' : answered === 0 ? 'not_started' : 'in_progress';
-	return { total: ids.length, done, answered, firstTryCorrect, status };
+
+	return {
+		element,
+		total: ids.length,
+		mark,
+		done,
+		completedDay: completedAt ? storedDay(completedAt) : null,
+		nextChange: nextMarkChange(completedAt, input.today),
+		answered,
+		firstTryCorrect,
+	};
 };
 
-export const strengthOf = (ids: string[], states: Map<string, IItemState>, today: string): number | null => {
-	if (ids.length === 0) return null;
-	return ids.filter((id) => isStrong(states.get(id), today)).length / ids.length;
-};
-
-export const summarizeWeeklyReviews = (rows: IWeeklyReviewRow[]): IWeeklyReviewSummary[] => {
-	const groups = new Map<string, { week: string; setting: 'old_terms' | 'new_terms'; items: Set<string>; firstTryCorrect: number; firstTryTotal: number }>();
-	for (const row of rows) {
-		if (row.setting !== 'old_terms' && row.setting !== 'new_terms') continue;
-		const key = `${row.review_week}|${row.setting}`;
-		let group = groups.get(key);
-		if (!group) {
-			group = { week: row.review_week, setting: row.setting, items: new Set(), firstTryCorrect: 0, firstTryTotal: 0 };
-			groups.set(key, group);
-		}
-		group.items.add(row.item_id);
-		if (Number(row.first_try) === 1) {
-			group.firstTryTotal += 1;
-			if (Number(row.correct) === 1) group.firstTryCorrect += 1;
+/*
+	Every element that is light green or red, in hub order, with how many
+	items its review would ask. `missed` holds the items missed on their most
+	recent first try (missedLastTime).
+*/
+export const reviewOptions = (input: IMarksInput, missed: Set<string>): IReviewOption[] => {
+	const options: IReviewOption[] = [];
+	for (const chapter of input.index.chapters) {
+		for (const element of ['terms', 'questions'] as MarkElement[]) {
+			const ids = elementItemIds(chapter, element);
+			if (ids.length === 0) continue;
+			const completedAt = input.marks.get(elementKey(chapter.folder, element))?.completedAt ?? null;
+			const mark = markOf(completedAt, input.today);
+			if (!needsReview(mark) || !completedAt) continue;
+			const size = reviewSize(ids, mark, missed);
+			options.push({
+				folder: chapter.folder, title: chapter.title, module: chapter.module, slug: chapter.slug,
+				element, mark, completedDay: storedDay(completedAt), items: size.total, missed: size.missed,
+			});
 		}
 	}
-	return Array.from(groups.values())
-		.map((g) => ({ week: g.week, setting: g.setting, answered: g.items.size, firstTryCorrect: g.firstTryCorrect, firstTryTotal: g.firstTryTotal }))
-		.sort((a, b) => (a.week < b.week ? 1 : a.week > b.week ? -1 : a.setting < b.setting ? 1 : -1));
+	return options;
 };
 
-export interface IDashboardInput {
-	index: ICourseIndex;
-	states: Map<string, IItemState>;
-	today: string;
-	weekIndex: number;
-	refreshedThisWeek?: Set<string>;
-	readingSecondsByFolder?: Map<string, number>;
-	weeklyRows?: IWeeklyReviewRow[];
-}
-
 export const summarizeDashboard = (input: IDashboardInput): IDashboard => {
-	const { index, states, today, weekIndex } = input;
+	const { index, states, today } = input;
 	const reading = input.readingSecondsByFolder ?? new Map<string, number>();
 
 	const chapters: IChapterSummary[] = index.chapters.map((c) => ({
@@ -419,34 +384,24 @@ export const summarizeDashboard = (input: IDashboardInput): IDashboard => {
 		folder: c.folder,
 		title: c.title,
 		module: c.module,
-		week: c.week,
-		weekIndex: c.weekIndex,
-		weekDate: c.weekDate,
-		isCurrentWeek: weekIndex >= 0 && c.weekIndex === weekIndex,
-		definitions: summarizeLevel(c.termIds, states),
-		questions: summarizeLevel(c.questionIds, states),
-		strength: strengthOf([...c.termIds, ...c.questionIds], states, today),
+		definitions: summarizeElement(c, 'terms', input, states),
+		questions: summarizeElement(c, 'questions', input, states),
 		readingMinutes: Math.round((reading.get(c.folder) ?? 0) / 60),
 	}));
 
-	const sessionInput = { index, states, today, weekIndex, refreshedThisWeek: input.refreshedThisWeek, random: () => 0 };
-	const daily = selectSessionItems('daily', sessionInput).total;
-	const oldTerms = selectSessionItems('old_terms', sessionInput).total;
-	const newTerms = selectSessionItems('new_terms', sessionInput).total;
+	const reviewCount = chapters.reduce((n, c) =>
+		n + (needsReview(c.definitions.mark) && c.definitions.total > 0 ? 1 : 0) + (needsReview(c.questions.mark) && c.questions.total > 0 ? 1 : 0), 0);
 
-	// Next step: the earliest incomplete level in the current week.
-	let nextStep: INextStep | null = null;
-	for (const c of chapters.filter((ch) => ch.isCurrentWeek)) {
-		if (c.definitions.status === 'not_started' || c.definitions.status === 'in_progress') {
+	// Next step: a review if anything needs one, else the first level, in hub order, not finished.
+	let nextStep: INextStep | null = reviewCount > 0 ? { kind: 'review', label: 'Review' } : null;
+	for (const c of chapters) {
+		if (nextStep) break;
+		if (c.definitions.total > 0 && !isFinished(c.definitions.mark)) {
 			nextStep = { kind: 'level1', chapter: c.folder, chapterTitle: c.title, label: `${c.title}: definitions` };
-			break;
-		}
-		if (c.questions.status === 'not_started' || c.questions.status === 'in_progress') {
+		} else if (c.questions.total > 0 && !isFinished(c.questions.mark)) {
 			nextStep = { kind: 'level2', chapter: c.folder, chapterTitle: c.title, label: `${c.title}: multiple choice` };
-			break;
 		}
 	}
-	if (!nextStep && daily > 0) nextStep = { kind: 'daily', label: 'Daily review' };
 
 	const weakSpots: IWeakSpot[] = Array.from(states.entries())
 		.filter(([id, s]) => s.miss_count > 0 && index.items[id])
@@ -466,32 +421,13 @@ export const summarizeDashboard = (input: IDashboardInput): IDashboard => {
 		});
 
 	const examReadiness: IExamReadiness[] = index.exams.map((exam) => {
-		const ids = index.chapters
+		const elements = chapters
 			.filter((c) => exam.folders.includes(c.folder))
-			.flatMap((c) => [...c.termIds, ...c.questionIds]);
-		return { slug: exam.slug, title: exam.title, strength: strengthOf(ids, states, today), items: ids.length };
+			.flatMap((c) => [c.definitions, c.questions])
+			.filter((e) => e.total > 0);
+		const ready = elements.filter((e) => e.mark === 'green' || e.mark === 'light').length;
+		return { slug: exam.slug, title: exam.title, ready: elements.length > 0 ? ready / elements.length : null, elements: elements.length };
 	});
 
-	const week = index.weeks.find((w) => w.index === weekIndex);
-
-	return {
-		course: index.course,
-		title: index.title,
-		today,
-		weekIndex,
-		weekLabel: week ? week.label : '',
-		review: {
-			daily,
-			dailyMinutes: estimateMinutes(Math.min(daily, DAILY_CAP)),
-			oldTerms,
-			oldTermsMinutes: estimateMinutes(oldTerms),
-			newTerms,
-			newTermsMinutes: estimateMinutes(newTerms),
-		},
-		nextStep,
-		chapters,
-		weakSpots,
-		examReadiness,
-		weeklyHistory: summarizeWeeklyReviews(input.weeklyRows ?? []),
-	};
+	return { course: index.course, title: index.title, today, chapters, reviewCount, nextStep, weakSpots, examReadiness };
 };

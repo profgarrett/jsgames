@@ -2,7 +2,8 @@
 	Small pure helpers shared by the study screens (dashboard, session,
 	instructor and admin views). Kept free of React so they are unit tested.
 */
-import { ILevelSummary, StudySessionKind } from '../../shared/studyPlan';
+import { IElementSummary, StudySessionKind } from '../../shared/studyPlan';
+import { Mark } from '../../shared/studyMarks';
 
 // 0.62 -> "62%"; null -> "—"
 export const formatShare = (share: number | null | undefined): string =>
@@ -12,26 +13,64 @@ export const formatShare = (share: number | null | undefined): string =>
 export const formatRatio = (right: number, total: number): string =>
 	total > 0 ? formatShare(right / total) : '—';
 
+// "2026-11-16" -> "Nov 16"; anything else comes back unchanged.
+export const formatShortDate = (day: string | null | undefined): string => {
+	const [y, m, d] = (day ?? '').split('-').map(Number);
+	if (!y || !m || !d) return day ?? '';
+	return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+};
+
+// Dot colors for each mark. 'expired' is black like 'none': finished once, now to redo.
+export const MARK_COLORS: Record<Mark, string> = {
+	none: '#212529',
+	expired: '#212529',
+	green: '#198754',
+	light: '#8fd19e',
+	red: '#dc3545',
+};
+
+// Short names, for the legend and screen readers.
+export const MARK_NAMES: Record<Mark, string> = {
+	none: 'Not done',
+	green: 'Green',
+	light: 'Light green',
+	red: 'Red',
+	expired: 'Redo',
+};
+
 /*
-	A level's status as students read it: "Complete", "14 of 20", "Not
-	started", or '' for a level the chapter has no content for.
+	What a chapter element's cell says, in words, so color is never the only
+	signal: "Not done", "12 of 20", "Done Nov 20", "Review", "Review overdue",
+	"Redo". `detail` is a second, quieter line.
 */
-export const levelStatusText = (level: ILevelSummary): string => {
-	if (level.status === 'none') return '';
-	if (level.status === 'complete') return 'Complete';
-	if (level.status === 'not_started') return 'Not started';
-	return `${level.done} of ${level.total}`;
+export const elementStatus = (e: IElementSummary): { text: string; detail: string } => {
+	const done = formatShortDate(e.completedDay);
+	const next = e.nextChange ? formatShortDate(e.nextChange.day) : '';
+	const progress = e.done > 0 ? `${e.done} of ${e.total}` : '';
+	switch (e.mark) {
+		case 'green':
+			return { text: `Done ${done}`, detail: next ? `Review from ${next}` : '' };
+		case 'light':
+			return { text: 'Review', detail: `Done ${done}${next ? ` · red on ${next}` : ''}` };
+		case 'red':
+			return { text: 'Review overdue', detail: `Done ${done}${next ? ` · black on ${next}` : ''}` };
+		case 'expired':
+			return { text: progress ? `Redo: ${progress}` : 'Redo', detail: `Last done ${done}` };
+		default:
+			return { text: progress || 'Not done', detail: '' };
+	}
 };
 
 // "85% first try", or '' before anything is answered.
-export const levelFirstTryText = (level: ILevelSummary): string =>
-	level.answered > 0 ? `${formatRatio(level.firstTryCorrect, level.answered)} first try` : '';
+export const levelFirstTryText = (e: { answered: number; firstTryCorrect: number }): string =>
+	e.answered > 0 ? `${formatRatio(e.firstTryCorrect, e.answered)} first try` : '';
 
-export const sessionUrl = (course: string, kind: StudySessionKind, chapter?: string): string => {
-	const params = new URLSearchParams({ course, kind });
-	if (chapter) params.set('chapter', chapter);
+export const sessionUrl = (course: string, kind: StudySessionKind, chapter: string): string => {
+	const params = new URLSearchParams({ course, kind, chapter });
 	return `/study/session?${params.toString()}`;
 };
+
+export const reviewUrl = (course: string): string => `/study/review?${new URLSearchParams({ course }).toString()}`;
 
 // Link to a chapter page: "course_ais/ais09-fraud-techniques/index" -> "/pages/course_ais/ais09-fraud-techniques/index"
 export const chapterUrl = (chapterSlug: string): string => `/pages/${chapterSlug}`;
@@ -46,19 +85,6 @@ export const chapterFromSlug = (slug: string): { course: string; folder: string 
 	if (parts.length !== 3 || parts[2] !== 'index' || !parts[0].startsWith('course_')) return null;
 	if (parts[1] === 'exams') return null;
 	return { course: parts[0], folder: parts[1] };
-};
-
-// "2026-11-16" -> "Week of Nov 16"
-export const formatReviewWeek = (week: string): string => {
-	const [y, m, d] = (week ?? '').split('-').map(Number);
-	if (!y || !m || !d) return week;
-	const label = new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-	return `Week of ${label}`;
-};
-
-export const REVIEW_SETTING_LABELS: Record<string, string> = {
-	old_terms: 'Old term review',
-	new_terms: 'New term refreshing',
 };
 
 // Remembers the dashboard's course choice in this browser. Never throws.

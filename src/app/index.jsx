@@ -31,6 +31,7 @@ import AdminTrafficContainer from './admin/AdminTrafficContainer.tsx';
 import AdminNicknamesContainer from './admin/AdminNicknamesContainer.tsx';
 import AdminBulkEnrollContainer from './admin/AdminBulkEnrollContainer.tsx';
 import StudySessionContainer from './study/StudySessionContainer.tsx';
+import StudyReviewContainer from './study/StudyReviewContainer.tsx';
 import StudyClassContainer from './study/StudyClassContainer.tsx';
 import StudyStudentContainer from './study/StudyStudentContainer.tsx';
 import StudyAdminContainer from './study/StudyAdminContainer.tsx';
@@ -78,6 +79,7 @@ function renderApp() {
 						<Route path="/admin/study" element={<StudyAdminContainer />} />
 
 						<Route path="/study/session" element={<StudySessionContainer />} />
+						<Route path="/study/review" element={<StudyReviewContainer />} />
 						<Route path="/study/class" element={<StudyClassContainer />} />
 						<Route path="/study/class/:_idsection" element={<StudyClassContainer />} />
 						<Route path="/study/student/:_iduser" element={<StudyStudentContainer />} />

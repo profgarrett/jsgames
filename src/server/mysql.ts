@@ -31,6 +31,7 @@ import { sql26 } from './../../sql/sql26.js';
 import { sql27 } from './../../sql/sql27.js';
 import { sql28 } from './../../sql/sql28.js';
 import { sql29 } from './../../sql/sql29.js';
+import { sql30 } from './../../sql/sql30.js';
 
 
 /**
@@ -269,6 +270,7 @@ async function update_mysql_database_schema(): Promise<any> {
 	if(old_version < 27 ) await _update_update_version( sql27 );
 	if(old_version < 28 ) await _update_update_version( sql28 );
 	if(old_version < 29 ) await _update_update_version( sql29 );
+	if(old_version < 30 ) await _update_update_version( sql30 );
 
 	await _update_all_levels_to_latest_props();
 	

@@ -1,6 +1,10 @@
 /*
-	Review schedule rules for the study system. Pure functions only, shared by
-	the server (which stores the schedule) and the tests.
+	Per-item review schedule for the study system. Pure functions only, shared
+	by the server (which stores the schedule) and the tests.
+
+	Reviews are no longer driven by this schedule: they follow chapter marks
+	(src/shared/studyMarks.ts). The stored per-item state still feeds weak
+	spots, first-try scores and the instructor's stubborn items.
 
 	Rules (see the Unified Tutorial System Plan, "Review"):
 
@@ -57,15 +61,6 @@ export const addDays = (day: string, days: number): string => {
 	const [y, m, d] = day.split('-').map(Number);
 	const dt = new Date(Date.UTC(y, m - 1, d + days));
 	return dt.toISOString().slice(0, 10);
-};
-
-// Monday of the calendar week holding `day`. Keys a weekly review, so "this
-// week's review" means the same thing however the course hub is edited.
-export const weekStartDay = (day: string): string => {
-	const [y, m, d] = day.split('-').map(Number);
-	const weekday = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); // 0 = Sunday
-	const sinceMonday = (weekday + 6) % 7;
-	return addDays(day, -sinceMonday);
 };
 
 export const isDue = (state: IItemState | null | undefined, today: string): boolean =>

@@ -149,6 +149,7 @@ import { app_quizsessions } from './app_quizsessions';
 app.use('/api/quizsessions', app_quizsessions);
 
 import { app_study } from './app_study';
+import { rebuild_study_marks } from './studyStore';
 app.use('/api/study', app_study);
 
 
@@ -163,6 +164,8 @@ app.get('/api/sql/',
 	
 	try {
 		const v = await update_mysql_database_schema();
+		// sql30 added chapter marks: fill them from the answer log once.
+		if (v.old_version < 30) v.study_marks = await rebuild_study_marks();
 		res.json(v);
 	} catch(e){
 		// Note: only next(e). This used to also res.json(e) first, which sent an empty

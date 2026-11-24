@@ -11,7 +11,6 @@ const {
 	isStubborn,
 	studyDay,
 	addDays,
-	weekStartDay,
 } = require('../src/shared/studySchedule.ts');
 
 describe('days', () => {
@@ -24,12 +23,6 @@ describe('days', () => {
 	test('adds days across months and years', () => {
 		assert.strictEqual(addDays('2026-12-30', 3), '2027-01-02');
 		assert.strictEqual(addDays('2026-03-01', -1), '2026-02-28');
-	});
-
-	test('weekly reviews are keyed by Monday', () => {
-		assert.strictEqual(weekStartDay('2026-11-23'), '2026-11-23'); // Monday
-		assert.strictEqual(weekStartDay('2026-11-29'), '2026-11-23'); // Sunday
-		assert.strictEqual(weekStartDay('2026-11-24'), '2026-11-23');
 	});
 });
 

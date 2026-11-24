@@ -1,67 +1,43 @@
 import React, { ReactElement, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Button, ButtonGroup, Col, Container, Row } from 'react-bootstrap';
+import { Alert, Button, ButtonGroup, Col, Container, Row } from 'react-bootstrap';
 
 import ForceLogin from '../components/ForceLogin';
 import { getJson } from '../components/Api';
 import { Message, Loading } from '../components/Misc';
 import { IStudyQuestion, StudySessionKind } from '../../shared/studyPlan';
+import { Mark, MarkElement } from '../../shared/studyMarks';
 import { formatRatio, chapterUrl } from './studyFormat';
+import { IAnswerResult, QuestionCard, postStudyAnswer, useQuestionQueue } from './StudyQuestions';
 import '../pages/pageview_toc_style.css'; // .quiz styles, shared with the chapter quiz
 
 /*
-	One study session: a chapter level (definitions or multiple choice), the
-	daily review, Old term review or New term refreshing.
+	One chapter level (definitions or multiple choice), all in one go: every
+	item the current pass still needs, or the whole level again when it is
+	already finished. Answering every item correctly finishes the level and
+	turns its mark green (see src/shared/studyMarks.ts).
 
-	Questions come one at a time, multiple choice, with feedback straight away.
-	A missed item comes back later in the same session until it is answered
-	correctly once; only the first try at each item counts toward the score.
-	Long sessions arrive in sets, and the student can stop between sets.
 	Every answer is sent to POST /api/study/answer, which judges it again and
-	moves the item along the student's review schedule.
+	says when the level is finished.
 */
+
+// Kept for older imports; the shared question flow lives in StudyQuestions.tsx.
+export { promptLabel, requeueMissed } from './StudyQuestions';
 
 interface ISessionResponse {
 	course: string;
 	courseTitle: string;
 	kind: StudySessionKind;
 	label: string;
-	chapter: { folder: string; title: string; slug: string } | null;
+	chapter: { folder: string; title: string; slug: string };
+	element: MarkElement;
+	mark: Mark;
 	questions: IStudyQuestion[];
 	total: number;
-	remaining: number;
+	// Items already done in the current pass.
+	done: number;
 	practiceAll: boolean;
 }
-
-interface IQueued {
-	question: IStudyQuestion;
-	firstTry: boolean;
-}
-
-const shuffle = <T,>(items: T[]): T[] => {
-	const copy = items.slice();
-	for (let i = copy.length - 1; i > 0; i--) {
-		const j = Math.floor(Math.random() * (i + 1));
-		[copy[i], copy[j]] = [copy[j], copy[i]];
-	}
-	return copy;
-};
-
-export const promptLabel = (q: IStudyQuestion): string => {
-	if (q.kind === 'question') return '';
-	return q.direction === 'definition' ? 'Which definition matches this term?' : 'Which term matches this definition?';
-};
-
-/*
-	After a miss, ask the item again later in the session: a few questions on
-	(or at the end of a short queue), with its options reshuffled.
-	Exported for unit testing.
-*/
-export const requeueMissed = (queue: IQueued[], position: number, question: IStudyQuestion, gap = 3): IQueued[] => {
-	const again: IQueued = { question: { ...question, options: shuffle(question.options) }, firstTry: false };
-	const at = Math.min(queue.length, position + 1 + gap);
-	return [...queue.slice(0, at), again, ...queue.slice(at)];
-};
 
 export default function StudySessionContainer(): ReactElement {
 	const [params] = useSearchParams();
@@ -70,31 +46,22 @@ export default function StudySessionContainer(): ReactElement {
 	const chapter = params.get('chapter') ?? '';
 
 	const [session, setSession] = useState<ISessionResponse | null>(null);
-	const [queue, setQueue] = useState<IQueued[]>([]);
-	const [position, setPosition] = useState(0);
-	const [selected, setSelected] = useState<string | null>(null);
-	const [firstTryCorrect, setFirstTryCorrect] = useState(0);
-	const [firstTryTotal, setFirstTryTotal] = useState(0);
-	const [setsDone, setSetsDone] = useState(0);
 	const [isLoading, setIsLoading] = useState(true);
 	const [message, setMessage] = useState('');
 	const [unsaved, setUnsaved] = useState(0);
-	// Answers still on their way to the server. The next set waits for them,
-	// so it never repeats an item that was just answered.
-	const pending = useRef<Promise<unknown>[]>([]);
+	const [doneMessage, setDoneMessage] = useState('');
+	// Answers still on their way to the server; the results screen waits for them.
+	const pending = useRef<Promise<IAnswerResult | null>[]>([]);
+	const [saved, setSaved] = useState(false);
 
-	const loadSet = useCallback((): void => {
+	const load = useCallback((): void => {
 		setIsLoading(true);
-		const query = new URLSearchParams({ course, kind });
-		if (chapter) query.set('chapter', chapter);
+		const query = new URLSearchParams({ course, kind, chapter });
 		getJson<ISessionResponse>(`/api/study/session?${query.toString()}`, { action: 'load your study session' })
 			.then((json) => {
 				setSession(json);
-				setQueue(json.questions.map((question) => ({ question, firstTry: true })));
-				setPosition(0);
-				setSelected(null);
-				setFirstTryCorrect(0);
-				setFirstTryTotal(0);
+				setDoneMessage('');
+				setSaved(false);
 				setMessage('');
 				setIsLoading(false);
 			})
@@ -104,16 +71,31 @@ export default function StudySessionContainer(): ReactElement {
 			});
 	}, [course, kind, chapter]);
 
-	useEffect(() => { loadSet(); }, [loadSet]);
+	useEffect(() => { load(); }, [load]);
+
+	const state = useQuestionQueue(session ? session.questions : null, (question, option, firstTry) => {
+		const saving = postStudyAnswer(question, kind, option, firstTry).then((result) => {
+			if (result === null) setUnsaved((n) => n + 1);
+			else if (result.elementDone) setDoneMessage(`Good job! ${result.elementDone.title}: ${result.elementDone.label} is green.`);
+			return result;
+		});
+		pending.current.push(saving);
+	});
+
+	// At the end, wait for every answer to be saved before saying how it went.
+	useEffect(() => {
+		if (!state.finished) return;
+		const waiting = pending.current;
+		pending.current = [];
+		void Promise.allSettled(waiting).then(() => setSaved(true));
+	}, [state.finished]);
 
 	const backToDashboard = <Link to='/'><Button variant='outline-secondary'>Back to dashboard</Button></Link>;
-	const backToChapter = session?.chapter
+	const backToChapter = session
 		? <Link to={chapterUrl(session.chapter.slug)}><Button variant='outline-secondary'>Back to the chapter</Button></Link>
 		: null;
 
-	const title = session
-		? [session.chapter?.title, session.label].filter(Boolean).join(': ')
-		: 'Study session';
+	const title = session ? `${session.chapter.title}: ${session.label}` : 'Study session';
 
 	const frame = (body: ReactElement | null): ReactElement => (
 		<Container>
@@ -138,139 +120,45 @@ export default function StudySessionContainer(): ReactElement {
 	if (session.questions.length === 0) {
 		return frame(
 			<div className='quiz'>
-				<p>Nothing is waiting here right now.</p>
+				<p>This chapter has nothing to ask here.</p>
 				<ButtonGroup className='quiz-controls'>{ backToDashboard }{ backToChapter }</ButtonGroup>
 			</div>,
 		);
 	}
 
-	const finished = position >= queue.length;
-
-	if (finished) {
-		const more = session.remaining;
+	if (state.finished) {
 		return frame(
 			<div className='quiz'>
 				<div className='quiz-results'>
-					<h3 className='quiz-results-title'>{ more > 0 ? 'Set complete' : 'Session complete' }</h3>
+					<h3 className='quiz-results-title'>Level complete</h3>
+					{ !saved ? <p className='small text-muted'>Saving your answers…</p> : doneMessage ? (
+						<Alert variant='success'>{ doneMessage }</Alert>
+					) : (
+						<p className='small text-muted'>Some answers were not saved, so the level may not show as done yet. Try it again.</p>
+					) }
 					<p className='quiz-results-score'>
-						First try: { firstTryCorrect } of { firstTryTotal } ({ formatRatio(firstTryCorrect, firstTryTotal) })
+						First try: { state.firstTryCorrect } of { state.firstTryTotal } ({ formatRatio(state.firstTryCorrect, state.firstTryTotal) })
 					</p>
-					{ session.practiceAll ? <p className='small text-muted'>You had already completed this level, so this was extra practice.</p> : null }
-					{ more > 0 ? <p className='small text-muted'>{ more } more waiting. You can keep going or stop here.</p> : null }
-					<ButtonGroup className='quiz-controls'>
-						{ more > 0 ? (
-							<Button variant='primary' onClick={() => {
-								setSetsDone(setsDone + 1);
-								setIsLoading(true);
-								const waiting = pending.current;
-								pending.current = [];
-								void Promise.allSettled(waiting).then(loadSet);
-							}}>Next set</Button>
-						) : null }
-						{ backToDashboard }
-						{ backToChapter }
-					</ButtonGroup>
+					<ButtonGroup className='quiz-controls'>{ backToDashboard }{ backToChapter }</ButtonGroup>
 				</div>
 			</div>,
 		);
 	}
 
-	const current = queue[position];
-	const q = current.question;
-	const answered = selected !== null;
-	const gotItRight = answered && selected === q.answer;
-
-	const choose = (option: string): void => {
-		if (answered) return;
-		setSelected(option);
-		const correct = option === q.answer;
-
-		if (current.firstTry) {
-			setFirstTryTotal((n) => n + 1);
-			if (correct) setFirstTryCorrect((n) => n + 1);
-		}
-		if (!correct) setQueue((items) => requeueMissed(items, position, q));
-
-		const saving = fetch('/api/study/answer', {
-			method: 'POST',
-			credentials: 'include',
-			keepalive: true,
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({
-				item_id: q.item_id, setting: session.kind, response: option, direction: q.direction, first_try: current.firstTry,
-			}),
-		})
-			.then((r) => { if (!r.ok) setUnsaved((n) => n + 1); })
-			.catch(() => setUnsaved((n) => n + 1));
-		pending.current.push(saving);
-	};
-
-	const next = (): void => {
-		setPosition(position + 1);
-		setSelected(null);
-	};
-
-	const optionClass = (option: string): string => {
-		if (!answered) return 'quiz-option';
-		if (option === q.answer) return 'quiz-option is-correct';
-		if (option === selected) return 'quiz-option is-wrong';
-		return 'quiz-option is-muted';
-	};
-
-	const handleKey = (event: React.KeyboardEvent): void => {
-		if (answered && (event.key === 'Enter' || event.key === ' ')) {
-			event.preventDefault();
-			next();
-			return;
-		}
-		const digit = Number(event.key);
-		if (!answered && Number.isInteger(digit) && digit >= 1 && digit <= q.options.length) {
-			event.preventDefault();
-			choose(q.options[digit - 1]);
-		}
-	};
-
-	const label = promptLabel(q);
-	const setNote = session.remaining > 0 || setsDone > 0 ? ` · set ${setsDone + 1}` : '';
+	const intro = state.position === 0 && state.selected === null ? (
+		<p className='small text-muted'>
+			{ session.practiceAll
+				? 'You have already finished this level. Going through all of it again turns it green again.'
+				: session.done > 0
+					? `${session.done} of ${session.total} already done. Answer the rest correctly to finish the level.`
+					: `Answer all ${session.total} correctly to finish the level. Missed ones come back later in the session.` }
+		</p>
+	) : null;
 
 	return frame(
-		<div className='quiz' onKeyDown={handleKey}>
-			<div className='quiz-progress'>
-				Question { position + 1 } of { queue.length }{ setNote }
-				<span className='quiz-score'>First try: { firstTryCorrect } / { firstTryTotal }</span>
-			</div>
-
-			<div className='quiz-card'>
-				{ label ? <div className='small text-muted'>{ label }</div> : null }
-				{ current.firstTry ? null : <div className='small text-muted'>Again, from earlier in this session</div> }
-				<p className='quiz-prompt'>{ q.prompt }</p>
-
-				<ul className='quiz-options'>
-					{ q.options.map((option, i) => (
-						<li key={option}>
-							<button type='button' className={optionClass(option)} onClick={() => choose(option)} disabled={answered}>
-								<span className='quiz-option-marker'>{ i + 1 }</span>
-								<span className='quiz-option-text'>{ option }</span>
-							</button>
-						</li>
-					)) }
-				</ul>
-
-				{ answered ? (
-					<div className={`quiz-feedback${gotItRight ? ' is-correct' : ' is-wrong'}`} role='status'>
-						{ gotItRight ? 'Correct.' : `Not quite. The correct answer is: ${q.answer}. It will come back later in this session.` }
-					</div>
-				) : (
-					<div className='quiz-hint'>Select an answer.</div>
-				) }
-			</div>
-
-			<ButtonGroup className='quiz-controls'>
-				{ backToDashboard }
-				<Button variant='outline-primary' onClick={next} disabled={!answered}>
-					{ position === queue.length - 1 ? 'See results' : 'Next →' }
-				</Button>
-			</ButtonGroup>
-		</div>,
+		<>
+			{ intro }
+			<QuestionCard state={state} controls={backToDashboard} />
+		</>,
 	);
 }

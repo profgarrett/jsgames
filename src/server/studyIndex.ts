@@ -6,9 +6,10 @@
 	for INDEX_TTL_MS), so an edited page is picked up without a restart, the
 	same way app_pages.ts serves page edits live.
 
-	Chapters, and their Module and Week, come from each course hub
-	(static/pages/<course>/index.md) via parseCourseHub. Hub dates are
-	informational: they only mark the current week.
+	Chapters, and their Module, come from each course hub
+	(static/pages/<course>/index.md) via parseCourseHub. The study system
+	does not use the hub's weeks: chapters are reviewed by how long ago they
+	were finished (see src/shared/studyMarks.ts).
 */
 import fs from 'fs';
 import path from 'path';
@@ -141,7 +142,6 @@ export const buildCourseIndex = (
 	return {
 		course,
 		title: hub.title || course,
-		weeks: hub.weeks,
 		chapters,
 		items,
 		exams: readExamPages(pagesDir, course),
