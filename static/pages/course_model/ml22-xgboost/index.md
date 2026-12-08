@@ -680,7 +680,6 @@ Row 3 is the one mistake shown here, and the probabilities explain it: 0.49 for 
 - **Hyperparameter**: A setting chosen before the model is fit, such as the learning rate or the tree depth
 - **Validation set**: Rows held back from the training rows and used to compare settings or decide when to stop, so that the test rows stay untouched
 - **Early stopping**: Ending training when the error on the validation rows has not improved for a set number of trees (`early_stopping_rounds`)
-- **Best iteration**: The tree at which the validation error was lowest, counting from 0 (`best_iteration`)
 - **Learning curve**: A plot of the error after each tree for the training rows and the validation rows
 - **Grid search**: Trying every combination from a list of settings and keeping the one with the best cross-validated score (`GridSearchCV`)
 - **Regularization**: Settings that hold a model back from fitting the training rows too closely, such as shrinking leaf values (`reg_lambda`)

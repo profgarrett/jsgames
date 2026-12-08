@@ -7,10 +7,14 @@ import python from 'react-syntax-highlighter/dist/esm/languages/prism/python';
 import r from 'react-syntax-highlighter/dist/esm/languages/prism/r';
 import sql from 'react-syntax-highlighter/dist/esm/languages/prism/sql';
 import oneLight from 'react-syntax-highlighter/dist/esm/styles/prism/one-light';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import rehypeSanitize from 'rehype-sanitize';
 
 import './PageCodeBlock.css';
 
 import { HunterConfidenceWidget } from './HunterConfidenceWidget';
+import { parseDetailsBlock } from './pageDetailsBlock';
 
 /*
 	Syntax highlighting for fenced code blocks in page markdown.
@@ -127,6 +131,34 @@ const WIDGETS: Record<string, React.FC> = {
 };
 
 /*
+	A ```details fenced block, rendered as a collapsible <details> section.
+
+	rehype-sanitize strips raw <details> tags from page markdown, so this is
+	how an author adds a click-to-expand section (for example, the full prose
+	chapter under a Halyard comic). The first line of the block is the
+	summary and the rest is markdown; see pageDetailsBlock.ts for the format.
+	Fenced code inside the body still goes through CustomPre.
+*/
+const DetailsBlock = ({ text }: { text: string }): ReactElement => {
+	const { summary, body } = parseDetailsBlock(text);
+
+	return (
+		<details className='markdown-details'>
+			<summary className='markdown-details-summary'>{summary}</summary>
+			<div className='markdown-details-body'>
+				<ReactMarkdown
+					remarkPlugins={[remarkGfm]}
+					rehypePlugins={[rehypeSanitize]}
+					components={{ pre: CustomPre, code: CustomCode }}
+				>
+					{body}
+				</ReactMarkdown>
+			</div>
+		</details>
+	);
+};
+
+/*
 	Markdown component for a fenced code block.
 
 	Registered as the `pre` renderer rather than `code`: react-markdown v9
@@ -139,6 +171,8 @@ export const CustomPre: React.FC<{ children?: ReactNode; node?: unknown }> = ({ 
 	const props: ICodeElementProps = isValidElement(child) ? (child.props as ICodeElementProps) : {};
 
 	const language = getLanguage(props.className);
+
+	if (language === 'details') return <DetailsBlock text={getCodeText(props.children)} />;
 
 	const Widget = WIDGETS[language];
 	if (Widget) return <Widget />;

@@ -8,7 +8,7 @@ import { Message, Loading } from '../components/Misc';
 import { IReviewOption, IStudyQuestion } from '../../shared/studyPlan';
 import { ELEMENT_LABELS, MarkElement, ReviewMark, elementKey } from '../../shared/studyMarks';
 import { formatRatio, formatShortDate } from './studyFormat';
-import MarkDot from './MarkDot';
+import MarkIcon from './MarkIcon';
 import { IAnswerResult, QuestionCard, postStudyAnswer, useQuestionQueue } from './StudyQuestions';
 import '../pages/pageview_toc_style.css'; // .quiz styles, shared with the chapter quiz
 
@@ -168,8 +168,8 @@ export default function StudyReviewContainer(): ReactElement {
 		return frame(
 			<div>
 				<p className='small text-muted'>
-					Light green: 5 questions at random. Red: 10. Anything you missed last time comes back too.
-					Finishing all of a chapter&apos;s questions turns it green again.
+					Review: 5 questions at random. Review overdue: 10. Anything you missed last time comes back too.
+					Finishing all of a chapter&apos;s questions marks it done again.
 				</p>
 				<Form.Check type='checkbox' id='review-all' label='Select all' checked={allChosen}
 					onChange={() => setChosen(allChosen ? new Set() : new Set(options.options.map((o) => elementKey(o.folder, o.element))))} />
@@ -196,7 +196,7 @@ export default function StudyReviewContainer(): ReactElement {
 											<div className='small text-muted'>Done { formatShortDate(o.completedDay) }</div>
 										</td>
 										<td style={{ whiteSpace: 'nowrap' }}>
-											<MarkDot mark={o.mark} />{ MARK_TEXT[o.mark] }
+											<MarkIcon mark={o.mark} />{ MARK_TEXT[o.mark] }
 											<div className='small text-muted'>
 												{ o.items } question{ o.items === 1 ? '' : 's' }{ o.missed > 0 ? `, ${o.missed} missed last time` : '' }
 											</div>
@@ -226,7 +226,7 @@ export default function StudyReviewContainer(): ReactElement {
 					<h3 className='quiz-results-title'>Review complete</h3>
 					{ finished.length > 0 ? (
 						<Alert variant='success'>
-							Good job! Back to green:
+							Good job! Done again:
 							<ul style={{ marginBottom: 0, display: 'inline-block', textAlign: 'left' }}>
 								{ finished.map((g) => <li key={elementKey(g.chapter, g.element)}>{ g.title }: { g.label }</li>) }
 							</ul>
@@ -250,9 +250,9 @@ export default function StudyReviewContainer(): ReactElement {
 				<div className='quiz-results'>
 					<h3 className='quiz-results-title'>{ group.title }: { group.label }</h3>
 					{ !saved ? <p className='small text-muted'>Saving your answers…</p> : green ? (
-						<Alert variant='success'>Good job! { group.title }: { group.label } is green again.</Alert>
+						<Alert variant='success'>Good job! { group.title }: { group.label } is done again.</Alert>
 					) : (
-						<p className='small text-muted'>Some answers were not saved, so this chapter is not green yet. You can review it again.</p>
+						<p className='small text-muted'>Some answers were not saved, so this chapter is not marked done yet. You can review it again.</p>
 					) }
 					<p className='quiz-results-score'>
 						First try: { state.firstTryCorrect } of { state.firstTryTotal } ({ formatRatio(state.firstTryCorrect, state.firstTryTotal) })

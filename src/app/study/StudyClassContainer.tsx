@@ -11,7 +11,7 @@ import { faculty_sections } from '../if/ClassProgressContainer';
 import { format_section_label } from '../home/EnrolledSectionsBanner';
 import { Mark, MarkElement } from '../../shared/studyMarks';
 import { formatRatio, chapterUrl, MARK_NAMES } from './studyFormat';
-import MarkDot, { MarkLegend } from './MarkDot';
+import MarkIcon, { MarkLegend } from './MarkIcon';
 
 /*
 	Instructor view of one section's self-study: each student's chapter marks
@@ -32,9 +32,9 @@ interface IClassResponse {
 	}[];
 }
 
-// One element in a grid cell: its dot, or a dash when the chapter has no content for it.
+// One element in a grid cell: its icon, or a dash when the chapter has no content for it.
 const cellMark = (count: number, mark: Mark | undefined): ReactElement =>
-	count === 0 ? <span className='text-muted'>–</span> : <MarkDot mark={mark ?? 'none'} />;
+	count === 0 ? <span className='text-muted'>–</span> : <MarkIcon mark={mark ?? 'none'} />;
 
 export default function StudyClassContainer(): ReactElement {
 	const { _idsection } = useParams();

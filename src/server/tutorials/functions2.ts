@@ -3,10 +3,7 @@
 
 //const { LinearGen } = require('./../Gens');
 const { 
-	makeTutorialGenFromKC, makeAdaptiveReviewGenFromKC,
-	makeReviewIntroduction,
-	//makeReviewNextConcept,
-	makeReviewCompleted,
+	makeTutorialGenFromKC,
 	//makeTutorialNextConcept 
 } = require('./../kcs/kc');
 
@@ -17,11 +14,6 @@ const { kc_dates } = require('./../kcs/kc_dates');
 
 //import type { GenType } from './../Gens';
 //import type { LevelSchemaFactoryType } from './../IfLevelSchemaFactory';
-
-
-// Definitions.
-const REVIEW_MINIMUM_CORRECT = 3;
-const REVIEW_LIMIT = 4;
 
 
 const functions2 = ({
@@ -47,26 +39,4 @@ const functions2 = ({
 }) //: LevelSchemaFactoryType);
 
 
-const functions2review = ({
-	code: 'functions2review',
-	title: 'Functions 2 Review',
-	description: 'Review functions',
-	version: 1.1,
-
-	gen: ({
-		gen_type: 'LinearGen',
-		pages: [
-			makeReviewIntroduction({ label: 'Functions 2'}),
-			makeAdaptiveReviewGenFromKC(kc_dates, REVIEW_MINIMUM_CORRECT, REVIEW_LIMIT),
-			//makeReviewNextConcept(),
-			//makeAdaptiveReviewGenFromKC(kc_text, REVIEW_MINIMUM_CORRECT, REVIEW_LIMIT),
-			makeReviewCompleted(),
-			...finish_questions
-		]
-	}) //: GenType)
-}) //: LevelSchemaFactoryType);
- 
-
-
-export { functions2, functions2review };
-
+export { functions2 };

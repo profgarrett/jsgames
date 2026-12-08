@@ -26,117 +26,143 @@ https://nrennie.rbind.io/blog/year-in-data-viz-2025/
 
 This course introduces students to data analysis through visualization. Students will learn how to clean, understanding, and visualize data using Tableau and PowerBI. They will also learn foundational SQL concepts, as well as be exposed to Python.
 
-## Module 1: Data Visualization
+## Module 1: SQL
 
-### Week 1 - August 17, 2026
+### Week 1 - January 11, 2027
 
 - [Okta](/pages/course_ais/okta/index) Sign in with a laptop fingerprint reader
 - [dv00. File management](dv00-files/index)
-- [dv01. EDA process](dv01-eda/index)
+- [dv01. EDA process](dv01-eda/index)  
+- [jess01. Halyard: The Shared Drive](jess01-shareddrive/index)
 
 Optional Reading:
 
 - [High Income skills](https://ofdollarsanddata.com/high-income-skills/)
 
 
-### Week 2 - August 24, 2026
+### Week 2 - January 18, 2027
 
-- [dv20. Understand data values and structure](dv20-data/index)
-- [dv30. Visual perception](dv30-visualperception/index)
-- [dv31. Visual channels](dv31-visualchannels/index)
+*Monday, January 18 - Martin Luther King, Jr. Day (University Closed)*
+
+- [dv10. Understand data values](dv10-datavalues/index)
+- [sql01. SQL Introduction](sql01-introduction/index)
+- [sql02. SQL Select, From, Order By, Where](sql02-selectfromorderby/index)
+- [sql03. SQL Functions](sql03-functions/index)
+- [jess02. Halyard: What the Fields Mean](jess02-fields/index)
 
 
-### Week 3 - August 31, 2026
+### Week 3 - January 25, 2027
 
-- *DataCamp: Introduction to Tableau, Part 1*
-- [dv40. Colors](dv40-colors/index)
+- [dv20. Understand table structure](dv20-tablestructure/index)
+- [dv21. Aggregation and joins](dv21-aggregationjoins/index)
+- [sql04. SQL Aggregation](sql04-aggregation/index)
+- [sql05. SQL Joins](sql05-joins/index)
+- [jess03. Halyard: The Total Row](jess03-totalrow/index)
+
+### Week 4 - February 1, 2027
+
 - [dv45. Presentation](dv45-presentations/index)
-- [dv46. Report](dv46-report/index)
-- [dv47. Poster](dv47-poster/index)
+- [sql06. SQL Complex Joins](sql06-complexjoins/index)
+- [sql07. SQL Review](sql07-review/index)
+- [jess04. Halyard: Ten Minutes](jess04-tenminutes/index)
 
-## Module 2: Tableau
 
-### Week 4 - September 7, 2026
+## Module 2: PowerBI
 
-- *DataCamp: Introduction to Tableau, Parts 2-4*
-- [tb01. Tableau interface and data](tb01-interface/index)
-- [tb02. Tableau basic charts](tb02-basic-charts/index)
+### Week 5 - February 8, 2027
 
-### Week 5 - September 14, 2026 
+**SQL Project Presentation**
+
+- *MLearn: Get Started, Get data in PowerBI, and Clean, Transform, and load*
+- [bi01. PowerBI Introduction](bi01-intro/index)
+- [jess05. Halyard: Three Days of Copy-Paste](jess05-copypaste/index)
+
+### Week 6 - February 15, 2027
 
 **[Exam 1](exams/exam1)**
 
+- [bi02. PowerBI Modeling](bi02-model/index)
+- [jess06. Halyard: What Is Summer?](jess06-summer/index)
+
+### Week 7 - February 22, 2027
+
+- [bi03. PowerBI Vis](bi03-vis/index)
+- [jess07. Halyard: Two Percent](jess07-twopercent/index)
+
+### Week 8 - March 1, 2027
+
+**PowerBI Project Report**
+
+- [dv46. Report](dv46-report/index)
+- [dv30. Visual perception](dv30-visualperception/index)
+- *DataCamp: Introduction to Tableau, Parts 1*
+- [tb01. Tableau interface and data](tb01-interface/index)
+- [jess08. Halyard: The Loan](jess08-loan/index)
+
+
+## Module 3: Tableau
+
+### Week 9 - March 8, 2027
+
+[Exam 2](exams/exam2)
+
+- [dv31. Visual channels](dv31-visualchannels/index)
+- *DataCamp: Introduction to Tableau, Parts 2-4*
+- [tb02. Tableau basic charts](tb02-basic-charts/index)
+- [jess09. Halyard: The Board Packet](jess09-boardpacket/index)
+
+### Week 10 - March 15, 2027
+
+*Spring Recess, March 13-21 - No activities*
+
+### Week 11 - March 22, 2027
+
+*Friday, March 26 - Spring Holiday (University Closed)*
+
+- [dv40. Colors](dv40-colors/index)
 - *DataCamp: Analyzing Data with Tableau, Parts 1-2*
 - [tb03. Shaping data in Tableau](tb03-basic-features/index)
 - [tb11. Chart refinements](tb11-chart-refinements/index)
+- [jess11. Halyard: Red and Green](jess11-redgreen/index)
 
-### Week 6 - September 21, 2026 
+### Week 12 - March 29, 2027
 
 - *DataCamp: Analyzing Data with Tableau, Parts 3-4*
 - [tb12. Data refinements](tb12-data-refinements/index)
 - [tb22. Dashboards](tb22-dashboards/index)
+- [jess12. Halyard: A Dashboard for Luis](jess12-dashboard/index)
 
-### Week 7 - September 28, 2026 
+### Week 13 - April 5, 2027
 
 - *DataCamp: Creating Dashboards with Tableau*
 - [tb21. Tableau maps](tb21-maps/index)
 - [tb31. Tableau Table Calculations](tb31-tablecalculations/index)
+- [jess13. Halyard: Site Seven](jess13-siteseven/index)
 
+### Week 14 - April 12, 2027
 
-## Module 3: PowerBI
+*Friday, April 16 - Last day to drop a class or withdraw from the University*
 
-### Week 8 - October 5, 2026 
+- [dv47. Poster](dv47-poster/index)
+- [jess14. Halyard: The Expo](jess14-expo/index)
 
-- *MLearn: Get Started, Get data in PowerBI, and Clean, Transform, and load*
-- [bi01. PowerBI Introduction](bi01-intro/index)
-
-### Week 9 - October 12, 2026 
-
-[Exam 2](exams/exam2)
-
-- [bi02. PowerBI Modeling](bi02-model/index)
-
-### Week 10 - October 19, 2026 
-
-- [bi03. PowerBI Vis](bi03-vis/index)
-
-
-## Module 4: SQL
-
-### Week 11 - October 26, 2026 
-
-- [sql01. SQL Introduction](sql01-introduction/index)
-- [sql02. SQL Select, From, Order By, Where](sql02-selectfromorderby/index)
-
-### Week 12 - November 2, 2026 
-
-- [sql03. SQL Functions](sql03-functions/index)
-- [sql04. SQL Aggregation](sql04-aggregation/index)
-- [sql05. SQL Joins](sql05-joins/index)
-
-
-
-### Week 13 - November 9, 2026 
-
-- [sql06. SQL Complex Joins](sql06-complexjoins/index)
-- [sql07. SQL Review](sql07-review/index)
 
 ## Module 5: Python
 
-### Week 14 - November 16, 2026 
+### Week 15 - April 19, 2027
 
 - [Python](py00-overview/index)
+- [jess15. Halyard: A Rainy Saturday](jess15-rainysaturday/index)
 
-### Week 15 - November 23, 2026 
+### Week 16 - April 26, 2027
 
-*Fall Break - No activities*
+*Friday, April 30 - Last day of classes*
 
-### Week 16 - November 30, 2026 
+[Exam 3](exams/exam3)
 
+### Week 17 - May 3, 2027
 
-### Week 17 - December 7, 2026 
-
-*Final Exam Week, December 7-11*
+*Final Exam Week, May 3-7*
 
 
 
@@ -146,6 +172,8 @@ Optional Reading:
 
 - [Names that switch gender](https://www.reddit.com/r/dataisbeautiful/comments/13mf2q5/oc_baby_names_in_the_us_that_have_switched_gender/#lightbox)
 - [Book, the geometry of inequality in India](https://www.chartography.net/p/the-geometry-of-inequality)
+- [What San Francisco  Works make](https://www.sfchronicle.com/projects/2026/san-francisco-employee-pay/)
+
 
 **Workforce**:
 

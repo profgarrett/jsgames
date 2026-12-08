@@ -1,5 +1,5 @@
 //const { LinearGen, AdaptiveGen, UntilGen, ShuffleGenUntilLimit } = require('./../Gens');
-import type { AdaptiveGenType, GenType } from '../Gens';
+import type { GenType } from '../Gens';
 
 export type AdaptiveKC = {
 	kc: string,
@@ -173,50 +173,6 @@ const makeTutorialGenFromKC = (kc: AdaptiveKC, review_questions: number = REVIEW
 
 
 /*
-	Create an adaptive Gen using a standing KC object.
-*/
-const makeAdaptiveReviewGenFromKC = (kc: AdaptiveKC, min_correct: number, limit: number): AdaptiveGenType => {
-	if(typeof kc.tutorial_pages === 'undefined' || typeof kc.test_pages == 'undefined')
-		throw new Error('Invalid KC object passed to makeAdaptiveReviewGenFromKC');
-
-	const adapt = ({
-		gen_type: 'AdaptiveGen',
-
-		questions_for_passing: min_correct,
-
-		test_gen: ({
-			gen_type: 'ShuffleGenUntilLimit',
-			until_total: limit,
-
-			pages: [
-				...kc.test_pages,
-			]
-		}),
-
-		tutorial_gen: ({
-			gen_type: 'LinearGen',
-
-			pages: [
-				{
-					type: 'IfPageTextSchema',
-					description: `You seem to be having trouble with this concept. You must successfully
-						complete ` + min_correct + ' of ' + limit + ` questions.
-						<br/><br/>
-						The sytem will bring back up the tutorial for this concept. Afterwards, you 
-						can try again to successfully complete the review questions.`
-				},
-				...kc.tutorial_pages,
-			]
-		}),
-
-	});
-
-	return adapt;
-};
-
-
-
-/*
 	Create an Interia Gen using a standing KC object.
 	Starts showng the tutorial.
 	Then, after tutorial, shows the correct number of test questions.
@@ -269,39 +225,6 @@ const makeInertiaGenFromKC = (kc: InertiaKC): GenType => {
 
 
 
-const makeReviewIntroduction = (args: any) => {
-
-	if(typeof args.label === 'undefined' ) throw new Error('makeReviewIntroduction requires label');
-
-	return {
-		type: 'IfPageTextSchema',
-		description: `
-			It's time to review the ${args.label} tutorial.
-			<br/><br/>
-			You will be given a series of test questions. If you do not pass enough of them,
-			the system will have you go back and review the concepts from the original tutorial.`
-	};
-};
-
-
-const makeReviewNextConcept = () => {
-	return {
-		type: 'IfPageTextSchema',
-		description: `
-			Excellent! You have completed this section of the review.
-			<br/><br/>
-			The system will now start you on the next concept.`
-	};
-};
-
-const makeReviewCompleted = () => {
-	return {
-		type: 'IfPageTextSchema',
-		description: `
-			Excellent work! You have completed all of the concepts in this review.`
-	};
-};
-
 const makeTutorialNextConcept = () => {
 	return {
 		type: 'IfPageTextSchema',
@@ -338,10 +261,7 @@ const add_if_undefined = (json: any, o: any) => {
 
 export { 
 	KC_NAMES, 
-	makeTutorialGenFromKC, makeAdaptiveReviewGenFromKC, makeInertiaGenFromKC,
-	makeReviewIntroduction,
-	makeReviewNextConcept,
-	makeReviewCompleted,
+	makeTutorialGenFromKC, makeInertiaGenFromKC,
 	makeTutorialNextConcept,
 	add_if_undefined,
 };

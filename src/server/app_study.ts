@@ -16,7 +16,7 @@
 		POST /admin/section-course    link a section to a course hub
 		POST /admin/migrate-quizviews import old practice quiz answers into the log
 		POST /admin/rebuild-marks     rebuild chapter marks from the answer log
-		POST /admin/shift-history     move the admin's own study history back N days (dashboard button: 7)
+		POST /admin/shift-history     move the admin's own study history back N days, or forward when N < 0 (dashboard buttons: 7, -7)
 
 	Marks and reviews: see src/shared/studyMarks.ts.
 */
@@ -28,7 +28,7 @@ import { getStudyIndex, folderFromPagePath } from './studyIndex';
 import {
 	lookup_iduser, load_states, record_answer, recompute_states_for_user, find_item_by_prompt, from_stored_datetime,
 	load_marks, load_last_correct, load_missed, advance_level_pass, create_review, load_review, advance_review,
-	rebuild_study_marks, shift_study_history, IStoredReview,
+	rebuild_study_marks, shift_study_history, newest_study_activity, IStoredReview,
 } from './studyStore';
 import { studyDay, STUBBORN_MISS_COUNT } from './../shared/studySchedule';
 import {
@@ -638,16 +638,33 @@ router.post('/admin/rebuild-marks',
 
 /*
 	Move the calling admin's own study history back { days } days (default 1),
-	to watch marks age without waiting. Never touches other users' rows.
+	to watch marks age without waiting, or forward when days is negative, to
+	undo that. Never touches other users' rows.
+
+	Moving forward stops at now: if the newest answer, mark or review would
+	land in the future (where marks and level passes stop working), nothing
+	moves and the reply is { error } with a message for the page.
 */
 router.post('/admin/shift-history',
 	nocache, user_require_logged_in, user_require_admin,
 	async (req: Request, res: Response, next: NextFunction): Promise<any> => {
 	try {
 		const days = req.body?.days === undefined ? 1 : Number(req.body.days);
-		if (!Number.isInteger(days) || days < 1 || days > 60) return res.status(400).json({ error: 'days must be a whole number from 1 to 60' });
+		if (!Number.isInteger(days) || days === 0 || Math.abs(days) > 60) {
+			return res.status(400).json({ error: 'days must be a whole number from 1 to 60, or -60 to -1 to move forward' });
+		}
 		const iduser = await lookup_iduser((req as any).session.username);
 		if (iduser === null) return res.status(401).json({ error: 'unknown user' });
+		if (days < 0) {
+			const newest = await newest_study_activity(iduser);
+			const ageDays = newest ? (Date.now() - from_stored_datetime(newest).getTime()) / 86400000 : Infinity;
+			if (-days > ageDays) {
+				const age = Math.floor(ageDays);
+				return res.json({
+					error: `Can't move forward ${-days} day${days === -1 ? '' : 's'}: your newest study activity is ${age === 0 ? 'from today' : `only ${age} day${age === 1 ? '' : 's'} old`}, so it would end up in the future.`,
+				});
+			}
+		}
 		const moved = await shift_study_history(iduser, days);
 		res.json({ days, ...moved });
 	} catch (e) {

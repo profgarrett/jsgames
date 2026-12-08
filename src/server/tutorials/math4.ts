@@ -1,10 +1,5 @@
 //const { LinearGen } = require('./../Gens');
-const { 
-	makeTutorialGenFromKC, makeAdaptiveReviewGenFromKC,
-	makeReviewIntroduction,
-	makeReviewNextConcept,
-	makeReviewCompleted,
-	makeTutorialNextConcept } = require('./../kcs/kc');
+const { makeTutorialGenFromKC, makeTutorialNextConcept } = require('./../kcs/kc');
 
 const { finish_questions } = require('./../pages/finish_questions');
 
@@ -13,11 +8,6 @@ const { kc_orderofoperation_and_growth } = require('./../kcs/kc_orderofoperation
 
 import type { GenType } from '../Gens';
 import type { LevelSchemaFactoryType } from '../IfLevelSchemaFactory';
-
-// Definitions.
-const REVIEW_MINIMUM_CORRECT = 3;
-const REVIEW_LIMIT = 4;
-
 
 //////////////////////////////////////////////////////////////
 // Assemble final components.
@@ -47,23 +37,4 @@ const math4: LevelSchemaFactoryType = {
 	})
 };
 
-const math4review: LevelSchemaFactoryType = {
-	code: 'math4review',
-	title: 'Math 4 Review',
-	description: 'Review',
-	version: 1.1,
-
-	gen: ({
-		gen_type: 'LinearGen',
-		pages: [
-			makeReviewIntroduction({ label: 'Math 4'}),
-			makeAdaptiveReviewGenFromKC(kc_exponent_growth, REVIEW_MINIMUM_CORRECT, REVIEW_LIMIT),
-			makeReviewNextConcept(),
-			makeAdaptiveReviewGenFromKC(kc_orderofoperation_and_growth, REVIEW_MINIMUM_CORRECT, REVIEW_LIMIT),
-			makeReviewCompleted(),
-			...finish_questions
-		]
-	})
-};
-export { math4, math4review };
-
+export { math4 };

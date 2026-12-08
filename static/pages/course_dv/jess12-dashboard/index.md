@@ -1,0 +1,120 @@
+# Halyard, Week 12: A Dashboard for Luis
+
+*Halyard* follows Jess Romano, the first data analyst at Halyard Outfitters, a kayak and bike rental company in Morgantown.
+
+**Goes with**: [tb12. Data refinements](/pages/course_dv/tb12-data-refinements/index) and [tb22. Dashboards](/pages/course_dv/tb22-dashboards/index)
+
+**Files**:
+- [halyard_clean.xlsx](../jess06-summer/halyard_clean.xlsx), the cleaned data (use `rentals`, `gear`, `locations`, and `customers`)
+
+
+## Chapter 12: A Dashboard for Luis
+
+SPRING23 had brought in $14,775, not $44,000. Peak Social's join had counted every SPRING23 rental three times, once for each channel the campaign ran on. TRAIL10 had run on two channels, so its revenue was doubled. STUDENT had run on one, so it came out right by accident. The real return on SPRING23 was about 3.7 to 1. That was a perfectly good campaign, just not an eleven-to-one miracle. Claire did not triple Peak Social's budget. She did forward Jess's email to them with the subject line *Please read before next invoice.*
+
+Gary got his five names for the Point Marion cookout. The top Pennsylvania customer was Sharon Robinson, who had come back about a dozen times in 2023 and who, it turned out, had no idea anyone had noticed.
+
+Dale called the county about the bridge near Star City. The repair was scheduled for completion in August. In the meantime he approved a weekend shuttle van between Star City and the Wharf for the summer, and he drove up to Star City himself to tell Brett Harlan. Jess heard from Claire that the conversation had been short and that Dale had used the word *sorry*, which Claire said had last happened in 2016.
+
+---
+
+After the board meeting, the location managers wanted their own charts.
+
+They came to Jess one at a time, which is how she found out they had been comparing notes.
+
+Luis wanted to staff his Saturdays by the hour. He'd seen the heat map, and now he wanted it for *his* shop, not the whole company, and he wanted it on the counter tablet.
+
+Keisha wanted to know if the e-bikes were worth what they cost. "Not just total revenue. They cost three times what a hybrid does. Are they earning three times as much per hour on the trail?"
+
+Tara wanted weekends versus weekdays at Cheat Lake. "I think half my business is Saturday and Sunday. If it's more than that, I'm going to stop opening on Tuesdays in May."
+
+And Gary wanted to know where his customers came from. "Are they locals? Or people driving in from Pittsburgh? Because those need different advertising."
+
+Four managers, four questions, and none of the answers were sitting in a single column. Each one needed Jess to *make* a field.
+
+---
+
+Gary's question needed a **group**. The `state` field had twenty-some values. For his purposes there were really only two kinds of customer: people from the home region of West Virginia and Pennsylvania, and everyone else. In Tableau she could select states and group them into new categories without changing the underlying data. Walk-up customers had no account and no state, so they would show up as their own Null group. That was honest: Halyard simply didn't know where walk-ups were from.
+
+Tara's question needed a **calculated field**. The data had a rental start time, but nothing that said *weekend*. Jess wrote a short formula that looked at the day of the week and returned "Weekend" for Saturday and Sunday and "Weekday" for everything else. Now Day Type could go on a chart like any other field.
+
+Keisha's question needed a calculated field too, but a different kind: a *ratio of sums*. Revenue per billed hour for e-bikes meant all e-bike revenue divided by all e-bike billed hours, not an average of each rental's own ratio. She wrote it as `SUM([amount]) / SUM([billed_hours])` so Tableau would aggregate first and divide second. She filtered to completed rentals, since refunds had zero hours and would muddy the ratio.
+
+Then Jess added one more question of her own. Who *are* Halyard's customers? The customer table had a birth year. She made an `Age` field, then used **bins** to chop it into ten-year ranges, the same tool she'd used for rental duration. A histogram of customers by age group, she thought, would help Claire with marketing.
+
+The histogram looked right at first: a hump in the twenties and thirties, tapering off with age. Then she saw a tiny bar way out on the right edge, far beyond any of the others.
+
+She hovered over it. The ages were impossible.
+
+She knew what it was before she looked it up. She'd seen it in week 2 and filed it away. Some customers had a birth year of 1900. Nobody born in 1900 was renting kayaks. It was the POS system's default when a clerk skipped the field. Binning hadn't caused the problem. Binning had just made it visible. She added a filter to exclude impossible ages and wrote one more line in her data quality log.
+
+---
+
+Then she put it all together.
+
+A dashboard is not just several charts on one page. Her dashboard lesson had been clear about that. It's a tool for a specific person to answer specific questions, so the design starts with who is going to use it.
+
+Luis would use it on a tablet at the counter, in the morning, in a hurry. So the location filter went at the very top, big, and applied to every chart on the page at once. Pick "Wharf" and everything became the Wharf. Below it went the heat map of rentals by day and hour, because that was the question he asked most. Next to it was revenue by gear type, and below that, a monthly line.
+
+She added one interaction. Clicking a gear type on the bar chart filtered the heat map to just that gear. Luis could tap "Bike (hybrid)" and see exactly when bikes went out versus boats. That's a dashboard filter action. It looks like magic to a user and takes about fifteen seconds to set up.
+
+She published it so the managers could open it on any device.
+
+---
+
+The next Saturday, Jess stopped by the Wharf on her way to the farmers market. Luis was at the counter with the tablet propped against the register. The dashboard was open, filtered to the Wharf, with the hybrid bikes selected.
+
+"Ten to noon," he said, tapping the dark cells. "That's when I need the extra hands for bikes. Boats are later, after lunch, when it warms up. I've been scheduling them backwards."
+
+He looked up at her.
+
+"Can you make it show next Saturday's weather?"
+
+Jess laughed. "Not yet," she said. Then she thought about Marty's question, still sitting unanswered on her list, and stopped laughing.
+
+
+## Application Problem: A Dashboard for Luis
+
+This week you are Jess. You'll create the groups, calculated fields, and bins the managers need, then build a dashboard for one of them.
+
+**Time**: about 60–90 minutes.
+
+**Write down your answers** to every numbered task. The in-class quiz will ask for the specific numbers you find. Save your workbook as `halyard_dashboard_v1.twbx`.
+
+**Setup**: Connect to [halyard_clean.xlsx](../jess06-summer/halyard_clean.xlsx) and relate `rentals` to `gear`, `locations`, and `customers`. Unless a task says otherwise, filter to `YEAR(rental_date)` = 2023 and include all statuses.
+
+### Tasks
+
+1. **Group (Gary).** Right-click `state` (from `customers`) and choose **Create → Group**. Group `WV` and `PA` as **Home region**, and check **Include Other** to label everything else **Out of region**. Make a bar chart of `SUM(amount)` by your new group, then add a **Percent of Total** quick table calculation.
+   - What percent of 2023 revenue came from out-of-region customers? Round to one decimal place.
+   - What does the Null bar represent?
+
+2. **Calculated field (Tara).** Create:
+   ```
+   Day Type = IF DATEPART('weekday', [rental_start]) = 1 OR DATEPART('weekday', [rental_start]) = 7
+              THEN "Weekend" ELSE "Weekday" END
+   ```
+   (In Tableau, weekday 1 is Sunday and 7 is Saturday.) Filter to Cheat Lake. What percent of Cheat Lake's 2023 revenue came on weekends? Round to one decimal place.
+
+3. **Ratio of sums (Keisha).** Create `Revenue per Billed Hour = SUM([amount]) / SUM([billed_hours])`. Filter `status` to Complete. Make a bar chart by `gear_type`. Which gear type earns the most per billed hour, and how much? Round to cents. Why must this be `SUM / SUM` and not `AVG([amount] / [billed_hours])`?
+
+4. **Bins.** Create `Age = 2023 - [birth_year]`. Right-click `Age` → **Create → Bins** with size 10. Make a histogram of rental count by age bin.
+   - Which age bin has the most 2023 rentals?
+   - What is the largest `Age` value in the data? (Try `MAX(Age)`.) What does it tell you about the data? Add a filter that keeps only realistic ages.
+
+5. **Build the dashboard (Luis).** Create a dashboard with at least three sheets, for example:
+   - a heat map of rentals by `WEEKDAY(rental_start)` and `HOUR(rental_start)` (see week 9),
+   - revenue by `gear_type`, and
+   - monthly revenue.
+
+   Add a `location_name` filter and set it to **Apply to Worksheets → All Using This Data Source**. Add a **filter action** so that clicking a gear type filters the heat map. Give the dashboard a title.
+
+6. **Publish or package.** Publish to Tableau Public (the Halyard data is fictional, so this is fine) or save a packaged `.twbx`.
+
+### Deliverable: a dashboard and a note for the managers
+
+Submit your Tableau Public link or `.twbx` file and a short Word document with:
+
+- a screenshot of your dashboard filtered to one location,
+- three to five sentences titled *How to use this dashboard*, written for a location manager, and
+- one insight written for one specific manager (Luis, Keisha, Tara, or Gary) that answers their question with a number.

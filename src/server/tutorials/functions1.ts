@@ -1,6 +1,6 @@
 // @flow
 //import { LinearGen } from './../Gens';
-import { makeTutorialGenFromKC, makeAdaptiveReviewGenFromKC, makeReviewIntroduction, makeReviewNextConcept, makeReviewCompleted, makeTutorialNextConcept } from './../kcs/kc';
+import { makeTutorialGenFromKC, makeTutorialNextConcept } from './../kcs/kc';
 
 import { finish_questions } from './../pages/finish_questions';
 
@@ -10,11 +10,6 @@ import { kc_rounding } from './../kcs/kc_rounding';
 
 import type { GenType } from './../Gens';
 //import type { LevelSchemaFactoryType } from './../IfLevelSchemaFactory';
-
-// Definitions.
-const REVIEW_MINIMUM_CORRECT = 3;
-const REVIEW_LIMIT = 4;
-
 
 const functions1 = ({
 	code: 'functions1',
@@ -48,30 +43,4 @@ const functions1 = ({
 }) //: LevelSchemaFactoryType);
 
 
-const functions1review = ({
-	code: 'functions1review',
-	title: 'Functions 1 Review',
-	description: 'Review functions',
-	version: 1.1,
-
-	gen: ({
-		gen_type: 'LinearGen',
-		pages: [
-			makeReviewIntroduction({ label: 'Functions 1'}),
-			makeAdaptiveReviewGenFromKC(kc_summary, REVIEW_MINIMUM_CORRECT, REVIEW_LIMIT),
-			makeReviewNextConcept(),
-			makeAdaptiveReviewGenFromKC(kc_summary_limit, REVIEW_MINIMUM_CORRECT, REVIEW_LIMIT),
-			makeReviewNextConcept(),
-			makeAdaptiveReviewGenFromKC(kc_rounding, REVIEW_MINIMUM_CORRECT, REVIEW_LIMIT),
-			makeReviewCompleted(),
-
-			...finish_questions
-		]
-	}) //: GenType)
-
-}) //: LevelSchemaFactoryType);
-
-
-
-export { functions1, functions1review };
-
+export { functions1 };

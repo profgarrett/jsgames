@@ -10,23 +10,23 @@ import { levelOfElement } from '../../shared/studyMarks';
 import {
 	formatShare, elementStatus, levelFirstTryText, sessionUrl, reviewUrl, chapterUrl, loadStoredCourse, storeCourse,
 } from './studyFormat';
-import MarkDot, { MarkLegend } from './MarkDot';
+import MarkIcon, { MarkLegend } from './MarkIcon';
 
 /*
 	The student dashboard: chapter marks and status for self-study, one course
 	at a time. Shown at the top of the logged-in home page (HomeLoggedIn.tsx),
 	and to instructors as a student drill-down (StudyStudentContainer.tsx).
 
-	Each chapter's Definitions and Multiple choice carry a mark: black (not
-	done, or done 3+ weeks ago), green (done this week), light green and red
-	(due for review). One Review button covers everything light green or red.
-	Rules: src/shared/studyMarks.ts.
+	Each chapter's Definitions and Multiple choice carry a mark, shown as an
+	icon (MarkIcon.tsx): not done, done this week, review, review overdue, or
+	redo (done 3+ weeks ago). One Review button covers everything due for
+	review or overdue. Rules: src/shared/studyMarks.ts.
 
 	For self-evaluation only: nothing on it is a grade, and no date on it is a
 	deadline. Every level and review can be opened at any time.
 */
 
-// Days the admin-only button moves your own history back: one mark step.
+// Days the admin-only buttons move your own history back or forward: one mark step.
 const SHIFT_DAYS = 7;
 
 interface ICourseOption {
@@ -49,7 +49,7 @@ const ElementCell = ({ element, href }: { element: IElementSummary; href: string
 	if (element.total === 0) return <span className='text-muted'>—</span>;
 	const status = elementStatus(element);
 	const firstTry = levelFirstTryText(element);
-	const body = <><MarkDot mark={element.mark} />{ status.text }</>;
+	const body = <><MarkIcon mark={element.mark} started={element.done > 0} />{ status.text }</>;
 	return (
 		<>
 			{ href ? <Link to={href}>{ body }</Link> : body }
@@ -80,9 +80,10 @@ export default function StudyDashboard({ iduser, course: initialCourse }: IStudy
 	const [isLoading, setIsLoading] = useState(true);
 	const [message, setMessage] = useState('');
 	const [notice, setNotice] = useState('');
-	// Bumped to load the dashboard again (after moving history back).
+	// Bumped to load the dashboard again (after moving history).
 	const [reloads, setReloads] = useState(0);
-	const [shifting, setShifting] = useState(false);
+	// The days being moved while a move is saving (negative = forward), else null.
+	const [shifting, setShifting] = useState<number | null>(null);
 
 	const isSelf = typeof iduser === 'undefined';
 	const isAdmin = getUserFromBrowser().isAdmin;
@@ -130,18 +131,25 @@ export default function StudyDashboard({ iduser, course: initialCourse }: IStudy
 		if (isSelf) storeCourse(next);
 	};
 
-	// Admin only: move your own study history back a week, to watch marks age.
-	const shiftHistory = (): void => {
-		setShifting(true);
-		postJson<{ days: number; answers: number; marks: number }>('/api/study/admin/shift-history', { days: SHIFT_DAYS }, { action: 'move your history back' })
+	/*
+		Admin only: move your own study history back a week, to watch marks age,
+		or forward (negative days) to undo that. The server refuses to move
+		anything into the future.
+	*/
+	const shiftHistory = (days: number): void => {
+		const direction = days > 0 ? 'back' : 'forward';
+		setShifting(days);
+		setNotice('');
+		setMessage('');
+		postJson<{ days: number; answers: number; marks: number }>('/api/study/admin/shift-history', { days }, { action: `move your history ${direction}` })
 			.then((json) => {
-				setNotice(`Moved your study history back ${json.days} days (${json.answers} answers, ${json.marks} marks).`);
-				setShifting(false);
+				setNotice(`Moved your study history ${direction} ${Math.abs(json.days)} days (${json.answers} answers, ${json.marks} marks).`);
+				setShifting(null);
 				setReloads((n) => n + 1);
 			})
 			.catch((e) => {
 				setMessage(e.message);
-				setShifting(false);
+				setShifting(null);
 			});
 	};
 
@@ -174,10 +182,16 @@ export default function StudyDashboard({ iduser, course: initialCourse }: IStudy
 			) : null }
 			{ reviewButton }
 			{ isSelf && isAdmin ? (
-				<Button size='sm' variant='outline-secondary' onClick={shiftHistory} disabled={shifting}
-					title={`Admin only: moves your own study answers and marks back ${SHIFT_DAYS} days, to see how marks age`}>
-					{ shifting ? 'Moving…' : `Move my history back ${SHIFT_DAYS} days` }
-				</Button>
+				<>
+					<Button size='sm' variant='outline-secondary' onClick={() => shiftHistory(SHIFT_DAYS)} disabled={shifting !== null}
+						title={`Admin only: moves your own study answers and marks back ${SHIFT_DAYS} days, to see how marks age`}>
+						{ shifting === SHIFT_DAYS ? 'Moving…' : `Move my history back ${SHIFT_DAYS} days` }
+					</Button>
+					<Button size='sm' variant='outline-secondary' onClick={() => shiftHistory(-SHIFT_DAYS)} disabled={shifting !== null}
+						title={`Admin only: moves your own study answers and marks forward ${SHIFT_DAYS} days, to undo moving back. Never past today.`}>
+						{ shifting === -SHIFT_DAYS ? 'Moving…' : `Move my history forward ${SHIFT_DAYS} days` }
+					</Button>
+				</>
 			) : null }
 			{ notice ? <span className='small text-success' role='status'>{ notice }</span> : null }
 		</div>
@@ -215,7 +229,7 @@ export default function StudyDashboard({ iduser, course: initialCourse }: IStudy
 			) : null }
 
 			<div className='h6' style={{ marginTop: 20 }}>Chapter progress</div>
-			<MarkLegend />
+			<MarkLegend showStarted />
 			<Table size='sm' responsive className='study-chapters' style={{ marginTop: 8 }}>
 				<thead>
 					<tr>
@@ -265,7 +279,7 @@ export default function StudyDashboard({ iduser, course: initialCourse }: IStudy
 				</Col>
 				<Col md={6}>
 					<div className='h6' style={{ marginTop: 20 }}>Exam readiness</div>
-					<p className='small text-muted'>Share of the exam&apos;s chapter levels that are green or light green.</p>
+					<p className='small text-muted'>Share of the exam&apos;s chapter levels done in the last two weeks.</p>
 					{ d.examReadiness.length === 0 ? <p className='small text-muted'>No exam review pages for this course.</p> : (
 						<Table size='sm'>
 							<tbody>

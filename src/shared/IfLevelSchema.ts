@@ -20,19 +20,13 @@ const IfLevels = [
 	{ code: 'tutorial', title: 'Website Introduction', description: 'Learn how to create formulas.' },
 
 	{ code: 'math1', title: 'Math 1', description: 'Use addition, subtraction, multiplication, and division' },
-	{ code: 'math1review', title: 'Math 1 Review', description: 'Review arithmetic operations' },
 	{ code: 'math2', title: 'Math 2', description: 'Learn new ways to use multiplication and division.' },
-	{ code: 'math2review', title: 'Math 2 Review', description: 'Review division and multiplication' },
 	{ code: 'math3', title: 'Math 3', description: 'Learn exponents, parentheses, and order of operations' },
-	{ code: 'math3review', title: 'Math 3 Review', description: 'Review exponents, parentheses, and order of operations' },
 	{ code: 'math4', title: 'Math 4', description: 'Learn growth and rounding functions' },
-	{ code: 'math4review', title: 'Math 4 Review', description: 'Review growth and rounding functions' },
 
 	
 	{ code: 'functions1', title: 'Functions 1', description: 'Learn how to use range and rounding functions.' },
-	{ code: 'functions1review', title: 'Functions 1 Review', description: 'Review basic functions.' },
 	{ code: 'functions2', title: 'Functions 2', description: 'Learn how to use date and text functions.' },
-	{ code: 'functions2review', title: 'Functions 2 Review', description: 'Review date and text functions.' },
 
 	// Revised focused function tutorials.
 	{ code: 'functionsdates', title: 'Functions - Dates', description: 'Learn about date functions.' },

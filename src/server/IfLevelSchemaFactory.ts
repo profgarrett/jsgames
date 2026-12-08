@@ -8,13 +8,13 @@ import { arrayDifferent, random_boolean_from_string, clean_text_of_tabs_and_newl
 
 import { loadtest } from './tutorials/loadtest';
 import { tutorial } from './tutorials/tutorial';
-import { math1, math1review } from './tutorials/math1';
-import { math2, math2review } from './tutorials/math2';
-import { math3, math3review } from './tutorials/math3';
-import { math4, math4review } from './tutorials/math4';
+import { math1 } from './tutorials/math1';
+import { math2 } from './tutorials/math2';
+import { math3 } from './tutorials/math3';
+import { math4 } from './tutorials/math4';
 
-import { functions1, functions1review } from './tutorials/functions1';
-import { functions2, functions2review } from './tutorials/functions2';
+import { functions1 } from './tutorials/functions1';
+import { functions2 } from './tutorials/functions2';
 import { functionsdates } from './tutorials/functionsdates';
 import { functionstext1, functionstext2 } from './tutorials/functionstext';
 
@@ -63,12 +63,8 @@ export type LevelSchemaFactoryType = {
 const LEVEL_GENS: IStringIndexJsonObject = { 
 	loadtest,
 	tutorial,
-	math1, math1review, 
-	math2, math2review,
-	math3, math3review,
-	math4, math4review,
-	functions1, functions1review,
-	functions2, functions2review,
+	math1, math2, math3, math4,
+	functions1, functions2,
 	functionsdates, 
 	functionstext1, functionstext2,
 	if1, if2, if3, if4, if5, if6, if7, if8, 

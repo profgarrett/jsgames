@@ -22,6 +22,16 @@ const markKey = (iduser, course, chapter, element) => `${iduser}|${course}|${cha
 
 mysql.run_mysql_query = async (sql, params = []) => {
 	const s = sql.replace(/\s+/g, ' ').trim();
+	// Checked first: its subqueries look like other reads below.
+	if (s.includes('AS newest FROM')) {
+		const iduser = params[0];
+		const dates = [
+			...db.answers.filter((a) => a.iduser === iduser).map((a) => a.at),
+			...[...db.marks.values()].filter((m) => m.iduser === iduser).flatMap((m) => [m.completed_at, m.pass_started_at]),
+			...db.reviews.filter((r) => r.iduser === iduser).map((r) => r.created_at),
+		].filter(Boolean).sort();
+		return [{ newest: dates.length > 0 ? dates[dates.length - 1] : null }];
+	}
 	if (s.startsWith('SELECT iduser FROM users WHERE username')) {
 		const id = db.users[params[0]];
 		return id ? [{ iduser: id }] : [];
@@ -290,12 +300,16 @@ describe('/api/study', () => {
 describe('/api/study reviews and moving history', () => {
 	const chapter = () => smallChapter();
 
-	test('only the admin may move history back', async () => {
+	test('only the admin may move history back or forward', async () => {
 		username = 'student1';
 		assert.strictEqual((await post('/admin/shift-history', { days: 1 })).status, 401);
+		assert.strictEqual((await post('/admin/shift-history', { days: -1 })).status, 401);
 		username = ADMIN_USERNAME;
 		assert.strictEqual((await post('/admin/shift-history', { days: 0 })).status, 400);
 		assert.strictEqual((await post('/admin/shift-history', { days: 'x' })).status, 400);
+		assert.strictEqual((await post('/admin/shift-history', { days: 61 })).status, 400);
+		assert.strictEqual((await post('/admin/shift-history', { days: -61 })).status, 400);
+		assert.strictEqual((await post('/admin/shift-history', { days: 1.5 })).status, 400);
 		username = 'student1';
 	});
 
@@ -372,6 +386,43 @@ describe('/api/study reviews and moving history', () => {
 		const session = (await get(`/session?course=course_ais&kind=level2&chapter=${c.folder}`)).body;
 		assert.strictEqual(session.questions.length, c.questionIds.length);
 		assert.strictEqual(session.practiceAll, false);
+		username = 'student1';
+	});
+
+	test('moving history forward undoes moving it back, but never past now', async () => {
+		username = ADMIN_USERNAME;
+		const c = chapter();
+		const mark = async () => chapterRow((await get('/dashboard?course=course_ais')).body, c.folder).questions.mark;
+		const adminDates = () => [
+			...db.answers.filter((a) => a.iduser === 10).map((a) => a.at),
+			...[...db.marks.values()].filter((m) => m.iduser === 10).map((m) => m.completed_at),
+		];
+		// The earlier tests left the review finish 21 days back.
+		assert.strictEqual(await mark(), 'expired');
+
+		let moved = await post('/admin/shift-history', { days: -7 });
+		assert.strictEqual(moved.status, 200);
+		assert.strictEqual(moved.body.error, undefined);
+		assert.strictEqual(moved.body.days, -7);
+		assert.strictEqual(await mark(), 'red');
+
+		moved = await post('/admin/shift-history', { days: -14 });
+		assert.strictEqual(moved.body.days, -14);
+		assert.strictEqual(await mark(), 'green');
+
+		// The review answers are now today's again: any further forward would put them in the future.
+		const before = adminDates();
+		const refused = await post('/admin/shift-history', { days: -1 });
+		assert.match(refused.body.error, /^Can't move forward 1 day: your newest study activity is from today/);
+		assert.deepStrictEqual(adminDates(), before, 'nothing moved');
+
+		// Other users' rows never move, either way.
+		const studentDates = db.answers.filter((a) => a.iduser === 7).map((a) => a.at);
+		await post('/admin/shift-history', { days: 21 });
+		assert.deepStrictEqual(db.answers.filter((a) => a.iduser === 7).map((a) => a.at), studentDates);
+
+		// Back where the earlier tests left it, for the ones after.
+		assert.strictEqual(await mark(), 'expired');
 		username = 'student1';
 	});
 

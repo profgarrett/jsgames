@@ -3,7 +3,7 @@ import { IfPageFormulaSchema } from './../../shared/IfPageSchemas';
 
 import { finish_questions } from './../pages/finish_questions';
 
-import { makeTutorialGenFromKC, makeAdaptiveReviewGenFromKC } from './../kcs/kc';
+import { makeTutorialGenFromKC } from './../kcs/kc';
 import { kc_add } from './../kcs/kc_add';
 import { kc_subtract } from './../kcs/kc_subtract';
 import { kc_add_and_subtract } from './../kcs/kc_add_and_subtract';
@@ -21,10 +21,6 @@ import type { LevelSchemaFactoryType } from '../IfLevelSchemaFactory';
 		Combining
 		More than, less than
 */
-
-
-const REVIEW_MINIMUM_CORRECT = 3;
-const REVIEW_LIMIT = 5;
 
 
 // Pictures
@@ -64,34 +60,6 @@ const tutorial_next_concept = {
 		`
 };
 
-const review_introduction = {
-	type: 'IfPageTextSchema',
-	description: `
-			It's time to review the Math1 tutorial.
-			<br/><br/>
-			You will be given a series of test questions. If you do not pass enough of them,
-			the system will have you go back and review the concepts from the original tutorial.`
-};
-
-
-const review_next_concept = {
-	type: 'IfPageTextSchema',
-	description: `
-		Excellent! You have completed this section.
-		<br/><br/>
-		The system will now start you on the next concept.
-		`
-};
-
-
-const review_completed = {
-	type: 'IfPageTextSchema',
-	description: `
-		Excellent work! You have completed all of the concepts in this review.
-		`
-};
-
-
 //////////////////////////////////////////////////////////////
 // Assemble final components.
 //////////////////////////////////////////////////////////////
@@ -122,31 +90,4 @@ const math1: LevelSchemaFactoryType = {
 };
 
 
-//
-// Review
-//
-const math1review: LevelSchemaFactoryType = {
-	code: 'math1review',
-	title: 'Math 1 Review',
-	description: 'Review',
-	version: 1.1,
-
-	gen: ({
-		gen_type: 'LinearGen',
-		pages: [
-			review_introduction,
-			makeAdaptiveReviewGenFromKC(kc_add, REVIEW_MINIMUM_CORRECT, REVIEW_LIMIT),
-			review_next_concept,
-			makeAdaptiveReviewGenFromKC(kc_subtract, REVIEW_MINIMUM_CORRECT, REVIEW_LIMIT),
-			review_next_concept,
-			makeAdaptiveReviewGenFromKC(kc_multiply, REVIEW_MINIMUM_CORRECT, REVIEW_LIMIT),
-			review_next_concept,
-			makeAdaptiveReviewGenFromKC(kc_divide, REVIEW_MINIMUM_CORRECT, REVIEW_LIMIT),
-
-			review_completed,
-			...finish_questions
-		]
-	})
-};
-
-export { math1, math1review };
+export { math1 };

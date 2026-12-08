@@ -76,7 +76,7 @@ export default function StudySessionContainer(): ReactElement {
 	const state = useQuestionQueue(session ? session.questions : null, (question, option, firstTry) => {
 		const saving = postStudyAnswer(question, kind, option, firstTry).then((result) => {
 			if (result === null) setUnsaved((n) => n + 1);
-			else if (result.elementDone) setDoneMessage(`Good job! ${result.elementDone.title}: ${result.elementDone.label} is green.`);
+			else if (result.elementDone) setDoneMessage(`Good job! ${result.elementDone.title}: ${result.elementDone.label} is done.`);
 			return result;
 		});
 		pending.current.push(saving);
@@ -148,7 +148,7 @@ export default function StudySessionContainer(): ReactElement {
 	const intro = state.position === 0 && state.selected === null ? (
 		<p className='small text-muted'>
 			{ session.practiceAll
-				? 'You have already finished this level. Going through all of it again turns it green again.'
+				? 'You have already finished this level. Going through all of it again marks it done as of today.'
 				: session.done > 0
 					? `${session.done} of ${session.total} already done. Answer the rest correctly to finish the level.`
 					: `Answer all ${session.total} correctly to finish the level. Missed ones come back later in the session.` }

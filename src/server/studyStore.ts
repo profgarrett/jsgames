@@ -317,9 +317,11 @@ export const rebuild_study_marks = async (iduser?: number): Promise<{ students: 
 };
 
 /*
-	Move every dated study row of one user back `days` days: answers, marks,
-	reviews and per-item state. Used by an admin, on their own data only, to
-	see marks age without waiting.
+	Move every dated study row of one user back `days` days (forward when
+	`days` is negative): answers, marks, reviews and per-item state. Used by
+	an admin, on their own data only, to see marks age without waiting.
+	Callers moving forward check newest_study_activity first, so nothing
+	lands in the future.
 */
 export const shift_study_history = async (iduser: number, days: number): Promise<{ answers: number; marks: number; reviews: number; states: number }> => {
 	const affected = (result: any): number => Number(result?.affectedRows) || 0;
@@ -342,6 +344,19 @@ export const shift_study_history = async (iduser: number, days: number): Promise
 			WHERE iduser = ?`,
 		[days, days, days, iduser]);
 	return { answers: affected(answers), marks: affected(marks), reviews: affected(reviews), states: affected(states) };
+};
+
+// The newest stored datetime in one user's answers, marks and reviews, or null with none.
+export const newest_study_activity = async (iduser: number): Promise<string | null> => {
+	const rows = await run_mysql_query(
+		`SELECT ${AT('MAX(at)')} AS newest FROM (
+				SELECT MAX(answer_datetime) AS at FROM study_answers WHERE iduser = ?
+				UNION ALL SELECT MAX(completed_at) FROM study_marks WHERE iduser = ?
+				UNION ALL SELECT MAX(pass_started_at) FROM study_marks WHERE iduser = ?
+				UNION ALL SELECT MAX(created_at) FROM study_reviews WHERE iduser = ?
+			) newest_rows`,
+		[iduser, iduser, iduser, iduser]);
+	return Array.isArray(rows) && rows[0]?.newest ? String(rows[0].newest) : null;
 };
 
 /*

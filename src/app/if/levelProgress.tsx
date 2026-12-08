@@ -39,13 +39,9 @@ export interface iLevelProgress {
 	code: string;
 	title: string;
 	description: string;
-	review_available: boolean;
 
 	tutorial_highest_grade: null | number;
 	tutorial_incompleted_levels: IfLevelSchema[];
-
-	review_highest_grade: null | number;
-	review_incompleted_levels: IfLevelSchema[];
 }
 
 
@@ -110,13 +106,9 @@ export const get_levels = (
 			code: code,
 			title: matching[0].title,
 			description: matching[0].description,
-			review_available: IfLevels.filter( x => x.code === code+'review').length > 0,
 
 			tutorial_highest_grade: grade_for(grades, code),
 			tutorial_incompleted_levels: uncompleted_levels.filter( x => x.code === code ),
-
-			review_highest_grade: grade_for(grades, code+'review'),
-			review_incompleted_levels: uncompleted_levels.filter( x => x.code === code+'review' ),
 		};
 
 		return l;
@@ -130,18 +122,16 @@ type LevelProgressTableProps = {
 };
 
 /**
-	A table of tutorials with lesson/review grade glyphs.
+	A table of tutorials with lesson grade glyphs.
 */
 export function LevelProgressTable(props: LevelProgressTableProps): ReactElement {
 	let counter = 0;
 
 	const td_c: CSS.Properties = { textAlign: 'center', verticalAlign: 'middle', width: '6%' };
 	const td_l: CSS.Properties = { textAlign: 'left', verticalAlign: 'middle'};
-	const td_disabled = { ...td_c, color: 'lightgray'};
 
 	const header_tr = (<tr key={'LevelProgressTR'+counter++} >
 			<th key={'LevelProgressTH'+counter++} style={td_c}>Lesson</th>
-			<th key={'LevelProgressTH'+counter++} style={td_c}>Review</th>
 			<th key={'LevelProgressTH'+counter++} style={td_l}>Topic</th>
 			<th key={'LevelProgressTH'+counter++} style={td_l}>Description</th>
 		</tr>);
@@ -149,13 +139,8 @@ export function LevelProgressTable(props: LevelProgressTableProps): ReactElement
 	const trs = props.levels.map( level => {
 		const is_survey = is_survey_code(level.code);
 
-		const review_td = level.review_available
-			? <td key={'LevelProgressTD'+counter++} style={td_c}>{ glyph( level.review_highest_grade, is_survey ) }</td>
-			: <td key={'LevelProgressTD'+counter++} style={td_disabled}>NA</td>;
-
 		return (<tr key={'LevelProgressRow'+counter++}>
 				<td key={'LevelProgressTD'+counter++} style={td_c}>{ glyph( level.tutorial_highest_grade, is_survey ) }</td>
-				{ review_td }
 				<td key={'LevelProgressTD'+counter++} style={td_l}>
 					<Link to={'/ifgame/levels/'+level.code+'/'}>{ level.title }</Link>
 				</td>

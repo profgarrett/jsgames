@@ -20,26 +20,31 @@ export const formatShortDate = (day: string | null | undefined): string => {
 	return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 };
 
-// Dot colors for each mark. 'expired' is black like 'none': finished once, now to redo.
+// Icon colors for each mark (the shapes are in MarkIcon.tsx). Color only
+// backs up the shape: green done, amber review, red overdue, gray to do.
 export const MARK_COLORS: Record<Mark, string> = {
-	none: '#212529',
-	expired: '#212529',
+	none: '#adb5bd',
+	expired: '#6c757d',
 	green: '#198754',
-	light: '#8fd19e',
+	light: '#d97706',
 	red: '#dc3545',
 };
 
-// Short names, for the legend and screen readers.
+// Short names, for icon titles and screen readers. Never color names.
 export const MARK_NAMES: Record<Mark, string> = {
 	none: 'Not done',
-	green: 'Green',
-	light: 'Light green',
-	red: 'Red',
+	green: 'Done',
+	light: 'Review',
+	red: 'Review overdue',
 	expired: 'Redo',
 };
 
+// A not-done level with some of it answered (dashboard only).
+export const STARTED_NAME = 'Started';
+export const STARTED_COLOR = '#6c757d';
+
 /*
-	What a chapter element's cell says, in words, so color is never the only
+	What a chapter element's cell says, in words, so the icon is never the only
 	signal: "Not done", "12 of 20", "Done Nov 20", "Review", "Review overdue",
 	"Redo". `detail` is a second, quieter line.
 */
@@ -51,9 +56,9 @@ export const elementStatus = (e: IElementSummary): { text: string; detail: strin
 		case 'green':
 			return { text: `Done ${done}`, detail: next ? `Review from ${next}` : '' };
 		case 'light':
-			return { text: 'Review', detail: `Done ${done}${next ? ` · red on ${next}` : ''}` };
+			return { text: 'Review', detail: `Done ${done}${next ? ` · overdue ${next}` : ''}` };
 		case 'red':
-			return { text: 'Review overdue', detail: `Done ${done}${next ? ` · black on ${next}` : ''}` };
+			return { text: 'Review overdue', detail: `Done ${done}${next ? ` · redo from ${next}` : ''}` };
 		case 'expired':
 			return { text: progress ? `Redo: ${progress}` : 'Redo', detail: `Last done ${done}` };
 		default:

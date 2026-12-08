@@ -1,0 +1,121 @@
+# Halyard, Week 8: The Loan
+
+*Halyard* follows Jess Romano, the first data analyst at Halyard Outfitters, a kayak and bike rental company in Morgantown.
+
+**Goes with**: [dv46. Report](/pages/course_dv/dv46-report/index), [dv30. Visual perception](/pages/course_dv/dv30-visualperception/index), and [tb01. Tableau interface and data](/pages/course_dv/tb01-interface/index)
+
+**Files**:
+- [loan_deck_2023_chart.png](loan_deck_2023_chart.png), the chart from last year's loan presentation
+- [halyard_clean.xlsx](../jess06-summer/halyard_clean.xlsx), the cleaned data from week 6
+
+
+## Chapter 8: The Loan
+
+In 2023, Halyard gave up $2,735 in early-payment discounts, almost all of it to Riverside Paddle Supply. It paid twenty-four bills late, every one of them to Coastline POS or Peak Social Media, every single month. Three bills were still unpaid at year's end. One of them, from Summit Signs, turned out to be disputed. Nobody remembered why, and Donna spent an afternoon on the phone resolving it.
+
+By the first of March, Donna had a new rule taped to her monitor in red marker, right next to the loon: *RIVERSIDE + APPALACHIAN = PAY NOW. COASTLINE BY THE 10TH.*
+
+---
+
+The Cheat Ridge Credit Union occupied a brick building on the Westover side of the river, with a drive-through and a bowl of lollipops at every desk. Renee Adeyemi was the commercial loan officer. She had a reading lamp and a red pen, and in fifteen years she had approved a lot of small-business loans and declined more.
+
+Claire brought Jess to the meeting. Dale stayed home, which Claire said was a strategic decision.
+
+"I'll be honest with you both," Renee said. "Last year's application didn't go well." She slid a stapled printout across the desk. It was the deck Kyle had made. "Your business looked fine. But this didn't help you."
+
+She had circled one chart in red. A bar chart, two bars, 2021 and 2022. The title read **Halyard Outfitters: Explosive Growth!** The 2022 bar towered over the 2021 bar, almost three times as tall.
+
+Jess looked at the vertical axis. It didn't start at zero. It started at $550,000.
+
+"When I see a chart like this," Renee said, "I don't think *explosive growth*. I think *someone is trying to sell me something*. Then I wonder what else they're trying to sell me."
+
+She tapped the margin, where she had written *axis!!* with two underlines.
+
+"Here's what I need this year," she said. "One page. Tell me what you want, why the business can support it, and what could go wrong. Put the answer in the first sentence. I read four hundred of these a year. If I have to hunt for your point, I assume you don't have one."
+
+---
+
+Back at the office, Jess scanned Kyle's chart and stared at it.
+
+Her perception lesson had covered this almost exactly. The eye reads a bar's *length* as its value. That's why bar charts work so well, and it's also why a bar chart with a truncated axis is so dangerous. If the axis starts at $550,000, the 2021 bar isn't $602,321 long. It's $52,321 long, the part sticking up above the baseline. The 2022 bar shows only its part above $550,000 too. The real difference between the two years was modest. The difference between the two *bars* was enormous.
+
+Edward Tufte had a name for how badly a graphic exaggerates: the **lie factor**. It's the size of the effect shown in the graphic divided by the size of the effect in the data. A lie factor of 1 means the picture is honest. Tufte drew the line at about 1.05. Anything bigger than that, and the graphic is misleading.
+
+Jess worked it out on a sticky note: the percent change in the data, then the percent change in the bar lengths measured from the baseline, then one divided by the other. She looked at the result and stuck the note to Claire's monitor without comment.
+
+Then she noticed something worse. The chart's 2022 label still included Ray's $22,500 kayak. The chart wasn't just stretched. Even the number at the top of the bar was wrong.
+
+---
+
+For the new memo, she wanted to start over with the cleaned data, and she wanted to try Tableau.
+
+Claire had gotten the company a Tableau license the week before. Power BI had been the right tool for Donna's monthly report. It was a fixed, repeatable report that refreshed itself. But for exploring, and for building the polished charts a loan committee would look at, Jess wanted something faster to iterate in.
+
+She connected Tableau to `halyard_clean.xlsx`, dragged `rentals` onto the canvas, and then added `locations` and `gear` beside it. Tableau drew flexible lines between them, *noodles*, which it called relationships. Each table kept its own level of detail until a chart needed them together.
+
+The Data pane split her fields into two groups, and Jess remembered the two questions Tableau asks about every field. Is it a dimension or a measure? Is it discrete (blue) or continuous (green)? Most of the fields had landed where she expected. `location_name` was a blue dimension. `amount` was a green measure.
+
+But `customer_id` was sitting under Measures. So were `rental_id` and `gear_id`. Tableau saw numbers and assumed they were quantities to add up. She dragged `customer_id` onto a sheet out of curiosity and got `SUM(customer_id)`, a nine-digit total of ID numbers that meant absolutely nothing. It was the dv10 lesson in a new outfit. An ID is a label that happens to be written in digits. She converted all three to dimensions.
+
+She built the chart she wanted for the memo. Total revenue by year, 2021 through 2023, with the axis starting at zero. With an honest baseline the growth didn't look explosive. It looked steady, real, and believable, which for a loan committee was better. She replaced the default title with a sentence that stated the takeaway.
+
+---
+
+The memo took longer than the chart.
+
+Her report lesson had been blunt: a report is a concise argument for a specific conclusion from specific evidence. It is not a diary. So the memo opened with one sentence that said what Halyard wanted, how much, and why it could afford it. Then came a short paragraph on the data: where it came from and how she had cleaned it. Then the results, built around the chart. Then the hardest paragraph to write, the limitations.
+
+She made herself write it honestly. Revenue depended heavily on summer weather. Star City had dropped sharply in mid-2023, and she still didn't know why. Three years of data was not a long track record. And the business ran on new customers every year, which meant marketing mattered more than Dale liked to admit.
+
+"You're telling the bank what could go wrong?" Dale asked when he read the draft.
+
+"She asked for it," Jess said. "And she's going to find it anyway. Better that she finds it in our memo than on her own."
+
+Dale read it again. Then he signed the cover letter.
+
+Renee's reply came three days later. Jess read it out loud to Claire.
+
+*Much better. The committee meets in April. They'll want board-quality charts on location performance, and a clear case for where the seventh location goes and why. —R.A.*
+
+
+## Application Problem: The Loan
+
+This week you are Jess. You'll measure what was wrong with last year's chart, set up Tableau, and write the one-page memo for the credit union.
+
+**Time**: about 60–90 minutes.
+
+**Write down your answers** to every numbered task. The in-class quiz will ask for the specific numbers you find.
+
+### Part A: The lie factor
+
+1. Open [loan_deck_2023_chart.png](loan_deck_2023_chart.png). Using the values labeled on the bars and the axis minimum:
+   - **Effect in the data**: the percent change from 2021 to 2022, `(2022 − 2021) / 2021`. Round to one decimal place.
+   - **Effect shown in the graphic**: the percent change in bar *length* measured from the axis baseline, `((2022 − axis min) − (2021 − axis min)) / (2021 − axis min)`. Round to one decimal place.
+   - **Lie factor**: graphic effect divided by data effect. Round to one decimal place. Is the chart misleading by Tufte's standard?
+
+2. Name two other perception problems from [dv30](/pages/course_dv/dv30-visualperception/index) that could make a chart mislead a reader, even with honest numbers.
+
+### Part B: Tableau
+
+3. **Connect.** Install Tableau Desktop or Tableau Public (see [tb01](/pages/course_dv/tb01-interface/index)). Connect to [halyard_clean.xlsx](../jess06-summer/halyard_clean.xlsx). Drag `rentals` onto the canvas, then add `locations` (related on `location_id`) and `gear` (related on `gear_id`).
+
+4. **Dimensions and measures.** Before changing anything, look at the Data pane. Under which heading does Tableau list `customer_id`? What does it show if you drag `customer_id` onto Rows? Convert `rental_id`, `customer_id`, and `gear_id` to dimensions.
+
+5. **First views.**
+   - Put `location_name` on Rows and `SUM(amount)` on Columns. Add `rental_date` to Filters and keep only 2023. What was Westover's 2023 revenue? Round to the nearest dollar.
+   - How many rental rows are there in 2023? Use the `rentals (Count)` field that Tableau creates for each table.
+   - How many distinct gear types are in the `gear` table?
+
+6. **The honest chart.** Build a bar chart of total revenue by `YEAR(rental_date)` for 2021–2023. Make sure the axis starts at zero, and give it a title that states the takeaway as a sentence. Export it as an image.
+
+### Deliverable: a one-page memo to the credit union
+
+Write a one-page memo to Renee Adeyemi following the structure in [dv46](/pages/course_dv/dv46-report/index), condensed to fit:
+
+1. **Title and introduction**: a thesis sentence stating what Halyard wants and why it can support it.
+2. **Data**: where the data came from and how it was cleaned (two or three sentences).
+3. **Results**: your honest chart from task 6, with a takeaway title, plus one or two supporting numbers.
+4. **Limitations**: at least two real risks.
+5. **Conclusion**: one or two sentences.
+
+You may assume Halyard is asking for $180,000 to open a seventh location. Single-spaced, 12-point font, one page including the chart.

@@ -88,4 +88,4 @@ Course Introduction & RPS Exercise
 
 ### Week 14 - November 16, 2026
 
-TBD
+[Exam 3 Review](exams/exam3)

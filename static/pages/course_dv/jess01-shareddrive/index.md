@@ -1,0 +1,118 @@
+# Halyard, Week 1: The Shared Drive
+
+*Halyard* is a running story about Jess Romano, the first data analyst at a kayak and bike rental company in Morgantown. Each week's chapter goes with that week's lessons and ends with an application problem. You do the work Jess is about to do, and next week's chapter picks up with what she found.
+
+**Goes with**: [dv00. File management](/pages/course_dv/dv00-files/index) and [dv01. EDA process](/pages/course_dv/dv01-eda/index)
+
+**Files**:
+- [halyard_shared_drive.zip](halyard_shared_drive.zip)
+
+
+## Chapter 1: The Shared Drive
+
+Halyard Outfitters kept its office above the Wharf shop, up a flight of stairs that smelled like neoprene and coffee. On the morning of Monday, January 8, 2024, Jess Romano climbed them with a new laptop bag and a degree from WVU that still felt like it belonged to someone else.
+
+Claire Kessler met her at the top. Claire was the Director of Operations, the owner's daughter, and the person who had argued for six months that a company with six locations and more than three hundred boats and bikes should have at least one person whose job was to look at the numbers.
+
+"You made it," Claire said. "Coffee's on the left. Don't drink Donna's creamer. Dad wants to see you at ten."
+
+Dale Kessler had started Halyard in 2009 with a trailer of eight kayaks parked at the Wharf District boat ramp. Fifteen years later there were six rental shops strung along the Monongahela River and Cheat Lake: the Wharf, Star City, Westover, Point Marion across the Pennsylvania line, Cheat Lake, and a small canoe outpost at Opekiska. Dale had a sunburned neck in January and a handshake like a mooring line.
+
+"So you're the analyst," he said. He said *analyst* the way some people say *consultant*. "I'll be honest with you. We did fine for fifteen years without one."
+
+"Yes, sir."
+
+"But Claire thinks we need one, and Claire's usually right, so." He leaned back. "Here's what I need. I want to open a seventh location before Memorial Day. The credit union wants to see that the business is healthy before they lend us the money. Every shop is up except Star City, and Brett is always complaining about something. I need you to show the bank what I already know."
+
+Jess wrote *show the bank* in her notebook, then underlined *what I already know* and put a small question mark next to it.
+
+---
+
+Her first login was to the shared drive.
+
+Donna Fike, the bookkeeper, walked her through it. Donna had been with Halyard since 2011, kept a ceramic loon on her monitor, and ran the company's finances out of a single Excel workbook she referred to as "the master."
+
+"Everything's in there," Donna said. "Rentals by month, by shop. Dale pulls numbers from it for the bank."
+
+Jess opened the folder.
+
+`Rentals 2023 FINAL.xlsx`. `Rentals 2023 FINAL v2.xlsx`. `Copy of Rentals 2023 FINAL v2 (1).xlsx`. `rentals_2023_final_REAL.xlsx`. A folder called `New folder` that held a file called `rentals backup.xlsx`. A kayak inventory from 2019. A text file titled `staff picnic menu`.
+
+"Which one is the real one?" Jess asked.
+
+"REAL, I'd think," Donna said. "Probably. Kyle made some of those. Dale's nephew. He helped out last spring."
+
+*Probably* was not a word Jess wanted anywhere near a loan application.
+
+She remembered the first rule from her data analysis course: before you analyze anything, figure out where it came from and how it was made. Data provenance. A number without a history is just a rumor with a decimal point.
+
+So she started where nobody else in the building would have started. She made a new folder for the project. Inside it she made three more: one for the original files exactly as she found them, one for working copies, and one for anything she was sure she would never need but was too nervous to delete. She copied the shared drive into the first folder and promised herself she would never edit anything in it.
+
+Then she opened each spreadsheet and looked at it. Not the totals. The rows. How many there were. Which months they covered. Whether two files that looked identical actually were. She typed what she found into a plain text file called `notes_files.txt`, because Claire had told her on day one that anything not written down at Halyard eventually became an argument.
+
+The files were not all the same. Some stopped before the end of the year. Some matched another file row for row, just under a different name. One covered more months than any of the others. Its name was terrible, but the file itself was the best one there.
+
+She made a working copy and gave it a name she could understand in six months: what it was, what years it covered, and a version number.
+
+---
+
+The data was simple. Each row was one shop in one month: a location, a year, a month, the number of rentals, and the revenue. Two years, 2022 and 2023, six shops.
+
+Jess skimmed it the way her EDA professor had insisted: look at the values before you trust them. Some rows had zero rentals and zero revenue. She found them in clusters, all in winter, all at the water-only shops. She wrote it down: *zeros = closed for season? or missing? ask Donna.* A zero and a blank are different things, and the computer would treat them differently even if a person wouldn't.
+
+Then she did what Dale had done a hundred times. She built a PivotTable with locations down the side and years across the top, and she compared 2023 to 2022.
+
+It was a reasonable-looking table. It told a story close to Dale's. Most shops were up. One wasn't. The company total was higher than the year before. If she had stopped there she could have pasted it into an email by lunch and gone home feeling useful.
+
+But a table of totals is a summary, and a summary is a decision about what to throw away. Every number in that PivotTable was twelve months mashed together. If something had happened in June, or in one weekend in August, the table had averaged it into silence.
+
+Her professor had shown her class four datasets once. All four had the same mean and the same variance and the same correlation, and they looked completely different the moment you plotted them. *Anscombe's quartet*, he had called it. *Never trust a summary you haven't looked at.*
+
+Jess selected the data, inserted a line chart, and put month on the horizontal axis with one line for each shop. Twenty-four months. Six lines.
+
+She looked at it for a long time.
+
+Then she got up, refilled her coffee, avoided Donna's creamer, sat back down, and looked at it some more.
+
+"Claire," she said finally, "do you have a minute? I think I need to ask Dale some questions."
+
+
+## Application Problem: The Shared Drive
+
+This week you are Jess. Your job is to find the trustworthy file, organize the project, and look at the data two ways: as a summary table and as a chart.
+
+**Time**: about 60–90 minutes.
+
+**Write down your answers** to every numbered task as you go. The in-class quiz will ask for the specific numbers and findings you get from these files.
+
+### Tasks
+
+1. **Organize the project.** Download [halyard_shared_drive.zip](halyard_shared_drive.zip) and unzip it. Create a project folder named `halyard` with three subfolders: `raw`, `working`, and `archive`. Move the unzipped files into `raw` and do not edit anything there. (See [dv00](/pages/course_dv/dv00-files/index) if you need a refresher on zip files and folders.)
+
+2. **Find the complete file.** Open each of the five spreadsheets. For each one, record the number of data rows (not counting the header) and the last year and month it covers. Which file is complete? How many data rows does it have? Which files are exact copies of another file?
+
+3. **Make a working copy.** Copy the complete file into `working` and rename it using a descriptive name with no spaces and a version number, as described in dv00. Example: `halyard_monthly_revenue_2022-2023_v1.xlsx`.
+
+4. **Examine the data (EDA step 1).** In your working copy:
+   - What is the unit of observation? (What does one row represent?)
+   - How many rows have `Rentals` equal to 0? Which locations and months are they? Do you think these are missing values or real zeros? Why?
+
+5. **Summarize it.** Build a PivotTable with `Location` as rows, `Year` as columns, and the sum of `Revenue` as values.
+   - What is total 2023 revenue? Round to the nearest dollar.
+   - Add a column that calculates each location's percent change from 2022 to 2023: `(2023 − 2022) / 2022`. Which location grew the most? Which declined? Record each location's percent change to one decimal place.
+
+6. **Visualize it.** Create a line chart of monthly revenue with all 24 months on the horizontal axis and one line per location. (Hint: add a helper column such as `=DATE(Year, Month, 1)` and use it as the axis, or build a PivotTable with Year and Month as rows and Location as columns.)
+   - Which location and month had the single highest revenue in the file?
+   - Which location's revenue drops sharply starting in the middle of 2023?
+   - Which location has a one-month spike in 2022 that does not repeat in 2023?
+
+### Deliverable: an email to Claire
+
+Write a short email to Claire (150 words or fewer) and paste in a screenshot of your line chart. Include:
+
+- which file you used and why you trust it,
+- what the PivotTable suggests,
+- what the line chart shows that the PivotTable hides, and
+- two questions you would ask Dale or the location managers before telling the bank anything.
+
+Save the email as a Word document or PDF in your `working` folder. Bring your answers to class for the quiz.

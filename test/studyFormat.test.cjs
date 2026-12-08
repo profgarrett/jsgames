@@ -23,9 +23,9 @@ describe('study formatting', () => {
 		assert.deepStrictEqual(elementStatus(el({ mark: 'green', done: 20, completedDay: '2026-11-20', nextChange: { day: '2026-11-27', mark: 'light' } })),
 			{ text: 'Done Nov 20', detail: 'Review from Nov 27' });
 		assert.deepStrictEqual(elementStatus(el({ mark: 'light', done: 20, completedDay: '2026-11-10', nextChange: { day: '2026-11-24', mark: 'red' } })),
-			{ text: 'Review', detail: 'Done Nov 10 · red on Nov 24' });
+			{ text: 'Review', detail: 'Done Nov 10 · overdue Nov 24' });
 		assert.deepStrictEqual(elementStatus(el({ mark: 'red', done: 20, completedDay: '2026-11-03', nextChange: { day: '2026-11-24', mark: 'expired' } })),
-			{ text: 'Review overdue', detail: 'Done Nov 3 · black on Nov 24' });
+			{ text: 'Review overdue', detail: 'Done Nov 3 · redo from Nov 24' });
 		assert.deepStrictEqual(elementStatus(el({ mark: 'expired', completedDay: '2026-10-01' })), { text: 'Redo', detail: 'Last done Oct 1' });
 		assert.deepStrictEqual(elementStatus(el({ mark: 'expired', done: 5, completedDay: '2026-10-01' })), { text: 'Redo: 5 of 20', detail: 'Last done Oct 1' });
 		assert.strictEqual(levelFirstTryText(el({ answered: 20, firstTryCorrect: 17 })), '85% first try');

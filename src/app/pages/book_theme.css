@@ -892,3 +892,50 @@ a.book-button {
 		transition: none;
 	}
 }
+
+/* Comic panels (the Halyard story in course_dv). Each panel is its own image in a
+   page's comic/ folder, and the panels sit together in one paragraph. They flow
+   three across in the reading column, two across on tablets, and one across on
+   phones, so the lettering stays readable. Captions are hidden (the alt text is
+   still read aloud, and the page carries a full transcript), so comic panels don't
+   take figure numbers. */
+body.book-theme-body .book-main p:has(> .markdown-figure img[src*="/comic/"]) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 1.75rem 0;
+}
+
+body.book-theme-body .book-main .markdown-figure:has(img[src*="/comic/"]),
+body.book-theme-body .book-main .markdown-figure:has(img[src*="/comic/"]):hover,
+body.book-theme-body .book-main .markdown-figure:has(img[src*="/comic/"]):focus-within {
+	flex: 0 0 calc((100% - 20px) / 3);
+	max-width: none;
+	margin: 0;
+}
+
+body.book-theme-body .book-main .markdown-figure:has(img[src*="/comic/"]) .markdown-image-trigger,
+body.book-theme-body .book-main .markdown-figure:has(img[src*="/comic/"]) img {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+
+body.book-theme-body .book-main .markdown-figure:has(img[src*="/comic/"]) .markdown-figure-caption {
+	display: none;
+}
+
+@media (max-width: 900px) {
+	body.book-theme-body .book-main .markdown-figure:has(img[src*="/comic/"]) {
+		flex-basis: calc((100% - 10px) / 2);
+	}
+}
+
+@media (max-width: 560px) {
+	body.book-theme-body .book-main .markdown-figure:has(img[src*="/comic/"]) {
+		flex-basis: 100%;
+	}
+}
