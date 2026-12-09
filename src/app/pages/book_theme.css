@@ -174,8 +174,14 @@ body.book-theme-body .breadcrumb a {
 .book-main { grid-area: main; }
 .book-rail { grid-area: rail; }
 
-/* Both side panels stay in view while the reading scrolls. */
-.book-contents,
+/* The book contents is part of the page and scrolls with it; its tinted
+   column runs the full height of the reading. */
+.book-contents {
+	box-sizing: border-box;
+	align-self: stretch;
+}
+
+/* The section list ("In this chapter") stays in view while the reading scrolls. */
 .book-rail {
 	position: sticky;
 	top: 0;

@@ -75,21 +75,15 @@ Each week covers Python and Machine Learning concepts.  Most modules have a deli
 
 ### Week 10 - October 19, 2026 
 
-*DataCamp: Unsupervised learning in Python*
-
 - [ml11](ml11-kmeans/index): K-Means Clustering
 
 ### Week 11 - October 26, 2026 
-
-*Datacamp: Intermediate Python* 
 
 - [ml12](ml12-pca/index): PCA and dimensionality reduction
 - [py09](py09-control-flow/index): Control flow
 - [py10](py10-functions/index): Functions
 
 ### Week 12 - November 2, 2026 
-
-*Datacamp: NLP in Python*
 
 [Exam 3](exams/exam3)
 
@@ -116,10 +110,6 @@ Each week covers Python and Machine Learning concepts.  Most modules have a deli
 ### Week 16 - November 30, 2026 
 
 Project week - No new material
-
-*Project*
-
-*Exam 4*
 
 ### Week 17 - December 7, 2026 
 
