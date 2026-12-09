@@ -5,15 +5,18 @@
 	Every course has a hub page (course_dv/index, course_ais/index, ...) that
 	lists its lessons as bulleted links grouped under "## Module ..." and
 	"### Week ..." headings. The reading view treats that hub as the book's
-	table of contents: the left-hand panel lists every chapter, the chapter
-	opener names the module a page belongs to, and the foot of each page
-	links to the previous and next chapters.
+	table of contents: the book page and the left-hand panel list every
+	chapter by module and week, the chapter opener names the week a page
+	belongs to, and the foot of each page links to the previous and next
+	chapters.
 
 	Everything here is pure and synchronous so it can be unit tested; the
 	fetching and caching live in useBookHub.ts.
 */
 
 import { resolvePageLinkSlug } from './PageModuleLinks';
+import { parseWeekDate } from '../../shared/courseContent';
+import { addDays } from '../../shared/studySchedule';
 
 export interface IBookChapter {
 	slug: string;
@@ -29,12 +32,27 @@ export interface IBookChapter {
 	group: string;
 }
 
+export interface IBookWeek {
+	// "Week 3": the "### " heading without its date, the same text as each
+	// chapter's `group`. '' for chapters listed before the module's first week heading.
+	label: string;
+	// "2027-01-25" from "### Week 3 - January 25, 2027"; null when the heading has no date.
+	date: string | null;
+	// Italic lines under the heading, as written:
+	// "*Monday, January 18 - Martin Luther King, Jr. Day (University Closed)*".
+	notes: string[];
+	chapters: IBookChapter[];
+}
+
 export interface IBookSection {
 	// "Module 1" from "## Module 1: Data Visualization"; '' when the heading has no colon.
 	kicker: string;
 	// "Data Visualization"; the whole heading when it has no colon.
 	name: string;
+	// Every chapter in the module, in reading order.
 	chapters: IBookChapter[];
+	// The same chapters by week. Weeks with no chapters and no notes are left out.
+	weeks: IBookWeek[];
 }
 
 export interface IBookHub {
@@ -47,6 +65,7 @@ export interface IBookHub {
 export interface IChapterContext {
 	sectionIndex: number;
 	section: IBookSection;
+	chapter: IBookChapter;
 	previous: IBookChapter | null;
 	next: IBookChapter | null;
 }
@@ -59,6 +78,9 @@ export interface IChapterCode {
 }
 
 const LINK_RE = /(!?)\[([^\]]*)\]\(([^)\s]+)\)/g;
+// A whole line in single asterisks or underscores (not bold): a week's note.
+const NOTE_RE = /^\s*(?:\*([^*\s](?:[^*]*[^*\s])?)\*|_([^_\s](?:[^_]*[^_\s])?)_)\s*$/;
+const WEEK_NUMBER_RE = /^week\s+(\d+)$/i;
 const LIST_ITEM_RE = /^\s*(?:[-*+]|\d+[.)])\s+/;
 const FENCE_RE = /^\s*(```|~~~)/;
 const HEADING_RE = /^(#{1,6})\s+(.+?)\s*#*\s*$/;
@@ -115,8 +137,8 @@ const makeSection = (heading: string): IBookSection => {
 	const text = plainText(heading);
 	const match = text.match(/^(.+?):\s*(.+)$/);
 	return match
-		? { kicker: match[1].trim(), name: match[2].trim(), chapters: [] }
-		: { kicker: '', name: text, chapters: [] };
+		? { kicker: match[1].trim(), name: match[2].trim(), chapters: [], weeks: [] }
+		: { kicker: '', name: text, chapters: [], weeks: [] };
 };
 
 const chapterTitle = (linkText: string, rest: string): string => {
@@ -136,16 +158,37 @@ const chapterTitle = (linkText: string, rest: string): string => {
 	pages in other courses (such as the shared Okta page) are skipped, as are
 	repeats. HTML comments and fenced code are ignored. A "## " heading with
 	no chapter links under it (e.g. "Further Resources") is dropped.
+
+	Each module also lists its chapters by "### " week heading, with the
+	heading's date and any italic lines under it (holidays, breaks). A week
+	with neither chapters nor notes is dropped.
 */
 export const parseBookHub = (markdown: string, rootSlug: string, pathPrefix: string): IBookHub => {
 	const hub: IBookHub = { rootSlug, title: '', sections: [] };
 	if (!markdown) return hub;
 
 	const seen = new Set<string>();
+	const sections: IBookSection[] = [];
 	let sectionHeading = '';
 	let section: IBookSection | null = null;
-	let group = '';
+	let week: IBookWeek | null = null;
 	let inFence = false;
+
+	const currentSection = (): IBookSection => {
+		if (!section) {
+			section = makeSection(sectionHeading);
+			sections.push(section);
+		}
+		return section;
+	};
+
+	const currentWeek = (): IBookWeek => {
+		if (!week) {
+			week = { label: '', date: null, notes: [], chapters: [] };
+			currentSection().weeks.push(week);
+		}
+		return week;
+	};
 
 	for (const line of stripHtmlComments(markdown).split(/\r?\n/)) {
 		if (FENCE_RE.test(line)) {
@@ -162,14 +205,20 @@ export const parseBookHub = (markdown: string, rootSlug: string, pathPrefix: str
 			} else if (level === 2) {
 				sectionHeading = heading[2];
 				section = null;
-				group = '';
+				week = null;
 			} else {
-				group = shortenGroup(heading[2]);
+				week = { label: shortenGroup(heading[2]), date: parseWeekDate(plainText(heading[2])), notes: [], chapters: [] };
+				currentSection().weeks.push(week);
 			}
 			continue;
 		}
 
-		if (!pathPrefix || !LIST_ITEM_RE.test(line)) continue;
+		if (!LIST_ITEM_RE.test(line)) {
+			const note = line.match(NOTE_RE);
+			if (note && week) week.notes.push(plainText(note[1] ?? note[2] ?? ''));
+			continue;
+		}
+		if (!pathPrefix) continue;
 
 		LINK_RE.lastIndex = 0;
 		for (let match = LINK_RE.exec(line); match !== null; match = LINK_RE.exec(line)) {
@@ -184,22 +233,44 @@ export const parseBookHub = (markdown: string, rootSlug: string, pathPrefix: str
 			if (seen.has(key)) continue;
 			seen.add(key);
 
-			if (!section) {
-				section = makeSection(sectionHeading);
-				hub.sections.push(section);
-			}
-
 			const rest = line.slice(match.index + whole.length).split(/\[[^\]]*\]\(/)[0];
-			section.chapters.push({
+			const owner = currentWeek();
+			const chapter: IBookChapter = {
 				slug,
 				code: getChapterCode(slug)?.code ?? null,
 				title: chapterTitle(text, rest),
-				group,
-			});
+				group: owner.label,
+			};
+			currentSection().chapters.push(chapter);
+			owner.chapters.push(chapter);
 		}
 	}
 
+	hub.sections = sections
+		.filter((s) => s.chapters.length > 0)
+		.map((s) => ({ ...s, weeks: s.weeks.filter((w) => w.chapters.length > 0 || w.notes.length > 0) }));
+
 	return hub;
+};
+
+// "Week 3" -> "3". Null for any other heading ("Review week", "August 17, 2026", '').
+export const weekNumber = (label: string): string | null => (label ?? '').trim().match(WEEK_NUMBER_RE)?.[1] ?? null;
+
+/*
+	The week `today` ("2027-01-27") falls in: the last dated week that starts
+	on or before that day, as long as the day is within seven days of its
+	start. Returns that week's start date, which the views compare against
+	each IBookWeek's `date`. Null before the first week, after the last, in
+	a gap between weeks, or when no week heading has a date.
+*/
+export const currentWeekDate = (hub: IBookHub | null, today: string): string | null => {
+	let found: string | null = null;
+	for (const section of hub?.sections ?? []) {
+		for (const week of section.weeks) {
+			if (week.date && week.date <= today && today < addDays(week.date, 7)) found = week.date;
+		}
+	}
+	return found;
 };
 
 /*
@@ -229,6 +300,7 @@ export const findChapterContext = (hub: IBookHub | null, slug: string): IChapter
 	return {
 		sectionIndex,
 		section: hub.sections[sectionIndex],
+		chapter: flat[found],
 		previous: found > 0 ? flat[found - 1] : null,
 		next: found < flat.length - 1 ? flat[found + 1] : null,
 	};

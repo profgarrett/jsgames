@@ -533,7 +533,75 @@ a.bookhome-review:focus-visible {
 	list-style: none;
 }
 
-.bookhome-cols,
+/* One week of a module: the week number and start date in a gutter, its
+   chapters beside them. Weeks are divided by a rule; chapters are not. */
+.bookhome-week {
+	display: grid;
+	grid-template-columns: 88px minmax(0, 1fr);
+	gap: 0 20px;
+	padding: 16px 0;
+	border-top: 1px solid var(--book-rule);
+}
+
+/* This week, by the dates on the hub's week headings. */
+.bookhome-week.is-current {
+	margin: 0 -16px;
+	padding: 16px;
+	border: 1px solid var(--book-rule);
+	border-radius: 6px;
+	background: var(--book-sheet);
+	box-shadow: 0 1px 3px rgba(60, 40, 10, 0.06);
+}
+
+.bookhome-week.is-current + .bookhome-week {
+	border-top-color: transparent;
+}
+
+.bookhome-week-label {
+	margin: 0;
+	font-family: var(--book-sans);
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--book-accent);
+}
+
+.bookhome-week-kicker {
+	display: block;
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--book-muted);
+}
+
+.bookhome-week-number {
+	display: block;
+	margin-top: 2px;
+	font-family: var(--book-serif);
+	font-size: 2.75rem;
+	font-weight: 600;
+	line-height: 1;
+	color: var(--book-accent);
+}
+
+.bookhome-week.is-upcoming .bookhome-week-number {
+	color: var(--book-muted);
+}
+
+.bookhome-week-date {
+	margin-top: 6px;
+	font-size: 0.84rem;
+	color: var(--book-caption);
+}
+
+.bookhome-week-note {
+	margin: 0 10px 6px;
+	font-size: 0.875rem;
+	font-style: italic;
+	color: var(--book-muted);
+}
+
 .bookhome-row {
 	display: grid;
 	grid-template-columns: 64px minmax(0, 1fr) 90px 190px;
@@ -543,26 +611,11 @@ a.bookhome-review:focus-visible {
 	padding: 8px 10px;
 }
 
-.bookhome-cols {
-	padding-top: 0;
-	padding-bottom: 6px;
-	border-bottom: 1px solid var(--book-rule);
-	font-size: 0.75rem;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: var(--book-muted);
-}
-
-.bookhome-row {
-	border-bottom: 1px solid #E6DFD2;
-}
-
 .bookhome-row:hover {
 	background: var(--book-tint);
 }
 
 /* Visitors: reading time and progress share one "Sign in to track" cell. */
-.bookhome-list.is-visitor .bookhome-cols,
 .bookhome-list.is-visitor .bookhome-row {
 	grid-template-columns: 64px minmax(0, 1fr) 296px;
 	grid-template-areas: "code chapter status";
@@ -672,8 +725,39 @@ body.book-theme-body .bookhome-practice {
 		font-size: 2.2rem;
 	}
 
-	.bookhome-cols {
-		display: none;
+	/* The week gutter becomes one line ("WEEK 3  Jan 25") above its chapters. */
+	.bookhome-week {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 6px;
+	}
+
+	.bookhome-week.is-current {
+		margin: 0 -8px;
+		padding: 14px 8px;
+	}
+
+	.bookhome-week-gutter {
+		display: flex;
+		align-items: baseline;
+		gap: 12px;
+		padding: 0 10px;
+	}
+
+	.bookhome-week-kicker,
+	.bookhome-week-number {
+		display: inline;
+	}
+
+	.bookhome-week-kicker {
+		font-size: 0.75rem;
+	}
+
+	.bookhome-week-number {
+		font-size: 1.4rem;
+	}
+
+	.bookhome-week-date {
+		margin-top: 0;
 	}
 
 	.bookhome-row,
@@ -849,8 +933,11 @@ body.book-theme-body .book-main a.study-item {
 
 /** Status icons in the book contents panel *************************/
 
+/* A fixed width whether it holds an icon or a dash, so the codes and titles
+   after it line up. */
 .book-contents-status {
-	flex: 0 0 1.15em;
+	flex: 0 0 1rem;
+	min-width: 0;
 	padding-top: 0.15em;
 	font-size: 0.8rem;
 	text-align: center;

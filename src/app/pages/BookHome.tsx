@@ -7,7 +7,7 @@ import rehypeSanitize from 'rehype-sanitize';
 import iPage from './iPage';
 import BookCover from './BookCover';
 import PagePractice from './PagePractice';
-import { parseBookHub, extractTitle } from './PageBookHub';
+import { IBookChapter, parseBookHub, extractTitle, currentWeekDate, weekNumber } from './PageBookHub';
 import { prepareMarkdownForSlug } from './PagePrepareMarkdown';
 import { extractQuizQuestions, removeQuizSection } from './PageQuiz';
 import { IModuleLink } from './PageModuleLinks';
@@ -17,7 +17,8 @@ import {
 } from './bookStatus';
 import { useStudyDashboard, isSignedIn } from './useStudyData';
 import { ChapterStatusIcon, LockIcon, SignInIcon } from './StatusBits';
-import { chapterFromSlug, reviewUrl } from '../study/studyFormat';
+import { chapterFromSlug, formatShortDate, reviewUrl } from '../study/studyFormat';
+import { studyDay } from '../../shared/studySchedule';
 import { tutorialsForChapter } from '../../shared/chapterTutorials';
 import { IChapterSummary } from '../../shared/studyPlan';
 import './book_theme.css';
@@ -26,8 +27,13 @@ import './book_home.css';
 /*
 	A book's front page: what /pages/course_xxx/index shows (see
 	PageViewContainer.tsx). Built from the course hub page -- its title,
-	byline and description, and its "## Module" headings and chapter links
-	(parseBookHub in PageBookHub.ts).
+	byline and description, and its "## Module" and "### Week" headings and
+	chapter links (parseBookHub in PageBookHub.ts).
+
+	  - Each module lists its chapters by week. A gutter on the left names the
+	    week and its start date; this week (by the heading dates) sits on a
+	    white panel. Italic lines under a week heading (holidays, breaks) show
+	    above its chapters.
 
 	  - Everyone sees the cover, the description and the contents. Every
 	    chapter opens and reads without an account.
@@ -39,8 +45,8 @@ import './book_home.css';
 	  - Visitors see "? Sign in to track" in place of reading time and
 	    status, and the Review and Flashcards buttons lead to the login page.
 
-	The hub's full week-by-week schedule (dates, DataCamp assignments, exam
-	reviews, extra readings) folds away at the foot of the page.
+	The hub's full schedule as written (extra readings, further resources)
+	folds away at the foot of the page.
 */
 
 interface IBookHomeProps {
@@ -150,6 +156,53 @@ export default function BookHome({ page }: IBookHomeProps): ReactElement {
 		</a>
 	);
 
+	const thisWeek = currentWeekDate(hub, studyDay());
+
+	const renderChapter = (chapter: IBookChapter): ReactElement => {
+		const folder = chapterFromSlug(chapter.slug)?.folder ?? '';
+		const summary = byFolder.get(folder);
+		const status = combinedStatus(summary);
+		const tutorials = tutorialsForChapter(course, folder).length;
+		const tags = [
+			summary && summary.definitions.total > 0 ? `${summary.definitions.total} terms` : '',
+			summary && summary.questions.total > 0 ? `${summary.questions.total} problems` : '',
+			tutorials > 0 ? `${tutorials} Excel tutorial${tutorials === 1 ? '' : 's'}` : '',
+		].filter(Boolean).join(' · ');
+		const to = `/pages/${chapter.slug}`;
+
+		return (
+			<li key={chapter.slug} className='bookhome-row'>
+				<span className='bookhome-code'>{ chapter.code ?? '' }</span>
+				<span className='bookhome-chapter'>
+					<Link to={to}>{ chapter.title }</Link>
+					{ tags ? <span className='bookhome-tags'>{ tags }</span> : null }
+				</span>
+				{ signedIn ? (
+					<>
+						<span className='bookhome-reading' title='Time you have spent reading this chapter'>
+							{ summary ? formatReadingTime(summary.readingMinutes) : '' }
+						</span>
+						<span className='bookhome-status'>
+							{ !summary ? null : status.hasContent ? (
+								<Link to={to} aria-label={`${chapter.title}: ${status.label}`}>
+									<ChapterStatusIcon status={status} />{ status.label }
+								</Link>
+							) : (
+								<span className='bookhome-none' title='No definitions or problems in this chapter'>&ndash;</span>
+							) }
+						</span>
+					</>
+				) : (
+					<span className='bookhome-status'>
+						<a className='is-signin' href={loginUrl(here)} aria-label={`Sign in to track ${chapter.title}`}>
+							<SignInIcon />Sign in to track
+						</a>
+					</span>
+				) }
+			</li>
+		);
+	};
+
 	return (
 		<div className='bookhome'>
 			<section className='bookhome-band'>
@@ -187,58 +240,38 @@ export default function BookHome({ page }: IBookHomeProps): ReactElement {
 					<section key={sectionIndex} className='bookhome-module'>
 						{ section.kicker ? <div className='bookhome-module-kicker'>{ section.kicker }</div> : null }
 						<h3>{ section.name || 'Chapters' }</h3>
-						<ul className={`bookhome-list${signedIn ? '' : ' is-visitor'}`}>
-							<li className='bookhome-cols' aria-hidden='true'>
-								<span className='bookhome-code'>Code</span>
-								<span className='bookhome-chapter'>Chapter</span>
-								{ signedIn ? <span className='bookhome-reading'>Reading</span> : null }
-								<span className='bookhome-status'>{ signedIn ? 'Your progress' : 'Progress' }</span>
-							</li>
-							{ section.chapters.map((chapter) => {
-								const folder = chapterFromSlug(chapter.slug)?.folder ?? '';
-								const summary = byFolder.get(folder);
-								const status = combinedStatus(summary);
-								const tutorials = tutorialsForChapter(course, folder).length;
-								const tags = [
-									summary && summary.definitions.total > 0 ? `${summary.definitions.total} terms` : '',
-									summary && summary.questions.total > 0 ? `${summary.questions.total} problems` : '',
-									tutorials > 0 ? `${tutorials} Excel tutorial${tutorials === 1 ? '' : 's'}` : '',
-								].filter(Boolean).join(' · ');
-								const to = `/pages/${chapter.slug}`;
+						{ section.weeks.map((week, weekIndex) => {
+							const number = weekNumber(week.label);
+							const isCurrent = week.date !== null && week.date === thisWeek;
+							const isUpcoming = week.date !== null && thisWeek !== null && week.date > thisWeek;
 
-								return (
-									<li key={chapter.slug} className='bookhome-row'>
-										<span className='bookhome-code'>{ chapter.code ?? '' }</span>
-										<span className='bookhome-chapter'>
-											<Link to={to}>{ chapter.title }</Link>
-											{ tags ? <span className='bookhome-tags'>{ tags }</span> : null }
-										</span>
-										{ signedIn ? (
-											<>
-												<span className='bookhome-reading' title='Time you have spent reading this chapter'>
-													{ summary ? formatReadingTime(summary.readingMinutes) : '' }
-												</span>
-												<span className='bookhome-status'>
-													{ !summary ? null : status.hasContent ? (
-														<Link to={to} aria-label={`${chapter.title}: ${status.label}`}>
-															<ChapterStatusIcon status={status} />{ status.label }
-														</Link>
-													) : (
-														<span className='bookhome-none' title='No definitions or problems in this chapter'>&ndash;</span>
-													) }
-												</span>
-											</>
-										) : (
-											<span className='bookhome-status'>
-												<a className='is-signin' href={loginUrl(here)} aria-label={`Sign in to track ${chapter.title}`}>
-													<SignInIcon />Sign in to track
-												</a>
-											</span>
-										) }
-									</li>
-								);
-							}) }
-						</ul>
+							return (
+								<div
+									key={weekIndex}
+									className={`bookhome-week${isCurrent ? ' is-current' : ''}${isUpcoming ? ' is-upcoming' : ''}`}
+								>
+									<div className='bookhome-week-gutter'>
+										{ week.label ? (
+											<h4 className='bookhome-week-label'>
+												{ number ? (
+													<><span className='bookhome-week-kicker'>Week</span> <span className='bookhome-week-number'>{ number }</span></>
+												) : week.label }
+												{ isCurrent ? <span className='visually-hidden'> (this week)</span> : null }
+											</h4>
+										) : null }
+										{ week.date ? <div className='bookhome-week-date'>{ formatShortDate(week.date) }</div> : null }
+									</div>
+									<div className='bookhome-week-body'>
+										{ week.notes.map((note, i) => <p key={i} className='bookhome-week-note'>{ note }</p>) }
+										{ week.chapters.length > 0 ? (
+											<ul className={`bookhome-list${signedIn ? '' : ' is-visitor'}`}>
+												{ week.chapters.map(renderChapter) }
+											</ul>
+										) : null }
+									</div>
+								</div>
+							);
+						}) }
 					</section>
 				)) }
 

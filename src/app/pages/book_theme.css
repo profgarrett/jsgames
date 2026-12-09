@@ -297,6 +297,39 @@ body.book-theme-body .breadcrumb a {
 	list-style: none;
 }
 
+/* Weeks inside an open module: a small label, then its chapters. */
+.book-contents-weeks {
+	margin-bottom: 10px;
+}
+
+.book-contents-week .book-contents-list {
+	margin-bottom: 4px;
+}
+
+.book-contents-week-label {
+	margin: 10px 0 2px;
+	font-family: var(--book-sans);
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--book-muted);
+}
+
+/* This week, by the dates on the hub's week headings. */
+.book-contents-week.is-current {
+	margin: 8px -8px 6px;
+	padding: 1px 8px 2px;
+	border: 1px solid var(--book-rule);
+	border-radius: 6px;
+	background: var(--book-sheet);
+	box-shadow: 0 1px 3px rgba(60, 40, 10, 0.06);
+}
+
+.book-contents-week.is-current .book-contents-week-label {
+	color: var(--book-accent);
+}
+
 .book-contents-link {
 	display: flex;
 	gap: 8px;
@@ -317,9 +350,14 @@ body.book-theme-body .breadcrumb a {
 	font-weight: 600;
 }
 
+/* One width per module: its longest code (PageBookContents.tsx sets
+   --book-code-chars) at about half an em a character, plus half a character
+   so wide letters ("ml20") fit. Ems, not ch, so the bold current chapter's
+   code takes the same width as the others. */
 .book-contents-code {
-	flex: 0 0 2.0em;
+	flex: 0 0 calc((var(--book-code-chars, 4) + 0.5) * 0.52em);
 	padding-top: 0.15em;
+	white-space: nowrap;
 	font-family: var(--book-sans);
 	font-size: 0.8rem;
 	color: var(--book-muted);

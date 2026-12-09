@@ -461,8 +461,8 @@ function PageView({ page }: IPageViewProps): ReactElement {
 
 	/*
 		Book layout (see book_theme.css). The course hub page supplies the
-		left-hand contents, the module name above the title and the
-		previous/next links; the lesson folder name ("dv40-colors") supplies
+		left-hand contents, the week named above the title ("Week 3 ·
+		Chapter dv21") and the previous/next links; the lesson folder name ("dv40-colors") supplies
 		the chapter number used for "Chapter dv40", sections 40.1, 40.2, ...
 		and figures 40.1, 40.2, ... Pages without a hub or a numbered folder
 		simply go without.
@@ -801,7 +801,11 @@ function PageView({ page }: IPageViewProps): ReactElement {
 				<>
 					<header className='chapter-opener'>
 						{ /* moduleLabel ? <div className='chapter-module'>{moduleLabel}</div> : null */ }
-						{chapter ? <div className='chapter-label'>Chapter {chapter.code}</div> : null}
+						{chapter ? (
+							<div className='chapter-label'>
+								{chapterContext?.chapter.group ? `${chapterContext.chapter.group} · ` : ''}Chapter {chapter.code}
+							</div>
+						) : null}
 						{chapterTitle ? <h1 className='chapter-title'><InlineMarkdown>{chapterTitle}</InlineMarkdown></h1> : null}
 						{studyBar}
 						{practiceButtons}

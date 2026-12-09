@@ -1,7 +1,8 @@
-import React, { ReactElement, ReactNode, useState } from 'react';
+import React, { CSSProperties, ReactElement, ReactNode, useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import { IBookHub, sameSlug } from './PageBookHub';
+import { IBookHub, currentWeekDate, sameSlug } from './PageBookHub';
+import { studyDay } from '../../shared/studySchedule';
 import './book_home.css';
 
 interface IPageBookContentsProps {
@@ -17,8 +18,12 @@ interface IPageBookContentsProps {
 
 /*
 	Left-hand panel of the book layout: every chapter in the course, grouped
-	by module (the hub's "## " headings), read from the course hub page (see
-	PageBookHub.ts). The "### Week ..." headings are deliberately not shown.
+	by module (the hub's "## " headings) and, inside each module, by week
+	(its "### Week ..." headings, shown without their dates), read from the
+	course hub page (see PageBookHub.ts). Weeks never fold; this week (by
+	the heading dates) sits on a white panel. Status icons are for chapters
+	only. Within a module the chapter codes share one column, as wide as the
+	module's longest code, so every title starts at the same place.
 
 	Only the current chapter's module starts expanded; the others can be
 	opened with their heading buttons. On a phone the whole panel folds
@@ -30,6 +35,7 @@ export default function PageBookContents({ hub, currentSlug, currentSectionIndex
 	const [expanded, setExpanded] = useState<Record<number, boolean>>({});
 
 	const defaultIndex = currentSectionIndex >= 0 ? currentSectionIndex : 0;
+	const thisWeek = currentWeekDate(hub, studyDay());
 	const isExpanded = (index: number): boolean => expanded[index] ?? index === defaultIndex;
 
 	return (
@@ -49,6 +55,8 @@ export default function PageBookContents({ hub, currentSlug, currentSectionIndex
 				{hub.sections.map((section, index) => {
 					const sectionOpen = isExpanded(index);
 					const listId = `book-contents-section-${index}`;
+					const codeChars = Math.max(0, ...section.chapters.map((chapter) => (chapter.code ?? '').length));
+					const codeColumn = { '--book-code-chars': codeChars } as CSSProperties;
 
 					return (
 						<div key={index} className='book-contents-section'>
@@ -64,25 +72,42 @@ export default function PageBookContents({ hub, currentSlug, currentSectionIndex
 							</button>
 
 							{sectionOpen ? (
-								<ul id={listId} className='book-contents-list'>
-									{section.chapters.map((chapter) => {
-										const isCurrent = sameSlug(chapter.slug, currentSlug);
+								<div id={listId} className='book-contents-weeks' style={codeColumn}>
+									{section.weeks.filter((week) => week.chapters.length > 0).map((week, weekIndex) => {
+										const isCurrent = week.date !== null && week.date === thisWeek;
+										const labelId = `${listId}-week-${weekIndex}`;
 
 										return (
-											<li key={chapter.slug}>
-												<Link
-													to={`/pages/${chapter.slug}`}
-													className={`book-contents-link${isCurrent ? ' is-current' : ''}`}
-													aria-current={isCurrent ? 'page' : undefined}
-												>
-													{statusFor ? <span className='book-contents-status'>{statusFor(chapter.slug)}</span> : null}
-													<span className='book-contents-code'>{chapter.code ?? ''}</span>
-													<span className='book-contents-text'>{chapter.title}</span>
-												</Link>
-											</li>
+											<div key={weekIndex} className={`book-contents-week${isCurrent ? ' is-current' : ''}`}>
+												{week.label ? (
+													<div id={labelId} className='book-contents-week-label'>
+														{week.label}
+														{isCurrent ? <span className='visually-hidden'> (this week)</span> : null}
+													</div>
+												) : null}
+												<ul className='book-contents-list' aria-labelledby={week.label ? labelId : undefined}>
+													{week.chapters.map((chapter) => {
+														const isCurrentPage = sameSlug(chapter.slug, currentSlug);
+
+														return (
+															<li key={chapter.slug}>
+																<Link
+																	to={`/pages/${chapter.slug}`}
+																	className={`book-contents-link${isCurrentPage ? ' is-current' : ''}`}
+																	aria-current={isCurrentPage ? 'page' : undefined}
+																>
+																	{statusFor ? <span className='book-contents-status'>{statusFor(chapter.slug)}</span> : null}
+																	<span className='book-contents-code'>{chapter.code ?? ''}</span>
+																	<span className='book-contents-text'>{chapter.title}</span>
+																</Link>
+															</li>
+														);
+													})}
+												</ul>
+											</div>
 										);
 									})}
-								</ul>
+								</div>
 							) : null}
 						</div>
 					);

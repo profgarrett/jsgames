@@ -14,6 +14,8 @@ const {
 	findChapterContext,
 	extractTitle,
 	sameSlug,
+	weekNumber,
+	currentWeekDate,
 } = require('../src/app/pages/PageBookHub.ts');
 const { removeOutcomesBlock, extractOutcomesBullets } = require('../src/app/pages/PageExamOutcomes.ts');
 
@@ -158,6 +160,101 @@ describe('parseBookHub', () => {
 	});
 });
 
+describe('parseBookHub weeks', () => {
+	const hub = parseBookHub(DV_HUB, 'course_dv/index', 'course_dv');
+	const summary = (section) => section.weeks.map((w) => [w.label, w.date, w.chapters.map((c) => c.code)]);
+
+	test('lists each module\'s chapters by week heading, with the heading\'s date', () => {
+		assert.deepStrictEqual(summary(hub.sections[0]), [
+			['Week 1', '2026-08-17', ['dv00', 'dv01']],
+			['Week 3', '2026-08-31', ['dv40', 'dv45']],
+		]);
+	});
+
+	test('chapters before a module\'s first week heading form an unlabelled week', () => {
+		assert.deepStrictEqual(summary(hub.sections[1]), [['', null, ['tb01']]]);
+	});
+
+	test('weeks hold the same chapter objects as the module\'s flat list', () => {
+		assert.deepStrictEqual(
+			hub.sections[0].weeks.flatMap((w) => w.chapters),
+			hub.sections[0].chapters,
+		);
+	});
+
+	test('reads italic lines under a week as notes; keeps note-only weeks and drops empty ones', () => {
+		const md = [
+			'## Module 1: SQL',
+			'*Before any week: ignored*',
+			'### Week 1 - January 11, 2027',
+			'',
+			'*Monday, January 18 - Martin Luther King, Jr. Day (University Closed)*',
+			'**SQL Project Presentation**',
+			'- *DataCamp: Introduction to Tableau*',
+			'Plain text is not a note',
+			'- [sql01. SQL Introduction](sql01-introduction/index)',
+			'### Week 2 - January 18, 2027',
+			'Course introduction',
+			'### Week 3 - January 25, 2027',
+			'_Spring Recess - No activities_',
+			'## Further Resources',
+			'*Not in a module with chapters*',
+		].join('\n');
+		const weeks = parseBookHub(md, 'course_dv/index', 'course_dv').sections[0].weeks;
+		assert.deepStrictEqual(
+			weeks.map((w) => [w.label, w.notes, w.chapters.length]),
+			[
+				['Week 1', ['Monday, January 18 - Martin Luther King, Jr. Day (University Closed)'], 1],
+				['Week 3', ['Spring Recess - No activities'], 0],
+			],
+		);
+	});
+});
+
+describe('weekNumber', () => {
+	test('reads the number from a "Week N" label', () => {
+		assert.strictEqual(weekNumber('Week 3'), '3');
+		assert.strictEqual(weekNumber('week 12'), '12');
+	});
+
+	test('other labels have no number', () => {
+		assert.strictEqual(weekNumber('Review week'), null);
+		assert.strictEqual(weekNumber('August 17, 2026'), null);
+		assert.strictEqual(weekNumber(''), null);
+	});
+});
+
+describe('currentWeekDate', () => {
+	const md = [
+		'## Module 1: A',
+		'### Week 1 - January 11, 2027', '- [a](a1-x/index)',
+		'### Week 2 - January 18, 2027', '- [b](b2-x/index)',
+		'## Module 2: B',
+		'### Week 3 - February 8, 2027', '- [c](c3-x/index)',
+		'### Week 4', '- [d](d4-x/index)',
+	].join('\n');
+	const hub = parseBookHub(md, 'course_x/index', 'course_x');
+
+	test('picks the week whose seven days hold the date, across modules', () => {
+		assert.strictEqual(currentWeekDate(hub, '2027-01-11'), '2027-01-11');
+		assert.strictEqual(currentWeekDate(hub, '2027-01-17'), '2027-01-11');
+		assert.strictEqual(currentWeekDate(hub, '2027-01-18'), '2027-01-18');
+		assert.strictEqual(currentWeekDate(hub, '2027-02-10'), '2027-02-08');
+	});
+
+	test('is null before the first week, in a gap and after the last week', () => {
+		assert.strictEqual(currentWeekDate(hub, '2026-12-09'), null);
+		assert.strictEqual(currentWeekDate(hub, '2027-01-30'), null);
+		assert.strictEqual(currentWeekDate(hub, '2027-02-15'), null);
+	});
+
+	test('is null with no hub or no dated weeks', () => {
+		assert.strictEqual(currentWeekDate(null, '2027-01-11'), null);
+		const undated = parseBookHub('## M\n### Week 1\n- [a](a1-x/index)', 'course_x/index', 'course_x');
+		assert.strictEqual(currentWeekDate(undated, '2027-01-11'), null);
+	});
+});
+
 describe('findChapterContext', () => {
 	const hub = parseBookHub(DV_HUB, 'course_dv/index', 'course_dv');
 
@@ -166,6 +263,12 @@ describe('findChapterContext', () => {
 		assert.strictEqual(context.sectionIndex, 0);
 		assert.strictEqual(context.previous.slug, 'course_dv/dv01-eda/index');
 		assert.strictEqual(context.next.slug, 'course_dv/dv45-presentations/index');
+	});
+
+	test('returns the chapter itself, with its week', () => {
+		const context = findChapterContext(hub, 'course_dv/dv40-colors/index');
+		assert.strictEqual(context.chapter.code, 'dv40');
+		assert.strictEqual(context.chapter.group, 'Week 3');
 	});
 
 	test('matches slugs written without /index, and runs across module boundaries', () => {

@@ -71,15 +71,10 @@ Optional Reading:
 
 ### Week 5 - February 8, 2027
 
-**SQL Project Presentation**
-
-- *MLearn: Get Started, Get data in PowerBI, and Clean, Transform, and load*
 - [bi01. PowerBI Introduction](bi01-intro/index)
 - [jess05. Hart Outdoors: Three Days of Copy-Paste](jess05-copypaste/index)
 
 ### Week 6 - February 15, 2027
-
-**[Exam 1](exams/exam1)**
 
 - [bi02. PowerBI Modeling](bi02-model/index)
 - [jess06. Hart Outdoors: What Is Summer?](jess06-summer/index)
@@ -91,11 +86,8 @@ Optional Reading:
 
 ### Week 8 - March 1, 2027
 
-**PowerBI Project Report**
-
 - [dv46. Report](dv46-report/index)
 - [dv30. Visual perception](dv30-visualperception/index)
-- *DataCamp: Introduction to Tableau, Parts 1*
 - [tb01. Tableau interface and data](tb01-interface/index)
 - [jess08. Hart Outdoors: The Loan](jess08-loan/index)
 
@@ -104,10 +96,7 @@ Optional Reading:
 
 ### Week 9 - March 8, 2027
 
-[Exam 2](exams/exam2)
-
 - [dv31. Visual channels](dv31-visualchannels/index)
-- *DataCamp: Introduction to Tableau, Parts 2-4*
 - [tb02. Tableau basic charts](tb02-basic-charts/index)
 - [jess09. Hart Outdoors: The Board Packet](jess09-boardpacket/index)
 
@@ -120,21 +109,18 @@ Optional Reading:
 *Friday, March 26 - Spring Holiday (University Closed)*
 
 - [dv40. Colors](dv40-colors/index)
-- *DataCamp: Analyzing Data with Tableau, Parts 1-2*
 - [tb03. Shaping data in Tableau](tb03-basic-features/index)
 - [tb11. Chart refinements](tb11-chart-refinements/index)
 - [jess11. Hart Outdoors: Red and Green](jess11-redgreen/index)
 
 ### Week 12 - March 29, 2027
 
-- *DataCamp: Analyzing Data with Tableau, Parts 3-4*
 - [tb12. Data refinements](tb12-data-refinements/index)
 - [tb22. Dashboards](tb22-dashboards/index)
 - [jess12. Hart Outdoors: A Dashboard for Jed](jess12-dashboard/index)
 
 ### Week 13 - April 5, 2027
 
-- *DataCamp: Creating Dashboards with Tableau*
 - [tb21. Tableau maps](tb21-maps/index)
 - [tb31. Tableau Table Calculations](tb31-tablecalculations/index)
 - [jess13. Hart Outdoors: Site Seven](jess13-siteseven/index)
@@ -157,8 +143,6 @@ Optional Reading:
 ### Week 16 - April 26, 2027
 
 *Friday, April 30 - Last day of classes*
-
-[Exam 3](exams/exam3)
 
 ### Week 17 - May 3, 2027
 
