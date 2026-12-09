@@ -37,6 +37,14 @@
 	     Word; "Export to Blackboard" (see PageExportBlackboard.ts) downloads
 	     it as a tab-delimited file for Blackboard's question upload.
 
+	Students only ever see the flashcards (flashcardsOnly): the chapter's
+	Definitions and Problems levels are where they answer questions, and
+	those are tracked (src/app/study/). In that mode a lesson page goes
+	straight to its cards, and a hub page -- the "Flashcards" button on a
+	book's front page, BookHome.tsx -- first asks which chapters to study,
+	starting with none picked. The full flow with the quiz and the exports
+	stays on the chapter page for the site admin.
+
 	Quiz answers are still logged per source page (see IQuizQuestion.page in
 	PageQuiz.tsx), so the admin's per-page results view stays accurate even
 	when a student practices several modules in one sitting.
@@ -67,6 +75,13 @@ interface IPagePracticeProps {
 	page: iPage;
 	// Return to the reading view.
 	onExit: () => void;
+	// Flashcards only: no quiz and no exports (see the top of this file).
+	flashcardsOnly?: boolean;
+	// On a hub page, the chapters to offer, in order and with their labels,
+	// instead of every page the hub links to. Ignored on other pages.
+	modules?: IModuleLink[] | null;
+	// Text of the button that calls onExit.
+	exitLabel?: string;
 }
 
 const idForSlug = (prefix: string, slug: string): string => `${prefix}-${slug.replace(/\//g, '-')}`;
@@ -84,7 +99,7 @@ const downloadTextFile = (fileName: string, text: string): void => {
 	setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 
-function PagePractice({ page, onExit }: IPagePracticeProps): ReactElement {
+function PagePractice({ page, onExit, flashcardsOnly = false, modules = null, exitLabel = 'Back to reading' }: IPagePracticeProps): ReactElement {
 	const [step, setStep] = useState<Step>('loading');
 	const [linkItems, setLinkItems] = useState<IModuleLink[]>([]);
 	const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -106,14 +121,17 @@ function PagePractice({ page, onExit }: IPagePracticeProps): ReactElement {
 		// course can cover several distinct tools (Data Viz, Tableau, PowerBI,
 		// SQL, Python for course_dv), so scoping a single lesson's practice
 		// session to "everything the hub links to" pulled in unrelated material.
-		const links = moduleScope.isHub ? extractModuleLinks(page.markdown, moduleScope.rootSlug, moduleScope.pathPrefix) : [];
-		const items = moduleScope.isHub ? buildModuleLinkList({ slug: page.slug, title: page.title }, links) : asCurrentPageOnly();
+		const links = moduleScope.isHub && !modules ? extractModuleLinks(page.markdown, moduleScope.rootSlug, moduleScope.pathPrefix) : [];
+		const items = !moduleScope.isHub
+			? asCurrentPageOnly()
+			: modules ?? buildModuleLinkList({ slug: page.slug, title: page.title }, links);
+		const pickFirst = flashcardsOnly && moduleScope.isHub;
 
 		setLinkItems(items);
-		setSelected(new Set(items.map((item) => item.slug)));
+		setSelected(pickFirst ? new Set() : new Set(items.map((item) => item.slug)));
 		setContent(currentPageContent);
-		setStep(items.length > 1 ? 'select-modules' : 'select-format');
-	}, [page.slug, page.title, page.markdown, moduleScope]);
+		setStep(items.length > 1 || pickFirst ? 'select-modules' : flashcardsOnly ? 'flashcards' : 'select-format');
+	}, [page.slug, page.title, page.markdown, moduleScope, flashcardsOnly, modules]);
 
 	const toggleSlug = (slug: string): void => {
 		setSelected((prev) => {
@@ -144,7 +162,7 @@ function PagePractice({ page, onExit }: IPagePracticeProps): ReactElement {
 			for (const [slug, value] of fetched) if (value) next.set(slug, value);
 			return next;
 		});
-		setStep('select-format');
+		setStep(flashcardsOnly ? 'flashcards' : 'select-format');
 	};
 
 	// Selected modules whose content is loaded, in the same order as the
@@ -277,9 +295,13 @@ function PagePractice({ page, onExit }: IPagePracticeProps): ReactElement {
 		return (
 			<div className='live-quiz'>
 				<div className='live-quiz-select'>
-					<h3>Choose modules to practice</h3>
+					<h3>{ flashcardsOnly ? 'Choose chapters for flashcards' : 'Choose modules to practice' }</h3>
 					<p className='live-quiz-instructions'>
-						Every module is included by default -- uncheck any you want to leave out.
+						{ flashcardsOnly
+							? linkItems.length > 0
+								? 'Pick one or more chapters. Their key terms become one deck.'
+								: 'No chapter in this book has key terms yet.'
+							: 'Every module is included by default -- uncheck any you want to leave out.' }
 					</p>
 
 					<div className='live-quiz-select-section'>
@@ -315,10 +337,10 @@ function PagePractice({ page, onExit }: IPagePracticeProps): ReactElement {
 					</div>
 
 					<Button variant='primary' onClick={() => void confirmModules()} disabled={selected.size === 0}>
-						Continue
+						{ flashcardsOnly ? 'Start flashcards' : 'Continue' }
 					</Button>
 					<Button variant='outline-secondary' className='ms-2' onClick={onExit}>
-						Cancel
+						{ flashcardsOnly ? exitLabel : 'Cancel' }
 					</Button>
 				</div>
 			</div>
@@ -343,7 +365,7 @@ function PagePractice({ page, onExit }: IPagePracticeProps): ReactElement {
 			<div className='live-quiz'>
 				<div className='live-quiz-select'>
 
-					{ allQuestions.length > 0 ? (
+					{ allQuestions.length > 0 && !flashcardsOnly ? (
 						<div className='live-quiz-select-section'>
 							<h3 className='live-quiz-select-section-title'>Select questions for multiple-choice quiz</h3>
 		
@@ -412,7 +434,7 @@ function PagePractice({ page, onExit }: IPagePracticeProps): ReactElement {
 						<Button variant='primary' className='me-2' onClick={() => setStep('flashcards')} disabled={chosenTerms.length === 0}>
 							{ `Start flashcards (${chosenTerms.length})` }
 						</Button>
-						{ isAdmin ? (
+						{ isAdmin && !flashcardsOnly ? (
 							<Button
 								variant='outline-dark'
 								onClick={() => setStep('export')}
@@ -421,7 +443,7 @@ function PagePractice({ page, onExit }: IPagePracticeProps): ReactElement {
 								Export to Word
 							</Button>
 						) : null }
-						{ isAdmin ? (
+						{ isAdmin && !flashcardsOnly ? (
 							<Button
 								variant='outline-dark'
 								className='ms-2'
@@ -438,13 +460,13 @@ function PagePractice({ page, onExit }: IPagePracticeProps): ReactElement {
 					{ linkItems.length > 1 ? (
 						<div>
 							<Button variant='link' size='sm' onClick={() => setStep('select-modules')}>
-								Change modules
+								{ flashcardsOnly ? 'Change chapters' : 'Change modules' }
 							</Button>
 						</div>
 					) : null }
 
 					<Button variant='outline-secondary' size='sm' onClick={onExit}>
-						Back to reading
+						{ exitLabel }
 					</Button>
 				</div>
 			</div>
@@ -528,14 +550,22 @@ function PagePractice({ page, onExit }: IPagePracticeProps): ReactElement {
 	}
 
 	if (step === 'flashcards') {
+		// Straight in from flashcardsOnly, the term selection fills in a render
+		// after the cards arrive; show the whole deck until it does.
+		const cards = chosenTerms.length > 0 ? chosenTerms : allTerms;
 		return (
 			<div>
 				<div className='pageview-toolbar'>
 					<Button variant='outline-secondary' size='sm' onClick={() => setStep('select-format')}>
-						&larr; Back
+						{ flashcardsOnly ? 'Choose terms' : <>&larr; Back</> }
 					</Button>
+					{ flashcardsOnly ? (
+						<Button variant='outline-secondary' size='sm' className='ms-2' onClick={onExit}>
+							{ exitLabel }
+						</Button>
+					) : null }
 				</div>
-				<PageFlashcards cards={chosenTerms} />
+				<PageFlashcards cards={cards} />
 			</div>
 		);
 	}

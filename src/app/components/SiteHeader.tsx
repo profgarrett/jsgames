@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 
 import { getUserFromBrowser } from './Authentication';
 import useBookHub from '../pages/useBookHub';
+import { loginUrl } from '../pages/bookStatus';
 import '../pages/book_theme.css';
 
 /*
@@ -26,10 +27,11 @@ const getBookSlug = (pathname: string): string => {
 	The Admin link appears only for the site administrator. This is cosmetic --
 	user_require_admin on every /api/admin route is the actual boundary.
 
-	On the reading pages (/pages/...) it renders as a light, book-style header
-	carrying the course's title (from its hub page, see useBookHub.ts) so it
-	matches the book layout in PageView.tsx; everywhere else it is the dark
-	Bootstrap navbar.
+	On the home page (the bookshelf) and the reading pages (/pages/...) it
+	renders as a light, book-style header -- carrying the course's title (from
+	its hub page, see useBookHub.ts) inside a book -- with a Sign in link for
+	visitors, who can read every chapter without an account. Everywhere else
+	it is the dark Bootstrap navbar.
 
 	Note this renders for logged-out visitors too. Do not
 	wrap it in ForceLogin, or the landing page will bounce to /login.
@@ -40,6 +42,7 @@ export default function SiteHeader(): ReactElement {
 	// load would not re-render this component -- hence state plus a mount
 	// effect, so the Admin link is not missing after logging in.
 	const [isAdmin, setIsAdmin] = useState(getUserFromBrowser().isAdmin);
+	const [username, setUsername] = useState(getUserFromBrowser().username);
 
 	// Deploy date/time, pulled from the same /meta.json that CacheBuster polls
 	// for the build hash. Admin-only, purely informational.
@@ -55,11 +58,12 @@ export default function SiteHeader(): ReactElement {
 	);
 
 	const location = useLocation();
-	const isBookRoute = location.pathname === '/pages' || location.pathname.startsWith('/pages/');
+	const isBookRoute = location.pathname === '/' || location.pathname === '/pages' || location.pathname.startsWith('/pages/');
 	const hub = useBookHub(isBookRoute ? getBookSlug(location.pathname) : '');
 
 	useEffect(() => {
 		setIsAdmin(getUserFromBrowser().isAdmin);
+		setUsername(getUserFromBrowser().username);
 	}, []);
 
 	useEffect(() => {
@@ -83,14 +87,38 @@ export default function SiteHeader(): ReactElement {
 		return (
 			<header className='book-header'>
 				<div className='book-header-inner'>
+					<div>
+					<Link to="/" aria-label="Home">
+					<svg style={{ marginRight: '0.5rem', verticalAlign: 'text-bottom', color: 'black' }}
+						aria-hidden="true"
+						focusable="false"
+						viewBox="0 0 24 24"
+						width="24"
+						height="24"
+						fill="none"
+						stroke="currentColor"
+						strokeWidth="2"
+						strokeLinecap="round"
+						strokeLinejoin="round"
+					>
+						<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+						<polyline points="9 22 9 12 15 12 15 22" />
+					</svg>
+					</Link>
+
 					{hub && hub.title
 						? <Link to={`/pages/${hub.rootSlug}`} className='book-header-brand'>{hub.title}</Link>
 						: <Link to='/' className='book-header-brand'>Excel.fun</Link>}
+
+					</div>
+
 					<nav className='book-header-nav' aria-label='Site'>
-						<Link to='/'>Home</Link>
 						<Link to='/live'>Live</Link>
 						{isAdmin ? <Link to='/admin'>Admin</Link> : null}
 						{deployText ? <span className='book-header-deploy'>{deployText}</span> : null}
+						{username
+							? <span className='book-header-user'>{username} <a href='/logout'>Sign out</a></span>
+							: <a className='book-header-signin' href={loginUrl(location.pathname + location.search)}>Sign in</a>}
 					</nav>
 				</div>
 			</header>

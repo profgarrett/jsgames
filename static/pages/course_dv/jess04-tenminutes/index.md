@@ -1,11 +1,11 @@
-# Halyard, Week 4: Ten Minutes
+# Hart Outdoors, Week 4: Ten Minutes
 
-*Halyard* follows Jess Romano, the first data analyst at Halyard Outfitters, a kayak and bike rental company in Morgantown.
+*Hart Outdoors* follows Jess Romano, the first data analyst at Hart Outdoors, a family-owned kayak and bike rental company in Morgantown.
 
 **Goes with**: [dv45. Presentation](/pages/course_dv/dv45-presentations/index), [sql06. Complex joins](/pages/course_dv/sql06-complexjoins/index), and [sql07. Review](/pages/course_dv/sql07-review/index)
 
 **Files**:
-- [halyard.db](../jess02-fields/halyard.db), the POS database from weeks 2 and 3
+- [hart.db](../jess02-fields/hart.db), the POS database from weeks 2 and 3
 
 
 ## Chapter 4: Ten Minutes
@@ -14,49 +14,65 @@ Dale read the memo standing up, which was how he read everything.
 
 His summary had reported more than $1.5 million for 2023. Take out the Total row it had counted twice, and the number was $766,191. Take out thirty-eight rentals from the Fourth of July that Coastline's system had synced twice, and it was $764,645. Growth from 2021 to 2023 wasn't two and a half times. It was about 27 percent over two years. The average rental wasn't $44.46, either. It was $42.78. And the "eighteen thousand customers" were really about eighteen thousand rentals by roughly ten thousand seven hundred people with accounts, plus the walk-ups nobody could count.
 
-Then there were the orphans. Six hundred ninety-four rentals at Cheat Lake had used gear tags numbered 9001 through 9012, and none of those tags existed in the gear table. Tara Lindqvist explained it on the phone in about fifteen seconds. Halyard had sold twelve worn-out kayaks in November 2022, and Tara had bought replacements in March. She printed her own tags so she could start renting them, because ordering official ones from Coastline took six weeks. "I told somebody," she said. "I think I told Kyle."
+Then there were the orphans. Six hundred ninety-four rentals at Cheat Lake had used gear tags numbered 9001 through 9012, and none of those tags existed in the gear table. Tara Lindqvist explained it on the phone in about fifteen seconds. Hart Outdoors had sold twelve worn-out kayaks in November 2022, and Tara had bought replacements in March. She printed her own tags so she could start renting them, because ordering official ones from Coastline took six weeks. "I told somebody," she said. "I think I told Kyle."
 
-Dale put the memo down.
+Dale put the first page down.
 
 "Twenty-seven percent is still good," he said finally.
 
-"It's very good," Jess said. "It's a healthy business. It's just not the one in the summary."
+"It's very good growth," Jess said. "But there's a second page."
 
-Dale rubbed the back of his neck. "Friday. Ten minutes. Me and Marty. Tell us what we actually have."
+Dale read the second page, the one with the costs on it. Then he did something Jess had not seen him do in two weeks. He sat down.
+
+"Friday," he said after a while. "Ten minutes. Me, Donna, and Marty. Tell us what we actually have."
 
 ---
 
 By Wednesday night Jess had twenty-two slides.
 
-They were good slides, in the sense that every one of them was true. Slide 3 explained how she found the right file. Slide 7 showed a SQL query. Slides 9 through 14 walked through each data quality problem in the order she had found it. It was a beautiful, honest diary of everything she had done.
+They were good slides, in the sense that every one of them was true. Slide 3 explained how she found the right file. Slide 7 showed a SQL query. Slides 9 through 14 walked through each data quality problem in the order she had found it. The profit and loss came on slide 19. It was a beautiful, honest diary of everything she had done.
 
-Claire scrolled through it on Thursday morning without saying anything. Then she closed the laptop.
+She needed someone to look at it before Friday. Not Donna, not Dale, and not Marty, because they were the audience. Somebody who knew every shop and wasn't afraid of her.
+
+She still hadn't answered the email about ice cream. She wrote a different one instead: *Can I show you something before Friday? It isn't about Kirby's.*
+
+Jed came upstairs after the Wharf closed on Thursday, smelling like bike grease and cold air. He sat in the chair next to hers and scrolled through all twenty-two slides without saying anything. When he got to slide 19 he stopped and read it twice. Then he closed the laptop.
 
 "What do you want them to do?"
 
 "Understand the data?"
 
-"No. When you walk out of that room, what do you want Dad and Marty to *do*?"
+"No. When you walk out of that room, what do you want Mom and Dad to *do*?"
 
-Jess thought about it. "Stop using the old summary. Use the corrected numbers with the bank. Look at Star City before you open a seventh location. And let me keep cleaning this up."
+Jess thought about it. "Stop using the old summary. Use the corrected numbers with the bank. Stop spending like revenue doubled. And close Opekiska."
 
-"Then say that first," Claire said. "In the first thirty seconds. Everything after that is evidence. Nobody needs to see your SQL. They need to see that you're right and what it means."
+He was quiet for a second. "Then say that first. In the first thirty seconds. Everything after that is evidence. Dad's not going to sit through SQL. He needs to see that you're right and what it means."
 
 It was the same thing Jess's presentation lesson had said, almost word for word: start with the message. A presentation is not a tour of your process. It's an argument with a conclusion at the top.
 
-She started over.
+She opened the laptop and started over. Jed didn't leave.
 
-The new first slide had one sentence for a title: *Halyard grew 27% in two years, which is real, healthy growth and strong enough for the bank.* Below it were three bullets with the three things she wanted them to do.
+The new first slide had one sentence for a title: *Revenue grew 27% in two years, but we lost money in 2023, and we can fix it.* Below it were three bullets with the three things she wanted them to do.
 
 Slide two had one chart, the corrected revenue by year. She took the default chart title, *Sum of Revenue by Year*, and replaced it with a sentence saying what the chart showed. Then she put a short label right on the 2023 bar so nobody would have to hunt for the number.
 
 Slide three was the line chart from her first week, rebuilt so it could be read from across a room. She grayed out four of the lines and left two in color: Star City falling and Westover climbing. She annotated the exact month Star City dropped. Behind that slide she put a second version with all six lines, in case Marty asked.
 
-The data problems became one slide instead of six, with the three that changed the numbers and one sentence each.
+Slide four was costs by shop, with Opekiska alone below the line. The data problems became one slide instead of six, with the three that changed the numbers and one sentence each.
 
-She was down to five slides when Claire stuck her head in again.
+Somewhere around eleven, Jed said, without looking up from his phone, "I should have called you back."
 
-"Two things Dad's going to ask about. He's been saying for a year that I have too many people reporting to me and he wants to hire an operations manager. And Keisha swears her regulars keep sending their friends. Dad wants to know if word of mouth is real or if Keisha just likes her regulars."
+Jess kept typing.
+
+"Dad had a heart thing that spring," he said. "Two stents. The doctor told him six months off, no lifting, no stress, which is funny if you know my dad. Mom couldn't run six shops and the books by herself. So I came home for the summer to help. And then the summer was over, and I just didn't go back." He turned the phone over in his hands. "I didn't know how to tell you I was quitting school to rent kayaks. You were going to be... whatever you are now."
+
+"An analyst."
+
+"An analyst." He nodded at the laptop. "Here's the thing. I know every boat in this building. I can tell you which bike has a sticky shifter and which regulars tip. But I can't read that slide. Everybody figures I'll run this place someday, and I can't even tell you if it's making money."
+
+"It isn't," Jess said. "Right now. That's on slide one."
+
+"I know. That's what scares me." He stood up and stretched. "Two more things Dad's going to ask about. He's been saying for a year that Mom has too many people reporting to her, and he wants to hire an operations manager. And Keisha swears her regulars keep sending their friends. Dad wants to know if word of mouth is real or if Keisha just likes her regulars."
 
 "Is it in the database?"
 
@@ -73,19 +89,33 @@ GROUP BY boss.employee_id;
 
 She wrote it once for employees and once for customers. Then, for Keisha's question about whether word of mouth was worth anything, she wrapped the referred customers in a subquery and joined it to rentals, so she could total what those customers had actually spent.
 
-She looked at the results for a while. One of them surprised her. She added a sixth slide, then cut it back to five by merging two others, because Claire was right. Ten minutes means ten minutes.
+She looked at the results for a while. One of them surprised her. She glanced at Jed, then back at the screen, and didn't say anything yet.
+
+He was at the top of the stairs with his coat on when she said, "Jed. Will you take me out on the river?"
+
+He turned around.
+
+"Not for ice cream," she said quickly. "For work. I've been staring at these shops for three weeks and I've never seen one from the water. I want to know what the business actually looks like."
+
+He smiled, the real one. "It's February."
+
+"You said you have drysuits."
+
+"Sunday," he said. "Bring wool socks."
 
 ---
 
-That night she practiced in her apartment with a timer on the counter. She practiced pausing after the first slide, which felt like an eternity and was actually two seconds. She practiced not saying "um, so, basically." She practiced standing still.
-
-On Friday, Dale and Marty sat at the end of the conference table. Claire sat by the door.
+On Friday, Dale, Donna, and Marty sat at the end of the conference table. Jed stood by the door.
 
 Jess clicked to the first slide and said the sentence on it. Then she stopped talking.
 
-Dale opened his mouth, closed it, and said, "Twenty-seven is fine. Go on."
+Nobody said anything for what felt like a full minute and was probably five seconds. Then Dale said, "Opekiska."
 
-The revenue chart got a nod from Marty. The Star City slide got a long look from Dale. "That's June," he said quietly. "Something happened in June." He didn't mention Brett complaining. The staffing result made Claire laugh out loud. The referral result made Dale say, "Huh," which Claire later told her was the highest compliment he gave.
+"Opekiska," Jess said. "It's on slide four."
+
+Dale looked at Donna. Donna said quietly, "Hank's going to take it hard." Then she said, "Go on."
+
+The revenue chart got a nod from Marty. The Star City slide got a long look from Dale. "That's June," he said. "Something happened in June." He didn't mention Brett complaining. The staffing result made Donna laugh out loud. The referral result made Dale say, "Huh," which Donna later told her was the highest compliment he gave.
 
 She finished in eight minutes and forty seconds.
 
@@ -99,10 +129,12 @@ Jess opened her mouth. "I don't know yet."
 
 Dale stood up. "And make whatever Donna does every month take less than three days. She's been threatening to retire since 2015, and I believe her this time."
 
+"You should," Donna said.
+
 
 ## Application Problem: Ten Minutes
 
-This week you are Jess. First you answer Claire's two questions with self-joins and a subquery. Then you build the short deck for Dale and Marty.
+This week you are Jess. First you answer Jed's two questions with self-joins and a subquery. Then you build the short deck for Dale, Donna, and Marty.
 
 **Time**: about 60–90 minutes.
 
@@ -134,7 +166,7 @@ This week you are Jess. First you answer Claire's two questions with self-joins 
 
 ### Part B: The ten-minute deck
 
-6. **Build the deck.** Make a 4–5 slide PowerPoint for Dale and Marty using what you found in weeks 1–3 and this week. Follow [dv45](/pages/course_dv/dv45-presentations/index):
+6. **Build the deck.** Make a 4–5 slide PowerPoint for Dale, Donna, and Marty using what you found in weeks 1–3 and this week. Follow [dv45](/pages/course_dv/dv45-presentations/index):
    - Slide 1 states your message as a full sentence and lists what you want them to do.
    - Each slide makes one point, and its title says that point as a sentence. No "Revenue by Year" titles.
    - At least one chart has the takeaway annotated directly on it.

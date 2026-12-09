@@ -1,29 +1,31 @@
-# Halyard, Week 5: Three Days of Copy-Paste
+# Hart Outdoors, Week 5: Three Days of Copy-Paste
 
-*Halyard* follows Jess Romano, the first data analyst at Halyard Outfitters, a kayak and bike rental company in Morgantown.
+*Hart Outdoors* follows Jess Romano, the first data analyst at Hart Outdoors, a family-owned kayak and bike rental company in Morgantown.
 
 **Goes with**: [bi01. PowerBI introduction and data transformation](/pages/course_dv/bi01-intro/index)
 
 **Files**:
-- [halyard_pos_exports_2023.zip](halyard_pos_exports_2023.zip), Coastline's four quarterly exports for 2023 plus a location lookup
+- [hart_pos_exports_2023.zip](hart_pos_exports_2023.zip), Coastline's four quarterly exports for 2023 plus a location lookup
 - [POS_Export_2023_Q4_corrected.csv](POS_Export_2023_Q4_corrected.csv), the re-exported fourth quarter (use it in task 8)
 
 
 ## Chapter 5: Three Days of Copy-Paste
 
-The staffing slide had made Claire laugh because Luis Ortega had ten people reporting to him: nine rental associates at the Wharf and Ray the mechanic. Claire had seven. For a year Dale had been telling her she was stretched too thin. The busiest manager in the company turned out to be the one nobody had worried about.
+The staffing slide had made Donna laugh because Jed had ten people reporting to him: nine rental associates at the Wharf and Ray the mechanic. Donna had seven. For a year Dale had been telling her she was stretched too thin. The busiest manager in the company turned out to be their own son, and nobody had worried about him at all.
 
 The referral slide was the one that made Dale say "Huh."
 
-One customer, Walt Pruitt, had referred seventeen people. Nobody else had referred more than three. Walt was a retired chemistry teacher who rode a rental bike from Westover to Star City and back three mornings a week, every week the trail was dry. He apparently talked about it to everyone he met. Customers who had come in through *any* referral had spent more than $77,000 with Halyard in 2023. Keisha had been right, and Dale mailed Walt a Halyard hat and a free season pass with a handwritten note that said only *Thanks for the help. —D.*
+One customer, Walt Pruitt, had referred seventeen people. Nobody else had referred more than three. Walt was a retired chemistry teacher who rode a rental bike from Westover to Star City and back three mornings a week, every week the trail was dry. He apparently talked about it to everyone he met. Customers who had come in through *any* referral had spent more than $77,000 with Hart Outdoors in 2023. Keisha had been right, and Dale mailed Walt a Hart Outdoors hat and a free season pass with a handwritten note that said only *Thanks for the help. —D.*
+
+The Opekiska decision took a weekend. On Monday morning Dale drove out to the outpost himself and told Hank Moyers that it would not reopen in the spring. The canoes would go to Cheat Lake. Hank could come with them, if he wanted. The seasonal crew would not be coming back. Dale was gone four hours, and when he came back he went straight into his office and closed the door, and nobody knocked.
 
 ---
 
-On Monday, Jess sat next to Donna and watched her make the monthly report.
+That afternoon, Jess sat next to Donna and watched her make the monthly report.
 
 It started with Coastline. The POS company charged a fee for every data export, so years ago Donna had started pulling one file per quarter and slicing it into months herself. Each export was a CSV. Donna opened the first one in Excel.
 
-The first three lines weren't data. One said *Halyard Outfitters - POS Rental Detail Export*. The next gave the date range, and the one after that said who had run the export and when. Then came the column headers, then about four thousand rows of rentals, and at the very bottom a line that said `TOTAL` with a dollar figure in the Amount column.
+The first three lines weren't data. One said *Hart Outdoors - POS Rental Detail Export*. The next gave the date range, and the one after that said who had run the export and when. Then came the column headers, then about four thousand rows of rentals, and at the very bottom a line that said `TOTAL` with a dollar figure in the Amount column.
 
 Donna deleted the top three rows. She scrolled to the bottom and deleted the TOTAL row. She copied everything else and pasted it into the master workbook beneath last quarter's data. Then she wrote a `VLOOKUP` to turn the location codes (`WHF`, `STC`, `WSV`) into names, filled it down four thousand rows, and copied and pasted the result as values "so it doesn't break."
 
@@ -43,7 +45,21 @@ Donna looked at her over her glasses. "I haven't been on vacation since 2019."
 
 ---
 
-That afternoon Jess opened Power BI Desktop and connected to the first CSV.
+Jess had taken a photo of the export screen on the Wharf's counter tablet, so Donna could see which button Coastline charged for. She handed Donna her phone to show her.
+
+Donna looked at the export screen. Then her thumb slipped, or didn't, and the phone swiped one photo further back, to Sunday.
+
+The river was flat and silver under a white winter sky. Two people in bright red drysuits sat in kayaks side by side, the old railroad bridge behind them. Jed was holding her phone at arm's length. Jess was laughing at something just out of the frame, her hair escaping from a wool hat, looking happier than she had looked in any photo since graduation.
+
+It had been a good morning. Jed had paddled her from the Wharf up past Star City and back, pointing out every eddy and every rental spot along the way. He showed her where the Westover kayakers always got stuck, and where the current pushed beginners into the bank. He knew which regulars fished off which rocks. She had learned more about the business in two hours than in three weeks at a desk. She had not yet decided what else she'd learned.
+
+Donna looked at the photo for exactly one second. Then she swiped back to the export screen, handed over the phone, and said, "So that's the button."
+
+She did not say anything else about it, then or later. But Jess noticed that the hazelnut creamer had moved to the front of the office fridge, with a sticky note on it that said *Jess OK*.
+
+---
+
+Then Jess opened Power BI Desktop and connected to the first CSV.
 
 The trick, she explained to Donna, was that Power Query doesn't *do* the cleanup. It *records* it. Every click becomes a step in a list called Applied Steps, and the list can be replayed on new data whenever you want.
 
@@ -67,7 +83,7 @@ She clicked **Close & Apply**. The data loaded. She dropped a card on the canvas
 
 Donna studied the Applied Steps pane the way she studied a bank statement, line by line.
 
-"Okay," she said. "So what happens when Coastline sends me a corrected file? Because they will. Hank and Luis always post a few December rentals in January, and I have to re-export the fourth quarter."
+"Okay," she said. "So what happens when Coastline sends me a corrected file? Because they will. Hank and Jed always post a few December rentals in January, and I have to re-export the fourth quarter."
 
 "Let's find out," Jess said. "Do you have one?"
 
@@ -92,11 +108,11 @@ This week you are Jess, turning Donna's three-day process into a Power Query pip
 
 **Time**: about 60–90 minutes.
 
-**Write down your answers** to every numbered task. The in-class quiz will ask for the specific numbers you find. Save your Power BI file as `halyard_monthly_v1.pbix`.
+**Write down your answers** to every numbered task. The in-class quiz will ask for the specific numbers you find. Save your Power BI file as `hart_monthly_v1.pbix`.
 
 ### Tasks
 
-1. **Look at the raw files first.** Unzip [halyard_pos_exports_2023.zip](halyard_pos_exports_2023.zip) into a folder such as `halyard/raw/pos_exports`. Open one CSV in Notepad or TextEdit, not Excel. How many lines come before the header row? What is on the last line?
+1. **Look at the raw files first.** Unzip [hart_pos_exports_2023.zip](hart_pos_exports_2023.zip) into a folder such as `hart/raw/pos_exports`. Open one CSV in Notepad or TextEdit, not Excel. How many lines come before the header row? What is on the last line?
 
 2. **Clean the first quarter.** In Power BI Desktop, choose **Get data → Text/CSV**, select `POS_Export_2023_Q1.csv`, and click **Transform Data**. In Power Query:
    - Remove the top rows that are not data.

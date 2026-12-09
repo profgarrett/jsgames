@@ -33,7 +33,7 @@ This course introduces students to data analysis through visualization. Students
 - [Okta](/pages/course_ais/okta/index) Sign in with a laptop fingerprint reader
 - [dv00. File management](dv00-files/index)
 - [dv01. EDA process](dv01-eda/index)  
-- [jess01. Halyard: The Shared Drive](jess01-shareddrive/index)
+- [jess01. Hart Outdoors: The Shared Drive](jess01-shareddrive/index)
 
 Optional Reading:
 
@@ -48,7 +48,7 @@ Optional Reading:
 - [sql01. SQL Introduction](sql01-introduction/index)
 - [sql02. SQL Select, From, Order By, Where](sql02-selectfromorderby/index)
 - [sql03. SQL Functions](sql03-functions/index)
-- [jess02. Halyard: What the Fields Mean](jess02-fields/index)
+- [jess02. Hart Outdoors: What the Fields Mean](jess02-fields/index)
 
 
 ### Week 3 - January 25, 2027
@@ -57,14 +57,14 @@ Optional Reading:
 - [dv21. Aggregation and joins](dv21-aggregationjoins/index)
 - [sql04. SQL Aggregation](sql04-aggregation/index)
 - [sql05. SQL Joins](sql05-joins/index)
-- [jess03. Halyard: The Total Row](jess03-totalrow/index)
+- [jess03. Hart Outdoors: The Total Row](jess03-totalrow/index)
 
 ### Week 4 - February 1, 2027
 
 - [dv45. Presentation](dv45-presentations/index)
 - [sql06. SQL Complex Joins](sql06-complexjoins/index)
 - [sql07. SQL Review](sql07-review/index)
-- [jess04. Halyard: Ten Minutes](jess04-tenminutes/index)
+- [jess04. Hart Outdoors: Ten Minutes](jess04-tenminutes/index)
 
 
 ## Module 2: PowerBI
@@ -75,19 +75,19 @@ Optional Reading:
 
 - *MLearn: Get Started, Get data in PowerBI, and Clean, Transform, and load*
 - [bi01. PowerBI Introduction](bi01-intro/index)
-- [jess05. Halyard: Three Days of Copy-Paste](jess05-copypaste/index)
+- [jess05. Hart Outdoors: Three Days of Copy-Paste](jess05-copypaste/index)
 
 ### Week 6 - February 15, 2027
 
 **[Exam 1](exams/exam1)**
 
 - [bi02. PowerBI Modeling](bi02-model/index)
-- [jess06. Halyard: What Is Summer?](jess06-summer/index)
+- [jess06. Hart Outdoors: What Is Summer?](jess06-summer/index)
 
 ### Week 7 - February 22, 2027
 
 - [bi03. PowerBI Vis](bi03-vis/index)
-- [jess07. Halyard: Two Percent](jess07-twopercent/index)
+- [jess07. Hart Outdoors: Two Percent](jess07-twopercent/index)
 
 ### Week 8 - March 1, 2027
 
@@ -97,7 +97,7 @@ Optional Reading:
 - [dv30. Visual perception](dv30-visualperception/index)
 - *DataCamp: Introduction to Tableau, Parts 1*
 - [tb01. Tableau interface and data](tb01-interface/index)
-- [jess08. Halyard: The Loan](jess08-loan/index)
+- [jess08. Hart Outdoors: The Loan](jess08-loan/index)
 
 
 ## Module 3: Tableau
@@ -109,7 +109,7 @@ Optional Reading:
 - [dv31. Visual channels](dv31-visualchannels/index)
 - *DataCamp: Introduction to Tableau, Parts 2-4*
 - [tb02. Tableau basic charts](tb02-basic-charts/index)
-- [jess09. Halyard: The Board Packet](jess09-boardpacket/index)
+- [jess09. Hart Outdoors: The Board Packet](jess09-boardpacket/index)
 
 ### Week 10 - March 15, 2027
 
@@ -123,28 +123,28 @@ Optional Reading:
 - *DataCamp: Analyzing Data with Tableau, Parts 1-2*
 - [tb03. Shaping data in Tableau](tb03-basic-features/index)
 - [tb11. Chart refinements](tb11-chart-refinements/index)
-- [jess11. Halyard: Red and Green](jess11-redgreen/index)
+- [jess11. Hart Outdoors: Red and Green](jess11-redgreen/index)
 
 ### Week 12 - March 29, 2027
 
 - *DataCamp: Analyzing Data with Tableau, Parts 3-4*
 - [tb12. Data refinements](tb12-data-refinements/index)
 - [tb22. Dashboards](tb22-dashboards/index)
-- [jess12. Halyard: A Dashboard for Luis](jess12-dashboard/index)
+- [jess12. Hart Outdoors: A Dashboard for Jed](jess12-dashboard/index)
 
 ### Week 13 - April 5, 2027
 
 - *DataCamp: Creating Dashboards with Tableau*
 - [tb21. Tableau maps](tb21-maps/index)
 - [tb31. Tableau Table Calculations](tb31-tablecalculations/index)
-- [jess13. Halyard: Site Seven](jess13-siteseven/index)
+- [jess13. Hart Outdoors: Site Seven](jess13-siteseven/index)
 
 ### Week 14 - April 12, 2027
 
 *Friday, April 16 - Last day to drop a class or withdraw from the University*
 
 - [dv47. Poster](dv47-poster/index)
-- [jess14. Halyard: The Expo](jess14-expo/index)
+- [jess14. Hart Outdoors: The Showcase](jess14-expo/index)
 
 
 ## Module 5: Python
@@ -152,7 +152,7 @@ Optional Reading:
 ### Week 15 - April 19, 2027
 
 - [Python](py00-overview/index)
-- [jess15. Halyard: A Rainy Saturday](jess15-rainysaturday/index)
+- [jess15. Hart Outdoors: A Rainy Saturday](jess15-rainysaturday/index)
 
 ### Week 16 - April 26, 2027
 

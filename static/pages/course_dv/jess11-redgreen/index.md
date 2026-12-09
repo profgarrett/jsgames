@@ -1,41 +1,49 @@
-# Halyard, Week 11: Red and Green
+# Hart Outdoors, Week 11: Red and Green
 
-*Halyard* follows Jess Romano, the first data analyst at Halyard Outfitters, a kayak and bike rental company in Morgantown.
+*Hart Outdoors* follows Jess Romano, the first data analyst at Hart Outdoors, a family-owned kayak and bike rental company in Morgantown.
 
 **Goes with**: [dv40. Colors](/pages/course_dv/dv40-colors/index), [tb03. Shaping data in Tableau](/pages/course_dv/tb03-basic-features/index), and [tb11. Chart refinements](/pages/course_dv/tb11-chart-refinements/index)
 
 **Files**:
-- [halyard_marketing.xlsx](halyard_marketing.xlsx), with 2023 rentals, promotions, marketing spend, and customers
-- [halyard_clean.xlsx](../jess06-summer/halyard_clean.xlsx), the cleaned data (for task 6)
+- [hart_marketing.xlsx](hart_marketing.xlsx), with 2023 rentals, promotions, marketing spend, and customers
+- [hart_clean.xlsx](../jess06-summer/hart_clean.xlsx), the cleaned data (for task 6)
 
 
 ## Chapter 11: Red and Green
 
-Over spring break the river was high and brown and too cold for anyone sane, so Jess rented a bike.
+The bridge loan came through the week before spring break.
 
-Keisha Dunn ran the Westover shop out of a converted gas station with a mural of a heron on the side. She fitted Jess with an e-bike and a helmet and wouldn't take her money. "You fixed my Saturday staffing," she said. "Luis showed me the heat map. We're adding two people on Saturday mornings."
+The committee approved it in one meeting, and Renee's note said only *Your memo did the work. —R.A.* Part of the money would carry the company through April. The rest went straight to a dealer in Pittsburgh, and on the Thursday of spring break a box truck backed up to the Westover shop and unloaded twenty brand-new e-bikes, matte gray, with batteries that could actually be replaced.
 
-The board had loved the new packet. The bar chart had settled the second-place question in a second: e-bikes, just ahead of tandem kayaks, which nobody had guessed. The histogram had surprised everyone. The most common actual rental was between one and two hours, even though most people paid for two or four. Saturday at 10 a.m. was the busiest hour of the week by a wide margin. Star City had the lowest median rental, $30, because its fleet leaned toward hybrid and kids' bikes, the cheapest things Halyard rented.
+The board had loved the new packet too. The bar chart had settled the second-place question in a second: e-bikes, just ahead of tandem kayaks, which nobody had guessed. That had made the TrailWorks letter hurt even more. The histogram had surprised everyone. The most common actual rental was between one and two hours, even though most people paid for two or four. Saturday at 10 a.m. was the busiest hour of the week by a wide margin. Star City had the lowest median rental, $30, because its fleet leaned toward hybrid and kids' bikes, the cheapest things the company rented.
 
-"People pay for four hours because they're scared two won't be enough," Keisha said, tightening Jess's seat post. "Then they're back in two and a half. I keep telling Dale we should sell a three-hour."
+Dale was home, taking his pills and hating it. He had called Jed that morning with instructions. Somebody had to test-ride the new bikes before the public got them, and Jed was not allowed to do it alone, because nobody was allowed to do anything alone anymore.
 
-Jess wrote *3-hr option?* on her hand with a pen. Then she rode north.
+So on a gray Friday morning Jess stood in the Westover shop, a converted gas station with a mural of a heron on the side, while Keisha Dunn fitted her with a helmet.
+
+"You fixed my Saturday staffing," Keisha said. "Jed showed me the heat map. We're adding two people on Saturday mornings." She tightened Jess's seat post. "And people pay for four hours because they're scared two won't be enough. Then they're back in two and a half. I keep telling Dale we should sell a three-hour."
+
+Jess wrote *3-hr option?* on her hand with a pen. Jed rolled a second bike out of the bay, grinning like a kid on the first day of summer. Then they rode north.
 
 ---
 
-The rail-trail followed the river out of Westover, past the Wharf, flat and smooth and empty on a gray Friday morning. She passed the university boathouse and the old railroad trestles. About a mile short of Star City she came around a bend and stopped.
+The rail-trail followed the river out of Westover, past the Wharf, flat and smooth and empty. The new bikes were quiet and quick. Jed rode beside her when the trail was wide enough and behind her when it wasn't, calling out the names of things as they passed: the university boathouse, the old railroad trestles, the rock where a river otter had lived for one summer when he was nine. Once, on a long straight stretch, he reached across the gap between the bikes and took her hand for about a hundred yards. Neither of them said anything about it.
+
+About a mile short of Star City they came around a bend and stopped.
 
 A chain-link fence blocked the trail. A sign was zip-tied to it: **TRAIL CLOSED — BRIDGE REPAIR — DETOUR**. Below that, faded by a winter of weather, was a smaller notice with a date: *Closed June 2023 until further notice.*
 
 The detour arrow pointed up a steep, narrow road with no shoulder and a lot of traffic.
 
-Jess stood there for five minutes, watching. A couple on hybrids rode up, read the sign, looked at the hill, and turned around. Then a dad with two kids on small bikes did the same thing.
+They stood there for five minutes, watching. A couple on hybrids rode up, read the sign, looked at the hill, and turned around. Then a dad with two kids on small bikes did the same thing.
 
 June 2023. The exact month Star City's line had fallen off the cliff.
 
+"Brett told Dad about this," Jed said slowly. "Last summer. I was there. Dad thought he was making excuses."
+
 Star City's customers mostly rode south toward town, the Wharf, and the waterfront restaurants. The closed bridge had cut them off from the best part of the trail. Brett Harlan hadn't been complaining. He'd been *reporting*, and nobody had believed him because there was no chart.
 
-She took a photo of the sign and texted it to Claire with one line: *Found Star City.*
+Jess took a photo of the sign. Jed sent it to his father with one line: *Found Star City. Brett was right.*
 
 ---
 
@@ -47,9 +55,9 @@ He didn't sit down. He looked at the floor, then at the window, then at her.
 
 Jess didn't say anything. She had a feeling he'd rehearsed this.
 
-"I've been reading the tables in the back for nine years," Marty said. "I figured it was easier than explaining."
+"I've been reading the tables in the back for nine years," Marty said. "I figured it was easier than explaining. Especially to my own son."
 
-Her color lesson had a number for this. Roughly one in twelve men has some form of color vision deficiency, most often red-green. In a room of twelve men, odds are at least one can't tell your red bars from your green ones. Halyard's board had three men on it. Red-for-bad and green-for-good is the single most common color scheme in business reporting, and for Marty it had been invisible.
+Her color lesson had a number for this. Roughly one in twelve men has some form of color vision deficiency, most often red-green. In a room of twelve men, odds are at least one can't tell your red bars from your green ones. The company's board had three men on it. Red-for-bad and green-for-good is the single most common color scheme in business reporting, and for Marty it had been invisible.
 
 "Will you look at something for me?" Jess asked.
 
@@ -61,11 +69,11 @@ Marty leaned in.
 
 ---
 
-The second thing that week came from Claire, and it came in an email from Peak Social Media, Halyard's marketing contractor.
+The second thing that week came from Donna, and it came in an email from Peak Social Media, the company's marketing contractor.
 
 *SPRING23 campaign results: The SPRING23 promotion drove over $44,000 in revenue on just $3,950 in channel spend: an 11x return!* There was a chart, with confetti.
 
-"Is that right?" Claire asked. "Because if it is, I want to triple their budget."
+"Is that right?" Donna asked. "Because if it is, I want to triple their budget. We could use an eleven-times anything right now."
 
 Jess opened Peak Social's attachment. They had used two tables: the 2023 rentals, each tagged with the promo code the customer used, and a promotions table listing each campaign. But the promotions table didn't have one row per campaign. It had one row per campaign *per channel*. SPRING23 had run on email, Instagram, and flyers, so it appeared three times, once for each channel, each with that channel's spend.
 
@@ -75,11 +83,11 @@ If you join rentals to that table on the promo code, every SPRING23 rental match
 
 She checked the other promotions too. They didn't all run on three channels, which meant they wouldn't all be inflated by the same amount. You couldn't fix it by dividing everything by three.
 
-Tableau gave her two ways to combine the tables. A physical join would glue them into one wide table and duplicate rows. A relationship, the logical layer with the noodles, kept each table at its own level of detail and wouldn't inflate the sum. She built it both ways, side by side, so she could show Claire exactly where Peak Social's number came from.
+Tableau gave her two ways to combine the tables. A physical join would glue them into one wide table and duplicate rows. A relationship, the logical layer with the noodles, kept each table at its own level of detail and wouldn't inflate the sum. She built it both ways, side by side, so she could show Donna exactly where Peak Social's number came from.
 
 Peak Social's spend was in a separate sheet laid out the way a marketing contractor thinks: one row per channel, one column per month. Wide data again. She'd need to pivot it long before she could total it by month or compare it to revenue.
 
-And Claire had one more request, almost as an afterthought. "Gary wants to throw a thank-you cookout at Point Marion for our best Pennsylvania customers. Top five by spending last year. Can you get him names?"
+And Donna had one more request, almost as an afterthought. "Gary wants to throw a thank-you cookout at Point Marion for our best Pennsylvania customers. Top five by spending last year. Can you get him names?"
 
 Jess said yes. She was getting better at hearing the trap in a simple request. "Top five" and "Pennsylvania" were both filters. She knew from her notes that in Tableau, those two filters run at the same time unless you tell one of them to go first.
 
@@ -90,11 +98,11 @@ This week you are Jess. You'll find out what SPRING23 really earned, reshape the
 
 **Time**: about 60–90 minutes.
 
-**Write down your answers** to every numbered task. The in-class quiz will ask for the specific numbers and names you find. Save your workbook as `halyard_marketing_v1.twbx`.
+**Write down your answers** to every numbered task. The in-class quiz will ask for the specific numbers and names you find. Save your workbook as `hart_marketing_v1.twbx`.
 
 ### Part A: Why the total tripled
 
-1. **Join (Peak Social's way).** Connect Tableau to [halyard_marketing.xlsx](halyard_marketing.xlsx). Drag `rentals_2023` onto the canvas and double-click it to open the physical layer. Drag `promotions` next to it to create an **inner join** on `promo_code`. On a sheet, put `promo_code` on Rows and `SUM(amount)` on Text.
+1. **Join (Peak Social's way).** Connect Tableau to [hart_marketing.xlsx](hart_marketing.xlsx). Drag `rentals_2023` onto the canvas and double-click it to open the physical layer. Drag `promotions` next to it to create an **inner join** on `promo_code`. On a sheet, put `promo_code` on Rows and `SUM(amount)` on Text.
    - What revenue does this show for SPRING23? (This should match Peak Social's claim.) Round to the nearest dollar.
    - Compare the number of rentals that have a promo code to the number of rows after the join. What happened?
 
@@ -118,7 +126,7 @@ This week you are Jess. You'll find out what SPRING23 really earned, reshape the
 
 ### Part D: Colors Marty can read
 
-5. **Year-over-year change.** Connect to [halyard_clean.xlsx](../jess06-summer/halyard_clean.xlsx) (`rentals` related to `locations`). Create calculated fields:
+5. **Year-over-year change.** Connect to [hart_clean.xlsx](../jess06-summer/hart_clean.xlsx) (`rentals` related to `locations`). Create calculated fields:
    ```
    Rev 2022 = IF YEAR([rental_date]) = 2022 THEN [amount] END
    Rev 2023 = IF YEAR([rental_date]) = 2023 THEN [amount] END
@@ -129,7 +137,7 @@ This week you are Jess. You'll find out what SPRING23 really earned, reshape the
 
 6. **Color it right.** Drag `YoY Change` onto Color. Choose the **Orange-Blue Diverging** palette, check **Use Full Color Range**, and center it at 0 under **Advanced**. Add value labels to the bars. Then check your chart with a color-blindness simulator (for example, search for "Coblis color blindness simulator" and upload a screenshot). Does it still work?
 
-### Deliverable: an email to Claire and Peak Social
+### Deliverable: an email to Donna and Peak Social
 
 Write a short email (200 words or fewer) and attach your Orange-Blue chart from task 6. Include:
 

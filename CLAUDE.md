@@ -2,8 +2,14 @@
 
 ## Logging in to browse/evaluate the site
 
-The site requires login — there is no anonymous browsing. Use these steps whenever you
-(an AI agent) need to load pages or check the result of an action in a browser.
+Visitors can read the home page, each book's front page and every chapter without an
+account. Everything interactive (flashcards, Definitions and Problems levels, reviews,
+Excel tutorials, the study dashboard) needs a login. Use these steps whenever you
+(an AI agent) need a signed-in view or need to check the result of an action in a browser.
+
+To see the visitor view while the browser is signed in on localhost, open the same page on
+http://127.0.0.1:8080 — the session cookie belongs to `localhost`, so that host is signed out.
+(CacheBuster's /meta.json 404s there; it only skips itself on `localhost`.)
 
 **Dev server** (both must be running before you can reach the site):
 - `npm run startnode` — backend, http://localhost:9000

@@ -1,11 +1,11 @@
-# Halyard, Week 6: What Is Summer?
+# Hart Outdoors, Week 6: What Is Summer?
 
-*Halyard* follows Jess Romano, the first data analyst at Halyard Outfitters, a kayak and bike rental company in Morgantown.
+*Hart Outdoors* follows Jess Romano, the first data analyst at Hart Outdoors, a family-owned kayak and bike rental company in Morgantown.
 
 **Goes with**: [bi02. PowerBI modeling](/pages/course_dv/bi02-model/index)
 
 **Files**:
-- [halyard_clean.xlsx](halyard_clean.xlsx), Jess's cleaned data for 2021–2023, with sheets for `rentals`, `gear`, `locations`, `customers`, and `weather`. You will use this file again in later weeks.
+- [hart_clean.xlsx](hart_clean.xlsx), Jess's cleaned data for 2021–2023, with sheets for `rentals`, `gear`, `locations`, `customers`, and `weather`. You will use this file again in later weeks.
 
 
 ## Chapter 6: What Is Summer?
@@ -18,7 +18,7 @@ When Jess came back, the report had refreshed, the totals were right, and Donna 
 
 ---
 
-The question came on Tuesday, from Dale, the way most questions at Halyard came: shouted up the stairs.
+The question came on Tuesday, from Dale, the way most questions at Hart Outdoors came: shouted up the stairs.
 
 "Jess! How much did we make last summer?"
 
@@ -28,23 +28,31 @@ She asked Donna. "June, July, August," Donna said, not looking up. "Like a norma
 
 She asked Dale. "Memorial Day to Labor Day," he said, as if it were obvious. "That's the season."
 
-She asked Luis, who happened to be upstairs dropping off a broken tablet. "When the water's warm enough that people don't scream getting in. Middle of May, maybe? Till the end of September."
+She asked Marty. "When the students are gone," he said. "Mid-May to mid-August. Our weekday traffic is completely different when WVU's out."
 
-She asked Claire. "When the students are gone. Mid-May to mid-August. Our weekday traffic is completely different when WVU's out."
+She walked down to the Wharf and asked Jed. "When the water's warm enough that people don't scream getting in," he said. "Middle of May, maybe? Till the end of September."
+
+A woman renting a bike for her son had been listening from the other side of the counter. She looked from Jed's company fleece to Jess's company fleece and smiled. "Is this your sister? The one who does the computers?"
+
+"No," said Jed.
+
+"We're not related," said Jess, at the same moment.
+
+"Oh! Sorry. You two just have the same look." The woman took her receipt and steered her son out the door. Jess studied the price list on the wall with great interest until the bell stopped jingling.
 
 Four people, four summers. Each answer was reasonable, and each would produce a different number. If Jess picked one and put it on a chart, the other three would spend the meeting arguing with the chart instead of reading it.
 
-"Summer isn't a fact," she told Claire. "It's a business definition. Somebody has to pick one, write it down, and then every report uses the same one."
+"Summer isn't a fact," she told Donna back upstairs. "It's a business definition. Somebody has to pick one, write it down, and then every report uses the same one."
 
 "Who picks?"
 
-"You and your dad. I just make sure it lives in one place."
+"You and Dale. I just make sure it lives in one place."
 
 ---
 
 The one place was the model.
 
-Over the past two weeks Jess had built what she privately called the warehouse. It was a cleaned copy of three years of data, saved as `halyard_clean.xlsx`. The Fourth of July duplicates were gone. Ray's $22,500 kayak was $225. Every status said either `Complete` or `Refund`. Tara's twelve re-tagged kayaks were now in the gear table with a note explaining where they came from. West Virginia was spelled one way, and the New Jersey customers had their leading zeros back. Every number in it traced back to her data quality log.
+Over the past two weeks Jess had built what she privately called the warehouse. It was a cleaned copy of three years of data, saved as `hart_clean.xlsx`. The Fourth of July duplicates were gone. Ray's $22,500 kayak was $225. Every status said either `Complete` or `Refund`. Tara's twelve re-tagged kayaks were now in the gear table with a note explaining where they came from. West Virginia was spelled one way, and the New Jersey customers had their leading zeros back. Every number in it traced back to her data quality log.
 
 She loaded it into Power BI and switched to Model view.
 
@@ -68,7 +76,7 @@ Season = SWITCH(TRUE(),
     "Spring")
 ```
 
-She marked it as the official date table and connected it to the rental date. Now any chart, matrix, or card could be sliced by season, and every one of them would agree on what summer meant. If Dale and Claire later decided summer should run from Memorial Day to Labor Day, she would change that one column and every report would follow.
+She marked it as the official date table and connected it to the rental date. Now any chart, matrix, or card could be sliced by season, and every one of them would agree on what summer meant. If Dale and Donna later decided summer should run from Memorial Day to Labor Day, she would change that one column and every report would follow.
 
 ---
 
@@ -88,9 +96,7 @@ Jess had struggled with this herself in class, so she took her time. "A calculat
 
 She added two more explicit measures, `Rental Count = COUNTROWS(rentals)` and `Avg Revenue per Rental = DIVIDE([Total Revenue], [Rental Count])`. She could have dragged the `amount` field onto a chart and let Power BI sum it automatically. That's an implicit measure, and it works. But an explicit measure has a name, a definition, and a home. Somebody could find it later and know exactly what it meant.
 
----
-
-Claire came by at four with a question of her own.
+Then Donna asked a question of her own.
 
 "Last year, how much of our revenue came from brand-new customers? People who signed up in 2023 and rented in 2023, versus our regulars."
 
@@ -104,24 +110,52 @@ She built it in ten minutes. Then she put the question into a card, filtered bot
 
 It was bigger than she expected. A lot bigger.
 
-She turned to tell Claire and found her already reading over her shoulder.
+She turned to tell Donna and found her already reading over her shoulder.
 
-"Huh," Claire said. It was a family word, apparently.
+"Huh," Donna said. It was a family word, apparently.
 
-Then Jess opened a blank document and typed a title: *Measure Dictionary.* The first entry was *Summer: June 1 through August 31, until Dale and Claire decide otherwise.*
+Jess opened a blank document and typed a title: *Measure Dictionary.* The first entry was *Summer: June 1 through August 31, until Dale and Donna decide otherwise.*
+
+---
+
+At five-thirty Jed texted her: *Is it a date if we're not related?*
+
+She looked at it for a full minute. Then she typed *Fine. One date.* and hit send before she could change her mind.
+
+There was not much open in Morgantown at seven on a Tuesday in February. They ended up at the Morgantown Mall, which was half dark, its fountain turned off and a third of its storefronts papered over. They split a pretzel and walked laps past the closed shops the way they used to in high school, when it was too cold to do anything else. Then Jed steered her into a board game store near the food court, where the owner let anyone play the demo games at the long tables in back.
+
+They picked a game about building railroads across the country. Jess beat him twice. The second time he accused her of running a regression in her head, and she laughed so hard that a kid at the next table looked over.
+
+It was on the drive home that the guilt caught up with her. She was quiet for so long that Jed turned the radio down.
+
+"Hank lost his shop last week," she said. "The Opekiska kids lost their summer jobs. Your family's company is losing money, and I'm the one who put it on a slide. And I just spent three hours having the best night I've had in a year." She looked out at the dark river. "It feels wrong."
+
+Jed didn't answer right away. He pulled into the lot behind her building and left the engine running for the heat.
+
+"The year I was born, the river flooded and took out half the docks," he said. "In 2009 nobody had money to rent anything. The summer I was twelve, there was an algae bloom and they closed the Mon for a month. Dad's had bad years he still won't talk about." He shrugged. "This business goes up and down. It always has. But it has always stayed open. Every single year."
+
+"That's not a statistic."
+
+"No," he said. "It's a family history. Sometimes that's all you've got." He smiled at her. "Also, you cheated at the train game."
+
+"I did not."
+
+"You absolutely ran a regression."
+
+She was still smiling when she got upstairs.
 
 
 ## Application Problem: What Is Summer?
 
-This week you are Jess, building the Power BI model that every Halyard report will share.
+This week you are Jess, building the Power BI model that every Hart Outdoors report will share.
 
 **Time**: about 60–90 minutes.
 
-**Write down your answers** to every numbered task. The in-class quiz will ask for the specific numbers you find. Save your file as `halyard_model_v1.pbix`.
+**Write down your answers** to every numbered task. The in-class quiz will ask for the specific numbers you find. Save your file as `hart_model_v1.pbix`.
 
 ### Tasks
 
-1. **Load the data.** In Power BI Desktop, use **Get data → Excel workbook** and load the `rentals`, `gear`, `locations`, and `customers` sheets from [halyard_clean.xlsx](halyard_clean.xlsx). Before loading, click **Transform Data** and change the type of `rentals[rental_date]` and `customers[signup_date]` to **Date** (not Date/Time).
+1. **Load the data.** In Power BI Desktop, use **Get data → Excel workbook** and load the `rentals`, `gear`, `locations`, and `customers` sheets from [hart_clean.xlsx](hart_clean.xlsx). Before loading, click **Transform Data** and change the type of `rentals[rental_date]` and `customers[signup_date]` to **Date** (not Date/Time).
 
 2. **Build the star.** In **Model view**, make sure `rentals` connects to `gear` (on `gear_id`), `locations` (on `location_id`), and `customers` (on `customer_id`). Each relationship should be many-to-one, with `rentals` on the many side. If Power BI created a relationship between `gear` and `locations`, delete it.
 

@@ -1,12 +1,12 @@
-# Halyard, Week 13: Site Seven
+# Hart Outdoors, Week 13: Site Seven
 
-*Halyard* follows Jess Romano, the first data analyst at Halyard Outfitters, a kayak and bike rental company in Morgantown.
+*Hart Outdoors* follows Jess Romano, the first data analyst at Hart Outdoors, a family-owned kayak and bike rental company in Morgantown.
 
 **Goes with**: [tb21. Tableau maps](/pages/course_dv/tb21-maps/index) and [tb31. Table calculations](/pages/course_dv/tb31-tablecalculations/index)
 
 **Files**:
-- [halyard_sites.xlsx](halyard_sites.xlsx), with sheets for `customers_by_county`, `candidate_sites`, `locations`, and `dci_counties` (the Distressed Communities Index data from dv10)
-- [halyard_clean.xlsx](../jess06-summer/halyard_clean.xlsx), the cleaned data (for Part B)
+- [hart_sites.xlsx](hart_sites.xlsx), with sheets for `customers_by_county`, `candidate_sites`, `locations`, and `dci_counties` (the Distressed Communities Index data from dv10)
+- [hart_clean.xlsx](../jess06-summer/hart_clean.xlsx), the cleaned data (for Part B)
 
 
 ## Chapter 13: Site Seven
@@ -15,41 +15,45 @@ Gary's answer was that his customers were mostly local. Only about 9 percent of 
 
 Tara's weekends came out to 48 percent of Cheat Lake's revenue, just under half. She kept the Tuesdays.
 
-Keisha won her argument. E-bikes earned $15.00 per billed hour, the most of any gear type and nearly twice what a single kayak brought in. Dale ordered six more for Westover before Keisha had finished explaining the chart.
+Keisha won her argument. E-bikes earned $15.00 per billed hour, the most of any gear type and nearly twice what a single kayak brought in. Jed moved eight of the twenty new e-bikes to Westover before Keisha had finished explaining the chart.
 
 ---
 
+Dale had had a heart attack in his own driveway, hitching up a trailer he had been told not to touch. The cardiologist put in another stent and said he would recover if he did exactly what he was told, which nobody in the family believed. He spent the next week in the cardiac unit at Ruby Memorial, watching the river from his window and asking everyone who visited whether the e-bikes were renting.
+
+Donna barely left his side. The company did not stop needing decisions, so the decisions fell to the people who were left: Marty, Jed, and Jess, around the conference table, with Donna on speakerphone from the hospital.
+
 The credit union's loan committee met on April 18. Renee Adeyemi had been clear about what they wanted: *a clear case for where the seventh location goes and why.*
 
-Dale had a list of candidate sites. He'd been keeping it on the back of a Sheetz receipt in his wallet for two years. Claire had added one. In the end there were four.
+Dale had a list of candidate sites. He'd been keeping it on the back of a Sheetz receipt in his wallet for two years, and he had sent it from his hospital bed with Donna. She had added one. In the end there were four.
 
-**Fairmont**, at Palatine Park on the Monongahela, twenty minutes south of the Opekiska outpost. **Kingwood**, on a flatwater stretch of the Cheat River above the Narrows. **Ohiopyle**, the busy whitewater town in Pennsylvania where the Great Allegheny Passage bike trail meets the Youghiogheny River. And **Greensboro**, a small river town on the Mon twelve miles north of Point Marion.
+**Fairmont**, at Palatine Park on the Monongahela, twenty minutes south of the old Opekiska outpost. **Kingwood**, on a flatwater stretch of the Cheat River above the Narrows. **Ohiopyle**, the busy whitewater town in Pennsylvania where the Great Allegheny Passage bike trail meets the Youghiogheny River. And **Greensboro**, a small river town on the Mon twelve miles north of Point Marion.
 
 Jess looked at the list and felt something tighten in her chest.
 
-She had grown up in Fairmont. Her parents still lived four blocks from Palatine Park. She had learned to ride a bike on the trail there.
+She had been born in Fairmont. Her family moved to Morgantown when she was eleven, but her grandmother still lived four blocks from Palatine Park, and Jess had spent every summer of her childhood there. She had learned to ride a bike on that trail.
 
-She went to Claire's office and closed the door.
+She went to Marty's office and closed the door.
 
-"I need to tell you something before I start," she said. "One of these sites is my hometown. I want it to win. I can feel myself wanting it to win."
+"I need to tell you something before I start," she said. "One of these sites is my grandmother's neighborhood. I want it to win. I can feel myself wanting it to win."
 
-Claire looked at her for a moment.
+Marty put down his pen and looked at her for a moment, the way he had probably looked at a thousand loan applicants.
 
-"Thank you for telling me," she said. "Then be twice as careful. Show your work, put the evidence where anyone can check it, and let the numbers argue. If Fairmont is the right answer, it'll survive. If it's not, you'll be the one who proved it."
+"Thank you for telling me," he said. "Then be twice as careful. Show your work, put the evidence where anyone can check it, and let the numbers argue. If your site is the right answer, it'll survive. If it's not, you'll be the one who proved it."
 
 ---
 
 Jess started with the question a rental business should ask first: *where do our customers already live?*
 
-She had built a summary from the cleaned data: for every county that sent Halyard at least one account customer in 2023, how many distinct customers came from there and what they spent. In Tableau she gave the county and state fields geographic roles, so Tableau knew to treat them as places and not just text, and dropped them onto a map. The result was a **filled map**, each county shaded by the number of customers.
+She had built a summary from the cleaned data: for every county that sent the company at least one account customer in 2023, how many distinct customers came from there and what they spent. In Tableau she gave the county and state fields geographic roles, so Tableau knew to treat them as places and not just text, and dropped them onto a map. The result was a **filled map**, each county shaded by the number of customers.
 
-Monongalia County, home to five of the six shops, was the darkest by far. That was expected and told her almost nothing. The interesting part was the ring around it: which neighboring counties were already sending people to Halyard without any shop nearby.
+Monongalia County, home to most of the shops, was the darkest by far. That was expected and told her almost nothing. The interesting part was the ring around it: which neighboring counties were already sending people to Hart Outdoors without any shop nearby.
 
-Next was a factor Dale cared about more than he usually admitted. "I want this to do some good," he had said. "Not just make money. If we can put jobs somewhere that needs them, I want to know that."
+Next was a factor Dale cared about more than he usually admitted. "I want this to do some good," he had told her once. "Not just make money. If we can put jobs somewhere that needs them, I want to know that."
 
-The Distressed Communities Index from her dv10 lesson scored every county in the country on economic distress. Joining it to her customer data should have been simple, since both tables had a five-digit county code. But the DCI file stored its county ID as a *number*, and her customer table stored the code as *text*. That turned out to matter. A handful of Halyard customers came from counties in states like Connecticut and New Jersey, whose county codes begin with a zero. Stored as a number, `09001` becomes `9001` and no longer matches anything. It was the ZIP code problem from week 2 all over again, wearing a different hat. The fix was to build the code back into five characters of text.
+The Distressed Communities Index from her dv10 lesson scored every county in the country on economic distress. Joining it to her customer data should have been simple, since both tables had a five-digit county code. But the DCI file stored its county ID as a *number*, and her customer table stored the code as *text*. That turned out to matter. A handful of customers came from counties in states like Connecticut and New Jersey, whose county codes begin with a zero. Stored as a number, `09001` becomes `9001` and no longer matches anything. It was the ZIP code problem from week 2 all over again, wearing a different hat. The fix was to build the code back into five characters of text.
 
-Then she made a **point map** of the four candidate sites and the six existing shops from their latitude and longitude. She laid it on top of the county map as a **dual-axis map**, so one picture showed the shops, the candidates, and the shading underneath. She chose a single-hue sequential palette for distress, light to dark, and thought hard about it. A county is not a statistic. People live there. She avoided red. She wanted the map to say *opportunity*, not *danger*.
+Then she made a **point map** of the four candidate sites and the shops from their latitude and longitude. She laid it on top of the county map as a **dual-axis map**, so one picture showed the shops, the candidates, and the shading underneath. She chose a single-hue sequential palette for distress, light to dark, and thought hard about it. A county is not a statistic. People live there. She avoided red. She wanted the map to say *opportunity*, not *danger*.
 
 Her tb21 notes had one more warning. Web maps use a projection that stretches areas as you move away from the equator. At West Virginia's latitude the distortion was small and the same for every county in the picture, so comparisons held. But if she had been comparing Maine to Florida, she'd have needed to say so.
 
@@ -57,7 +61,7 @@ Her tb21 notes had one more warning. Web maps use a projection that stretches ar
 
 Marty had his own questions, and they weren't about maps. They were about cash.
 
-"Opening a new shop eats money before it makes any," he said. "I want to know when in the year our money actually comes in. And I want to see who's growing, not just who's big."
+"Opening a new shop eats money before it makes any," he said. "We just learned what happens when we run out. I want to know when in the year our money actually comes in. And I want to see who's growing, not just who's big."
 
 Those were table calculation questions. The tb31 lesson drew the line carefully. A calculated field works row by row, on the data. A table calculation works on the numbers *already in the view*: a running total down the months, each location's percent of the whole, the change from one year to the next, a rank.
 
@@ -71,13 +75,49 @@ By Thursday night she had four candidates, one map, and a short table. For each 
 
 No single site won on every column. One had the most visitors but nine competitors. One had the highest distress score and the fewest existing customers. One had a lot of customers and no competition but a lower distress score. One was small on almost every measure.
 
-She wrote the recommendation the way her report lesson had taught her, conclusion first and evidence second. She included the honest limitations: her customer counts only covered people with accounts, the trail traffic numbers were estimates from Dale's contacts, and distress scores describe a county, not a riverbank.
+She laid it out for the others on Thursday evening, and she argued for opening a seventh shop this year, harder than she had argued for anything since she'd arrived. The customers already existed. They were already driving past empty river to reach the company's shops. The e-bikes were earning more per hour than anything else in the fleet, and a new shop on a good trail could rent them every dry weekend. Closing Opekiska had been the right call, but it had left a hole, and somebody else would fill it if they didn't.
+
+Marty took notes. Donna, on speakerphone, said, "Hm," which in Donna meant *keep going*.
+
+Jed didn't say anything until she was finished. Then he said, "No."
+
+Everyone looked at him.
+
+"Not no forever," he said. "But in February we closed a shop. Last month we borrowed money to keep the lights on. Dad is in the cardiac unit, and the doctor says it's because of stress. And now we're going to borrow more and open a new shop, with a new crew, an hour from here, before we know if this summer even works?" He rubbed his face. "Jess, your charts are great. I believe your charts. But if this goes wrong, it isn't your name on the building. It's ours. It's his."
+
+The room was very quiet. On the speakerphone, Jess could hear a hospital monitor beeping steadily.
+
+"You're right that it's not my name," Jess said finally. "So I'll put every number in the appendix, and you can check every one of them. And I'll write down every way it could go wrong."
+
+"That's not what I'm worried about."
+
+"I know," she said. "But it's what I can do."
+
+---
+
+She wrote the recommendation the way her report lesson had taught her, conclusion first and evidence second. She included the honest limitations: her customer counts only covered people with accounts, the trail traffic numbers were estimates from Dale's contacts, distress scores describe a county, not a riverbank, and the company had lost money the year before. She added a paragraph on Jed's worry, in his words, because it was a real risk and the committee deserved to see it.
 
 The last line of the document was not in any template.
 
-*Disclosure: the analyst grew up in one of the candidate communities. All data and calculations are included in the appendix so the committee can check them independently.*
+*Disclosure: the analyst's family lives in one of the candidate communities. All data and calculations are included in the appendix so the committee can check them independently.*
 
-She sent it to Claire at 11:48 p.m. and went to bed.
+She sent it to Marty and Jed at 11:48 p.m. and went to bed.
+
+At 12:31 her phone buzzed.
+
+*Read it twice. Still scared. You're still right. Send it.*
+
+And then, a minute later:
+
+*Kenzie works for the Mon Valley Business Incubator now. She came to ask if we'd apply. That's what she wanted to talk about. In case you were wondering.*
+
+Jess looked at the ceiling for a while.
+
+*I wasn't wondering*, she typed.
+
+*You were wondering really loudly.*
+
+She put the phone face down on the nightstand and smiled into the dark.
 
 
 ## Application Problem: Site Seven
@@ -86,12 +126,12 @@ This week you are Jess, building the evidence for the seventh location. You'll u
 
 **Time**: about 60–90 minutes.
 
-**Write down your answers** to every numbered task. The in-class quiz will ask for the specific numbers you find. Save your workbook as `halyard_sites_v1.twbx`.
+**Write down your answers** to every numbered task. The in-class quiz will ask for the specific numbers you find. Save your workbook as `hart_sites_v1.twbx`.
 
 ### Part A: Maps
 
-1. **Customers by county.** Connect to [halyard_sites.xlsx](halyard_sites.xlsx) and open `customers_by_county`. Make sure `county_fips` is a **string**. Assign `state` the geographic role **State/Province** and `county` the role **County**. Double-click `county` to make a map, then put `customers_2023` on Color to create a filled map.
-   - Not counting Monongalia, which county had the most Halyard customers in 2023? How many?
+1. **Customers by county.** Connect to [hart_sites.xlsx](hart_sites.xlsx) and open `customers_by_county`. Make sure `county_fips` is a **string**. Assign `state` the geographic role **State/Province** and `county` the role **County**. Double-click `county` to make a map, then put `customers_2023` on Color to create a filled map.
+   - Not counting Monongalia, which county had the most Hart Outdoors customers in 2023? How many?
 
 2. **The leading-zero problem.** Sort `customers_by_county` by `county_fips`. How many county codes begin with `0`? In `dci_counties`, `County ID` is stored as a number. Explain why those counties would fail to match if you joined `county_fips` to `STR([County ID])`. Then create a calculated field in `dci_counties` that fixes it:
    ```
@@ -108,7 +148,7 @@ This week you are Jess, building the evidence for the seventh location. You'll u
 
 ### Part B: Table calculations for Marty
 
-Connect to [halyard_clean.xlsx](../jess06-summer/halyard_clean.xlsx) (`rentals` related to `locations`).
+Connect to [hart_clean.xlsx](../jess06-summer/hart_clean.xlsx) (`rentals` related to `locations`).
 
 6. **Percent of total.** Show 2023 `SUM(amount)` by `location_name`, then apply the **Percent of Total** quick table calculation. What share of 2023 revenue came from the Wharf? Round to one decimal place.
 

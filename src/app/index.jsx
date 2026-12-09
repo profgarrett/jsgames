@@ -35,6 +35,7 @@ import StudyReviewContainer from './study/StudyReviewContainer.tsx';
 import StudyClassContainer from './study/StudyClassContainer.tsx';
 import StudyStudentContainer from './study/StudyStudentContainer.tsx';
 import StudyAdminContainer from './study/StudyAdminContainer.tsx';
+import StudyMeContainer from './study/StudyMeContainer.tsx';
 import { loadUserFromServer } from './components/Authentication';
 import PageviewTracker from './pages/PageviewTracker.tsx';
 import SiteHeader from './components/SiteHeader.tsx';
@@ -80,6 +81,7 @@ function renderApp() {
 
 						<Route path="/study/session" element={<StudySessionContainer />} />
 						<Route path="/study/review" element={<StudyReviewContainer />} />
+						<Route path="/study/me" element={<StudyMeContainer />} />
 						<Route path="/study/class" element={<StudyClassContainer />} />
 						<Route path="/study/class/:_idsection" element={<StudyClassContainer />} />
 						<Route path="/study/student/:_iduser" element={<StudyStudentContainer />} />

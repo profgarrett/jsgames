@@ -1,7 +1,8 @@
-import React, { ReactElement, useState } from 'react';
+import React, { ReactElement, ReactNode, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { IBookHub, sameSlug } from './PageBookHub';
+import './book_home.css';
 
 interface IPageBookContentsProps {
 	hub: IBookHub;
@@ -9,6 +10,9 @@ interface IPageBookContentsProps {
 	// Index into hub.sections of the module holding the current page, or -1
 	// when the page is not listed (e.g. the hub page itself).
 	currentSectionIndex: number;
+	// A small status icon for each chapter (PageView.tsx: the student's mark,
+	// or an empty ring for visitors). Optional; null leaves the space empty.
+	statusFor?: (chapterSlug: string) => ReactNode;
 }
 
 /*
@@ -21,7 +25,7 @@ interface IPageBookContentsProps {
 	behind a "Contents" button (see book_theme.css). PageView.tsx keys this
 	component on the page slug, so both reset when the reader moves on.
 */
-export default function PageBookContents({ hub, currentSlug, currentSectionIndex }: IPageBookContentsProps): ReactElement {
+export default function PageBookContents({ hub, currentSlug, currentSectionIndex, statusFor }: IPageBookContentsProps): ReactElement {
 	const [open, setOpen] = useState(false);
 	const [expanded, setExpanded] = useState<Record<number, boolean>>({});
 
@@ -40,7 +44,7 @@ export default function PageBookContents({ hub, currentSlug, currentSectionIndex
 			</button>
 
 			<div className='book-contents-body'>
-				<Link to={`/pages/${hub.rootSlug}`} className='book-contents-label'>Course Homepage</Link>
+				<Link to={`/pages/${hub.rootSlug}`} className='book-contents-label'>Book home</Link>
 
 				{hub.sections.map((section, index) => {
 					const sectionOpen = isExpanded(index);
@@ -71,6 +75,7 @@ export default function PageBookContents({ hub, currentSlug, currentSectionIndex
 													className={`book-contents-link${isCurrent ? ' is-current' : ''}`}
 													aria-current={isCurrent ? 'page' : undefined}
 												>
+													{statusFor ? <span className='book-contents-status'>{statusFor(chapter.slug)}</span> : null}
 													<span className='book-contents-code'>{chapter.code ?? ''}</span>
 													<span className='book-contents-text'>{chapter.title}</span>
 												</Link>

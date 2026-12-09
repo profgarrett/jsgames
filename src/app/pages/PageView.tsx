@@ -29,7 +29,13 @@ import { CustomPre, CustomCode } from './PageCodeBlock';
 import LiveQuizInstructor from './LiveQuizInstructor';
 import LiveQuizHistory from './LiveQuizHistory';
 import { getUserFromBrowser } from './../components/Authentication';
-import { chapterFromSlug, sessionUrl } from './../study/studyFormat';
+import { chapterFromSlug } from './../study/studyFormat';
+import MarkIcon from './../study/MarkIcon';
+import { tutorialsForChapter } from './../../shared/chapterTutorials';
+import ChapterStudyBar from './ChapterStudyBar';
+import { ChapterStatusIcon, LockIcon } from './StatusBits';
+import { combinedStatus, loginUrl } from './bookStatus';
+import { isSignedIn, useStudyDashboard, useTutorialProgress } from './useStudyData';
 import './pageview_toc_style.css'; // Import the CSS file for TOC styling
 import './book_theme.css'; // Book layout and typography; loaded after, so it wins ties
 import { AnchorHTMLAttributes, ImgHTMLAttributes } from 'react';
@@ -429,11 +435,15 @@ function PageView({ page }: IPageViewProps): ReactElement {
 			: quizQuestions.length > 0
 				? `Start quiz (${quizQuestions.length})`
 				: `Flashcards (${flashcards.length})`;
-	// 'read' | 'practice' | 'results' | 'live' | 'history' -- the modes are mutually exclusive.
-	// 'practice' covers both flashcards and quizzing -- see PagePractice.tsx,
-	// which owns choosing which modules to pull from and then flashcards vs.
-	// quiz within them.
-	const [mode, setMode] = useState<'read' | 'practice' | 'results' | 'live' | 'history'>('read');
+	// 'read' | 'flashcards' | 'practice' | 'results' | 'live' | 'history' -- the modes are mutually exclusive.
+	// 'flashcards' is the students' flashcard deck, opened from under the Key
+	// Terms list. 'practice' is the admin's full PagePractice flow: flashcards,
+	// the untracked quiz, and the Word / Blackboard exports. Students answer
+	// questions in the chapter's tracked Definitions and Problems levels instead
+	// (ChapterStudyBar.tsx).
+	const [mode, setMode] = useState<'read' | 'flashcards' | 'practice' | 'results' | 'live' | 'history'>('read');
+	// The chapter's list of Excel tutorials, opened from the study bar.
+	const [tutorialsOpen, setTutorialsOpen] = useState(false);
 	// The results panel is for the admin (profgarrett) only. The API enforces
 	// this as well; hiding the button just keeps it out of everyone else's way.
 	const isAdmin = getUserFromBrowser().isAdmin;
@@ -442,6 +452,7 @@ function PageView({ page }: IPageViewProps): ReactElement {
 	useEffect(() => {
 		renderedFirstH1.current = false;
 		setMode('read');
+		setTutorialsOpen(false);
 		setExamResults(new Map());
 	}, [markdown_content]);
 
@@ -458,6 +469,22 @@ function PageView({ page }: IPageViewProps): ReactElement {
 	*/
 	const hub = useBookHub(page?.slug ?? '');
 	const hasContents = hub !== null && hub.sections.length > 0;
+
+	/*
+		The signed-in student's marks (for the study bar and the contents
+		panel) and progress on this chapter's Excel tutorials. Visitors get
+		neither -- every study tool asks them to sign in -- and see an empty
+		ring beside each chapter in the contents.
+	*/
+	const signedIn = isSignedIn();
+	const slugCourse = (page?.slug ?? '').split('/')[0];
+	const dashboard = useStudyDashboard(slugCourse.startsWith('course_') ? slugCourse : '');
+	const studyChapter = useMemo(() => chapterFromSlug(page?.slug ?? ''), [page?.slug]);
+	const tutorialCodes = useMemo(
+		() => (studyChapter ? tutorialsForChapter(studyChapter.course, studyChapter.folder) : []),
+		[studyChapter],
+	);
+	const tutorials = useTutorialProgress(tutorialCodes);
 	const chapter = useMemo(() => getChapterCode(page?.slug ?? ''), [page?.slug]);
 	const chapterContext = useMemo(() => findChapterContext(hub, page?.slug ?? ''), [hub, page?.slug]);
 	const sectionNumbers = useMemo(() => {
@@ -588,7 +615,21 @@ function PageView({ page }: IPageViewProps): ReactElement {
 		return () => document.body.classList.remove('book-theme-body');
 	}, []);
 
+	// Flashcards and the admin tools replace the reading, so start them at the
+	// top: the flashcards button sits at the very foot of the chapter.
+	useEffect(() => {
+		if (mode !== 'read') window.scrollTo(0, 0);
+	}, [mode]);
+
 	if (page === null) return <></>;
+
+	// Back from the flashcards to the Key Terms list they were opened from.
+	const exitFlashcards = (): void => {
+		setMode('read');
+		const keyTerms = tocEntries.find((entry) => KEY_TERMS_ID_RE.test(entry.id));
+		if (keyTerms) window.requestAnimationFrame(() => document.getElementById(keyTerms.id)?.scrollIntoView());
+	};
+	const pagePath = `/pages/${page.slug}`;
 
 	const renderHeading = (level: 1 | 2 | 3 | 4 | 5 | 6) => ({ children }: { children?: React.ReactNode }) => {
 		const text = getTextContent(children);
@@ -632,39 +673,53 @@ function PageView({ page }: IPageViewProps): ReactElement {
 		code: CustomCode,
 	};
 
-	// Practice and admin tools sit under the chapter title. In the practice,
-	// results, live and history modes there is no title, so they move to the
-	// top of the column, where "Back to reading" is easy to find.
-	// Scored study levels for a course chapter (src/app/study/): these move the
-	// student's review schedule and show on their dashboard. Optional, never locked.
-	const studyChapter = chapterFromSlug(page?.slug ?? '');
-	const studyLinks = studyChapter && mode === 'read' ? (
-		<>
-			{ flashcards.length > 0 ? (
-				<Link className='book-button' to={sessionUrl(studyChapter.course, 'level1', studyChapter.folder)}>
-					Level 1: Definitions
-				</Link>
-			) : null }
-			{ quizQuestions.length > 0 ? (
-				<Link className='book-button' to={sessionUrl(studyChapter.course, 'level2', studyChapter.folder)}>
-					Level 2: Multiple choice
-				</Link>
-			) : null }
-		</>
+	/*
+		Under the chapter title: the study bar (Definitions, Problems and any
+		Excel tutorials, each with the student's status -- ChapterStudyBar.tsx),
+		then the site admin's own tools. The study tools are tracked, optional
+		and never locked; they ask visitors to sign in. In the practice,
+		results, live and history modes there is no title, so the admin tools
+		move to the top of the column, where "Back to reading" is easy to find.
+	*/
+	const chapterSummary = studyChapter ? dashboard?.chapters.find((c) => c.folder === studyChapter.folder) : undefined;
+	const studyBar = studyChapter ? (
+		<ChapterStudyBar
+			course={studyChapter.course}
+			folder={studyChapter.folder}
+			pagePath={pagePath}
+			termCount={flashcards.length}
+			questionCount={quizQuestions.length}
+			tutorialCodes={tutorialCodes}
+			signedIn={signedIn}
+			definitions={chapterSummary?.definitions}
+			questions={chapterSummary?.questions}
+			tutorials={tutorials}
+			tutorialsOpen={tutorialsOpen}
+			onToggleTutorials={() => setTutorialsOpen((open) => !open)}
+		/>
 	) : null;
 
-	const practiceButtons = showPracticeButton ? (
+	// Each chapter's status beside it in the contents panel: an empty ring for
+	// visitors, the student's combined mark once their dashboard has loaded.
+	const contentsStatus = (chapterSlug: string): React.ReactNode => {
+		if (!signedIn) return <MarkIcon mark='none' />;
+		if (!dashboard) return null;
+		const folder = chapterFromSlug(chapterSlug)?.folder;
+		return <ChapterStatusIcon status={combinedStatus(dashboard.chapters.find((c) => c.folder === folder))} />;
+	};
+
+	const practiceButtons = isAdmin && showPracticeButton ? (
 		<div className='book-actions'>
-			{ studyLinks }
 			<button
 				type='button'
-				className={`book-button${mode === 'practice' ? ' is-active' : ''}`}
+				className={`book-button book-button-admin${mode === 'practice' ? ' is-active' : ''}`}
 				onClick={() => toggleMode('practice')}
 				aria-pressed={mode === 'practice'}
+				title={practiceButtonLabel}
 			>
 				{ mode === 'practice'
 					? 'Back to reading'
-					: practiceButtonLabel }
+					: 'Practice and export' }
 			</button>
 
 			{isAdmin && quizQuestions.length > 0 ? (
@@ -726,12 +781,15 @@ function PageView({ page }: IPageViewProps): ReactElement {
 					hub={hub}
 					currentSlug={page.slug}
 					currentSectionIndex={chapterContext?.sectionIndex ?? -1}
+					statusFor={contentsStatus}
 				/>
 			) : null}
 
 			<main className={`book-main markdown-page${chapter ? ' is-chapter' : ''}`} style={chapterStyle}>
-				{mode !== 'read' ? practiceButtons : null}
-				{mode === 'live' ? (
+				{mode !== 'read' && mode !== 'flashcards' ? practiceButtons : null}
+				{mode === 'flashcards' ? (
+					<PagePractice page={page} flashcardsOnly onExit={exitFlashcards} exitLabel='Back to reading' />
+				) : mode === 'live' ? (
 					<LiveQuizInstructor quizQuestions={quizQuestions} flashcards={flashcards} page={page.slug} />
 				) : mode === 'history' ? (
 					<LiveQuizHistory page={page.slug} />
@@ -745,6 +803,7 @@ function PageView({ page }: IPageViewProps): ReactElement {
 						{ /* moduleLabel ? <div className='chapter-module'>{moduleLabel}</div> : null */ }
 						{chapter ? <div className='chapter-label'>Chapter {chapter.code}</div> : null}
 						{chapterTitle ? <h1 className='chapter-title'><InlineMarkdown>{chapterTitle}</InlineMarkdown></h1> : null}
+						{studyBar}
 						{practiceButtons}
 
 						{outcomes.length > 0 ? (
@@ -768,6 +827,21 @@ function PageView({ page }: IPageViewProps): ReactElement {
 							{ reading_with_key_terms }
 						</ReactMarkdown>
 					</div>
+
+					{/* The Key Terms list closes every reading that has terms; its flashcards go right under it. */}
+					{flashcards.length > 0 ? (
+						<div className='key-terms-actions'>
+							{signedIn ? (
+								<button type='button' className='book-button' onClick={() => setMode('flashcards')}>
+									Study these {flashcards.length} terms as flashcards
+								</button>
+							) : (
+								<Link className='book-button' to={loginUrl(pagePath)}>
+									<LockIcon />Sign in to study these terms as flashcards
+								</Link>
+							)}
+						</div>
+					) : null}
 
 					{chapterContext && (chapterContext.previous || chapterContext.next) ? (
 						<nav className='chapter-nav' aria-label='Chapter navigation'>

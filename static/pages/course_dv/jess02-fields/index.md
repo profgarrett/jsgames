@@ -1,11 +1,11 @@
-# Halyard, Week 2: What the Fields Mean
+# Hart Outdoors, Week 2: What the Fields Mean
 
-*Halyard* follows Jess Romano, the first data analyst at Halyard Outfitters, a kayak and bike rental company in Morgantown.
+*Hart Outdoors* follows Jess Romano, the first data analyst at Hart Outdoors, a family-owned kayak and bike rental company in Morgantown.
 
 **Goes with**: [dv10. Understand data values](/pages/course_dv/dv10-datavalues/index), [sql01](/pages/course_dv/sql01-introduction/index), [sql02](/pages/course_dv/sql02-selectfromorderby/index), and [sql03](/pages/course_dv/sql03-functions/index)
 
 **Files**:
-- [halyard.db](halyard.db), a copy of Halyard's point-of-sale (POS) database for SQLite. Open it with DB Browser for SQLite, the same way you open the docks database in sql02.
+- [hart.db](hart.db), a copy of Hart Outdoors' point-of-sale (POS) database for SQLite. Open it with DB Browser for SQLite, the same way you open the docks database in sql02.
 
 
 ## Chapter 2: What the Fields Mean
@@ -20,27 +20,45 @@ Dale looked at the chart for about four seconds.
 
 "It might be," Jess said. "But that month is about fourteen thousand dollars higher than the next-best August. I'd like to know what's in it before we put it in front of the bank."
 
-Dale looked at Claire. Claire looked at Dale. Something passed between them that Jess guessed had been passing between them for thirty years.
+Dale looked at Donna. Donna looked at Dale. Something passed between them that Jess guessed had been passing between them for thirty years.
 
 "Get her the real data," Dale said, and went downstairs to argue with a forklift.
 
 ---
 
-The real data lived with Coastline POS Systems, the company that ran the tablets at every rental counter. It took Claire two phone calls and one politely threatening email, but on Wednesday a file arrived: `halyard.db`, a read-only SQLite copy of every rental since January 2021.
+The real data lived with Coastline POS Systems, the company that ran the tablets at every rental counter. It took Donna two phone calls and one politely threatening email, but on Wednesday a file arrived: `hart.db`, a read-only SQLite copy of every rental since January 2021.
 
-Six tables. Locations. Customers. Gear. Rentals. Employees. And a weather table, which surprised Jess until Claire explained that Coastline had added it in 2021 as a "free feature." It pulled daily readings from the weather station at the Morgantown Lock and Dam, a few hundred yards downriver from the Wharf.
+Six tables. Locations. Customers. Gear. Rentals. Employees. And a weather table, which surprised Jess until Donna explained that Coastline had added it in 2021 as a "free feature." It pulled daily readings from the weather station at the Morgantown Lock and Dam, a few hundred yards downriver from the Wharf.
 
-Donna brought over the data dictionary. It was laminated. It was dated 2016.
+Then Donna brought over the data dictionary. It was laminated. It was dated 2016.
 
-"This is what the fields mean," she said. "Coastline gave it to us when we switched systems."
+"This is what the fields mean," she said. "Coastline gave it to us when we switched systems. If you want to know how the counter really works, go down and ask the Wharf manager. He'll show you."
 
-Jess thanked her and propped it against her monitor. Then she walked down to the Wharf shop to find out what the fields *actually* meant.
+Jess thanked her and propped the card against her monitor. Then she walked down to the Wharf shop to find out what the fields *actually* meant.
 
 ---
 
-In January the Wharf was a bike shop with kayaks hanging from the ceiling like sleeping bats. Luis Ortega had run it for eleven years. He showed Jess the counter tablet, which had a cracked corner and a sticker that said NO WAKE.
+In January the Wharf was a bike shop with kayaks hanging from the ceiling like sleeping bats. The manager was behind the counter with his back to the door, fixing a tag scanner with a butter knife. When the bell rang, he turned around.
 
-"Customer walks up," Luis said. "You scan the tag on the boat or bike. That's the gear ID. Pick the time, two hours, four, all day. It figures the price. If they've got an account you look them up. If they don't, you hit Walk-up and skip it."
+It was the boy from the photograph in Dale's office, four years older, with a beard he hadn't had before and the same grin. The grin lasted about half a second. Then it went somewhere else.
+
+"Jess," Jed Hart said.
+
+"Jed."
+
+They had been in the same homeroom at University High School for four years. They had started at WVU the same fall, lived two floors apart, and spent most of that first year studying together in the library, eating cereal at midnight, and almost, Jess sometimes thought, being something more. Then in the spring he went home for a weekend and didn't come back. She called. She texted. She called again. Eventually she heard from someone else that Jed Hart had dropped out to work for his family, and she stopped calling.
+
+"Mom said she hired a Jess," he said. "I didn't think it'd be you. I figured you'd be in Pittsburgh by now."
+
+"So did I."
+
+There was a pause long enough to paddle a canoe through.
+
+"I'm supposed to learn how the counter works," Jess said.
+
+"Right. Yeah." He seemed relieved to have something to do with his hands. He had worked at the Wharf for more than three years and managed it for the last two, and he showed her the counter tablet as if she were any new hire. It had a cracked corner and a sticker that said NO WAKE.
+
+"Customer walks up," Jed said. "You scan the tag on the boat or bike. That's the gear ID. Pick the time, two hours, four, all day. It figures the price. If they've got an account you look them up. If they don't, you hit Walk-up and skip it."
 
 "So a walk-up rental has no customer ID?"
 
@@ -50,15 +68,25 @@ Jess looked down at the laminated card in her hand. *customer_id: Customer who r
 
 "And the hours," she said. "Is that how long they're out?"
 
-Luis laughed. "That's what they *pay* for. Nobody takes a four-hour boat for four hours. They take it for two and a half and come back sunburned."
+Jed laughed, and for a second he sounded like the person she used to know. "That's what they *pay* for. Nobody takes a four-hour boat for four hours. They take it for two and a half and come back sunburned."
 
 Jess wrote it down. The dictionary said *billed_hours: hours on the water.* The dictionary was wrong twice, and she had been holding it for ten minutes.
 
-That was the thing her dv10 professor had kept hammering: the errors that matter are silent. The software would happily average billed hours and call it "time on the water." It would count walk-up rentals as a customer named NULL. It would never warn her.
+She was at the door when he said, "Hey. If you really want to understand this place, you should see it from the water. I could take you out in a kayak sometime."
+
+Jess looked past him, through the front window, at the Monongahela. It was gray and fast and had chunks of ice in it.
+
+"It's January," she said.
+
+"We have drysuits."
+
+"I'm good," Jess said. "Thanks." She was not getting into a boat with someone who hadn't managed to return a phone call in four years. She went back upstairs.
 
 ---
 
-Back upstairs, she opened `halyard.db` and went field by field, the way she had been taught. Three questions for every column. How is it stored? What kind of value is it? What do its values mean?
+That was the thing her dv10 professor had kept hammering: the errors that matter are silent. The software would happily average billed hours and call it "time on the water." It would count walk-up rentals as a customer named NULL. It would never warn her.
+
+Back at her desk, she opened `hart.db` and went field by field, the way she had been taught. Three questions for every column. How is it stored? What kind of value is it? What do its values mean?
 
 The weather table was the first surprise. `rain` was a number. `snow` was stored as text, which meant the database would sort `10.0` before `2.6`, and any math on it would need a conversion first. Dates throughout the database were text too, in a `YYYY-MM-DD` format that at least sorted correctly. She made a note: *substr() on dates for year and month.*
 
@@ -74,11 +102,11 @@ ZIP codes were stored as text, which was correct. But scrolling through, she fou
 
 `status` was supposed to be *Complete or Refund*, according to the laminated card. She ran `SELECT DISTINCT status` and got back a small family of spellings, some capitalized, some not, and a NULL that the card didn't mention at all.
 
-She was starting a list. Claire had asked for "a quick check," and Jess could already see it turning into a document. She opened a spreadsheet and gave it five columns: field, problem type, example, how many rows, and what to do about it. Missing values. Invalid values. Inconsistent coding. Storage problems. Outliers.
+She was starting a list. Donna had asked for "a quick check," and Jess could already see it turning into a document. She opened a spreadsheet and gave it five columns: field, problem type, example, how many rows, and what to do about it. Missing values. Invalid values. Inconsistent coding. Storage problems. Outliers.
 
 Outliers were last. She saved them for last because she already suspected where the Wharf's giant August had come from, and she wanted to be wrong.
 
-She checked the price list Claire had given her, the 2023 one, taped to the wall above the coffee maker. The most expensive single thing Halyard rented was a multi-day canoe or tandem kayak trip, a few hundred dollars at most. Group packages for church groups and corporate retreats could cost more, but those were rare, and Claire booked every one of them herself.
+She checked the 2023 price list taped to the wall above the coffee maker. The most expensive single thing Hart Outdoors rented was a multi-day canoe or tandem kayak trip, a few hundred dollars at most. Group packages for church groups and corporate retreats could cost more, but those were rare, and Donna booked every one of them herself.
 
 Jess typed:
 
@@ -90,12 +118,14 @@ The first row had a five-digit number in the amount column.
 
 She stared at it. Then she looked up the gear ID in the gear table, checked the billed hours, found the right line on the price list, and did the arithmetic on a sticky note.
 
-"Luis," she said into her phone a minute later, "do you remember a three-day tandem trip in August of 2022?"
+She picked up her phone. His number was still in it. She had never quite gotten around to deleting it, and she was annoyed to discover that now.
+
+"Jed," she said when he answered on the first ring, "do you remember a three-day tandem trip in August of 2022?"
 
 
 ## Application Problem: What the Fields Mean
 
-This week you are Jess, building the data quality log for Claire. You'll use SQL to check Halyard's fields one at a time.
+This week you are Jess, building the data quality log for Donna. You'll use SQL to check Hart Outdoors' fields one at a time.
 
 **Time**: about 60–90 minutes.
 
@@ -116,7 +146,7 @@ This week you are Jess, building the data quality log for Claire. You'll use SQL
 | customers.state | Two-letter state abbreviation |
 | customers.zip | Five-digit ZIP code |
 
-### Halyard price list (2023)
+### Hart Outdoors price list (2023)
 
 | Gear type | 2 hours | 4 hours | Day (8 hours) | Multi-day, per day |
 |---|--:|--:|--:|--:|
@@ -132,7 +162,7 @@ A 24-hour rental is one day, 48 hours is two days, and 72 hours is three days. P
 
 ### Tasks
 
-1. **Explore the database.** Open [halyard.db](halyard.db) in DB Browser for SQLite. How many tables are there? How many rows are in `rentals`? (`SELECT COUNT(*) FROM rentals`)
+1. **Explore the database.** Open [hart.db](hart.db) in DB Browser for SQLite. How many tables are there? How many rows are in `rentals`? (`SELECT COUNT(*) FROM rentals`)
 
 2. **Storage types.** In the **Database Structure** tab, look at the `weather` table. Which numeric-looking fields are stored as `TEXT`? Why does that matter if you sort or average them?
 
@@ -142,7 +172,7 @@ A 24-hour rental is one day, 48 hours is two days, and 72 hours is three days. P
 
 5. **Status values.** List the distinct values of `status` in `rentals`. How many distinct non-missing values are there? How many rentals have a missing status (`WHERE status IS NULL`)? Then use `lower()` to count every rental whose status means "complete," however it is spelled.
 
-6. **Missing customers.** How many rentals have no `customer_id`? Based on what Luis told Jess, is this a data error?
+6. **Missing customers.** How many rentals have no `customer_id`? Based on what Jed told Jess, is this a data error?
 
 7. **Outliers.** Run `SELECT * FROM rentals ORDER BY amount DESC LIMIT 10`.
    - What is the `rental_id` of the largest amount? What are its `gear_id` and `billed_hours`?
@@ -155,11 +185,11 @@ A 24-hour rental is one day, 48 hours is two days, and 72 hours is three days. P
 
 ### Deliverable: the data quality log
 
-Create a spreadsheet for Claire with at least **six** issues you found. Use these columns:
+Create a spreadsheet for Donna with at least **six** issues you found. Use these columns:
 
 | Table.field | Problem type | Example value | Rows affected | Recommended action |
 |---|---|---|---|---|
 
 Problem types: storage type, coding, missing, invalid, outlier, or dictionary error. For "Recommended action," remember dv10: investigate before deleting. At least one row should be a place where the 2016 data dictionary is wrong or out of date.
 
-Keep your SQL file. You will use `halyard.db` again in weeks 3 and 4.
+Keep your SQL file. You will use `hart.db` again in weeks 3 and 4.

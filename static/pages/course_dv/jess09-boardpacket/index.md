@@ -1,25 +1,29 @@
-# Halyard, Week 9: The Board Packet
+# Hart Outdoors, Week 9: The Board Packet
 
-*Halyard* follows Jess Romano, the first data analyst at Halyard Outfitters, a kayak and bike rental company in Morgantown.
+*Hart Outdoors* follows Jess Romano, the first data analyst at Hart Outdoors, a family-owned kayak and bike rental company in Morgantown.
 
 **Goes with**: [dv31. Visual channels](/pages/course_dv/dv31-visualchannels/index) and [tb02. Tableau basic charts](/pages/course_dv/tb02-basic-charts/index)
 
 **Files**:
 - [board_packet_2023.png](board_packet_2023.png), the charts from last year's board packet
-- [halyard_clean.xlsx](../jess06-summer/halyard_clean.xlsx), the cleaned data (use the `rentals`, `gear`, `locations`, and `weather` sheets)
+- [hart_clean.xlsx](../jess06-summer/hart_clean.xlsx), the cleaned data (use the `rentals`, `gear`, `locations`, and `weather` sheets)
 
 
 ## Chapter 9: The Board Packet
 
 Kyle's chart had a lie factor of 11.5. The bars exaggerated the growth more than eleven times over, and the number on top of the 2022 bar still included Ray's typo. Jess's version, with a zero baseline and corrected data, looked almost boring next to it. Renee Adeyemi had apparently found it very persuasive.
 
+A week later Renee called again.
+
+"The bridge loan looks good," she said. "But Dale called me yesterday. He still wants a seventh location." She sounded like someone who had known Dale a long time. "That's a much bigger loan, and a much bigger conversation. If you want to have it, the committee meets in April. Bring me the kind of charts your board sees. The real ones. Location by location."
+
 ---
 
-Halyard's board met four times a year in the conference room above the Wharf. It had five members: Dale, Marty, Claire, and two outside directors. One was Bev Hartley, who had run outdoor recreation programs at the university for thirty years. The other was a retired hardware store owner from Fairmont named Sal, who had loaned Dale the money for his first trailer in 2009 and had been on the board ever since.
+The board of Hart Outdoors met four times a year in the conference room above the Wharf. It had five members: Dale, Donna, Marty, and two outside directors. One was Bev Callahan, who had run outdoor recreation programs at the university for thirty years. The other was a retired hardware store owner from Fairmont named Sal, who had loaned Dale the money for his first trailer in 1995 and had been on the board ever since.
 
-The spring meeting was in two weeks. Claire handed Jess last year's board packet.
+The spring meeting was in two weeks. Marty handed Jess last year's board packet.
 
-"Kyle made these too," she said. "Dad loved them. Nobody else could read them."
+"Kyle made these too," he said. "My son. Dale loved them. Nobody else could read them."
 
 The first page had three charts across the top.
 
@@ -27,7 +31,7 @@ The first was a pie chart of revenue by gear type. Eight slices, each pulled sli
 
 Jess tried to answer a simple question from the pie: which gear type earned the second-most money? Two slices looked about the same size. The single kayaks were obviously the biggest, but after that... she tilted her head. She held a ruler against the screen. She gave up.
 
-"Marty," she asked at lunch, "how do you read the board packet?"
+"How do you read these?" she asked.
 
 "I don't," Marty said. "I read the tables in the back. The charts are decoration."
 
@@ -45,7 +49,7 @@ So Jess rebuilt the packet in Tableau.
 
 ---
 
-Revenue by gear type became a horizontal bar chart, sorted from highest to lowest. Every bar started at the same baseline, so the question that had defeated her with the pie answered itself in under a second. She colored one bar Halyard blue and left the rest gray, because color is a preattentive attribute. The eye goes to the one thing that's different before the brain decides to look.
+Revenue by gear type became a horizontal bar chart, sorted from highest to lowest. Every bar started at the same baseline, so the question that had defeated her with the pie answered itself in under a second. She colored one bar Hart Outdoors blue and left the rest gray, because color is a preattentive attribute. The eye goes to the one thing that's different before the brain decides to look.
 
 Location revenue became a line chart by month, one line per shop, with the 2023 drop at Star City impossible to miss.
 
@@ -53,7 +57,7 @@ Then she started asking questions the old packet had never asked.
 
 How long do people actually keep a boat or bike? She built a histogram of actual rental duration, the real time between checkout and return, not the billed hours. She binned it into one-hour slices. A histogram is not a bar chart of categories. It's a continuous measurement chopped into ranges, and the shape tells the story. The shape surprised her.
 
-When are the shops busiest? She made a heat map with day of the week across the top, hour of the day down the side, and rental count as color intensity. One cell glowed darker than all the others. When she showed it to Luis, he just nodded wearily. "Tell me about it," he said. "We need two more people on that shift, and I've been saying it for three years."
+When are the shops busiest? She made a heat map with day of the week across the top, hour of the day down the side, and rental count as color intensity. One cell glowed darker than all the others. When she showed it to Jed, he just nodded wearily. "Tell me about it," he said. "We need two more people on that shift, and I've been saying it for three years." Then he looked at the heat map a little longer and said, "Can I get a copy of that? For Keisha?"
 
 Does weather matter? She brought the weather table into her Tableau data source and related it to rentals on the date. Then she plotted one dot per day: high temperature across the bottom, number of rentals up the side. The cloud of dots told her something. She thought of Marty's question about rainy Saturdays, and of how much she still didn't know.
 
@@ -73,6 +77,28 @@ Then his eyes drifted back to the old page and stopped on Kyle's rainbow area ch
 
 Marty looked at it a moment longer. Then he set the page down without saying anything, and went back to the heat map.
 
+---
+
+That afternoon there was a crash downstairs, the hollow metal sound of a kayak hitting concrete.
+
+Jess got to the top of the stairs in time to see Jed running across the shop floor. Dale was sitting on the bottom rung of a boat rack with one hand pressed flat against his chest. His face was the color of the river in January.
+
+"I'm fine," Dale was saying. "Just got dizzy. Everybody stop looking at me."
+
+Nobody stopped looking at him. Donna was already coming down the stairs with her car keys in her hand, and she did not ask him whether he wanted to go to the hospital. Twenty minutes later they were at Ruby Memorial.
+
+It wasn't a heart attack. It was an irregular heartbeat, the doctors said, the kind that could turn into something worse if he ignored it. They kept him overnight, gave him a new prescription, and told him, again, to lift less, worry less, and slow down. Donna said later that he had laughed at that part, and that the cardiologist had not.
+
+Jess stayed at the office until nine, pretending to work. At 11:40 her phone buzzed.
+
+*They're keeping him overnight. He's okay. He's complaining about the Jell-O, so he's definitely okay.*
+
+She typed *Do you need anything?*
+
+The reply took a long time. *Can you just talk to me for a while?*
+
+She called him. They talked until almost two in the morning, about nothing much: high school teachers, the cereal machine in their old dorm, the time Dale had driven a trailer of kayaks into the Wharf's awning. Neither of them said anything about the board meeting, or the bank, or what would happen to the company if Dale's heart did not slow down. When they finally hung up, Jess lay in the dark and realized she was no longer thinking about Pittsburgh at all.
+
 
 ## Application Problem: The Board Packet
 
@@ -80,9 +106,9 @@ This week you are Jess, rebuilding the board packet in Tableau using channels pe
 
 **Time**: about 60–90 minutes.
 
-**Write down your answers** to every numbered task. The in-class quiz will ask for the specific findings from your charts. Save your workbook as `halyard_board_v1.twbx`.
+**Write down your answers** to every numbered task. The in-class quiz will ask for the specific findings from your charts. Save your workbook as `hart_board_v1.twbx`.
 
-**Setup**: Connect Tableau to [halyard_clean.xlsx](../jess06-summer/halyard_clean.xlsx). Relate `rentals` to `gear` (on `gear_id`), `locations` (on `location_id`), and `weather` (on `rental_date` = `date`). Unless a task says otherwise, filter every sheet to `YEAR(rental_date)` = 2023 and `status` = Complete.
+**Setup**: Connect Tableau to [hart_clean.xlsx](../jess06-summer/hart_clean.xlsx). Relate `rentals` to `gear` (on `gear_id`), `locations` (on `location_id`), and `weather` (on `rental_date` = `date`). Unless a task says otherwise, filter every sheet to `YEAR(rental_date)` = 2023 and `status` = Complete.
 
 ### Tasks
 

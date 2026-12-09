@@ -135,7 +135,7 @@ const WIDGETS: Record<string, React.FC> = {
 
 	rehype-sanitize strips raw <details> tags from page markdown, so this is
 	how an author adds a click-to-expand section (for example, the full prose
-	chapter under a Halyard comic). The first line of the block is the
+	chapter under a Hart Outdoors comic). The first line of the block is the
 	summary and the rest is markdown; see pageDetailsBlock.ts for the format.
 	Fenced code inside the body still goes through CustomPre.
 */

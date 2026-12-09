@@ -1,33 +1,33 @@
-# Halyard, Week 3: The Total Row
+# Hart Outdoors, Week 3: The Total Row
 
-*Halyard* follows Jess Romano, the first data analyst at Halyard Outfitters, a kayak and bike rental company in Morgantown.
+*Hart Outdoors* follows Jess Romano, the first data analyst at Hart Outdoors, a family-owned kayak and bike rental company in Morgantown.
 
 **Goes with**: [dv20. Understand table structure](/pages/course_dv/dv20-tablestructure/index), [dv21. Aggregation and joins](/pages/course_dv/dv21-aggregationjoins/index), [sql04. Aggregation](/pages/course_dv/sql04-aggregation/index), and [sql05. Joins](/pages/course_dv/sql05-joins/index)
 
 **Files**:
 - [dale_revenue_2021-2023.xlsx](dale_revenue_2021-2023.xlsx), Dale's revenue summary
-- [halyard.db](../jess02-fields/halyard.db), the same POS database from week 2
+- [hart.db](../jess02-fields/hart.db), the same POS database from week 2
 
 
 ## Chapter 3: The Total Row
 
-Luis remembered the trip.
+Jed remembered the trip.
 
 "Older couple from Ohio," he said. "Three days down to Point Marion and back, camping on the bank. Two hundred twenty-five bucks for the tandem. Ray rang it up. That was his first weekend on the counter."
 
 The POS had it as $22,500.00. Ray had typed the number without the decimal point. The tablet hadn't complained, because nothing in the system said a kayak couldn't cost as much as a used car. For eighteen months, that one typo had been the best August the Wharf ever had.
 
-The second-largest amount in the database was real. It was $14,800 for a three-day corporate retreat at Point Marion in June 2022, sixty people and every boat Gary Wolfe could find. Claire had booked it herself. Gary still talked about it. It explained Point Marion's spike, and it was a legitimate outlier: rare, enormous, and exactly the kind of record you would never want to delete just because it looked strange.
+The second-largest amount in the database was real. It was $14,800 for a three-day corporate retreat at Point Marion in June 2022, sixty people and every boat Gary Wolfe could find. Donna had booked it herself. Gary still talked about it. It explained Point Marion's spike, and it was a legitimate outlier: rare, enormous, and exactly the kind of record you would never want to delete just because it looked strange.
 
-Jess's data quality log ran to eleven rows by Friday. West Virginia was spelled four different ways. Hundreds of out-of-state ZIP codes had lost their leading zeros. More than a thousand rentals had no status at all. Seven thousand rentals had no customer, which turned out to be correct, since walk-ups don't get accounts. The laminated dictionary was wrong or out of date in at least three places. She sent the log to Claire with a note at the top: *None of these are anyone's fault. Most of them are the software's.*
+Jess's data quality log ran to eleven rows by Friday. West Virginia was spelled four different ways. Hundreds of out-of-state ZIP codes had lost their leading zeros. More than a thousand rentals had no status at all. Seven thousand rentals had no customer, which turned out to be correct, since walk-ups don't get accounts. The laminated dictionary was wrong or out of date in at least three places. She sent the log to Donna with a note at the top: *None of these are anyone's fault. Most of them are the software's.*
 
-Claire forwarded it to Dale with one line of her own: *This is why we hired her.*
+Donna forwarded it to Dale with one line of her own: *This is why we hired her.*
 
 ---
 
 On Monday there was a planning meeting.
 
-Dale ran it the way he ran everything, standing up, with a dry-erase marker he never used. Marty Shaw, the CFO, sat at the end of the table with a yellow legal pad. Marty was Dale's brother-in-law and a former loan officer. He was the only person at Halyard who read the footnotes. He did not say much. When he did, people wrote it down.
+Dale ran it the way he ran everything, standing up, with a dry-erase marker he never used. Donna sat beside the window with the master workbook open on her laptop. Marty Shaw, the CFO, sat at the end of the table with a yellow legal pad. Marty was Donna's younger brother and a former loan officer. He was the only person at Hart Outdoors who read the footnotes. He did not say much. When he did, people wrote it down. Jed leaned against the back wall in a fleece with the company logo on it and did not sit down, and Jess was careful not to look at him.
 
 Dale put his summary on the TV.
 
@@ -41,7 +41,7 @@ Jess felt her stomach drop through the floor and into the bike shop.
 
 She had spent a week inside these numbers. She knew roughly what 2023 had been, and she knew roughly what 2021 had been, and the one was not two and a half times the other. Not even close.
 
-Claire caught her expression and raised one eyebrow a millimeter. *Not here.*
+Donna caught her expression and raised one eyebrow a millimeter. *Not here.*
 
 Jess wrote on her pad: *ask for the file.*
 
@@ -63,7 +63,7 @@ Seven rows.
 
 Somewhere along the way, someone had copied the formula down and dragged the range one row too far. Or Kyle had. It didn't matter who. The 2023 number counted every location once, and then counted all of them again through the Total row.
 
-Then she looked at the averages. Dale's company-wide "average dollars per rental" for each year was an `AVERAGE()` of the six location averages. That treated tiny Opekiska, with about a thousand pricey canoe trips a year, as equal to the Wharf, with many times the rentals. An average of averages is only right when every group is the same size, and Halyard's shops were nothing like the same size. The true average had to be total revenue divided by total rentals.
+Then she looked at the averages. Dale's company-wide "average dollars per rental" for each year was an `AVERAGE()` of the six location averages. That treated tiny Opekiska, with about a thousand pricey canoe trips a year, as equal to the Wharf, with many times the rentals. An average of averages is only right when every group is the same size, and the six shops were nothing like the same size. The true average had to be total revenue divided by total rentals.
 
 And "eighteen thousand customers"? She had a feeling about that one too. The count in Dale's sheet was rentals, not people. A regular who came back twelve times was twelve rows, not twelve customers.
 
@@ -95,6 +95,34 @@ The group packages showed up, which she expected. They had no `gear_id` at all. 
 Jess sat back. Somebody, somewhere, was renting kayaks that didn't exist.
 
 She picked up her pen and started a new list. This one had a title: *What Dale's number should be.*
+
+---
+
+The list kept growing, and by Wednesday it had raised a question she couldn't answer from the rentals at all. Revenue was only half of a business. The bank would want to know what it cost to earn.
+
+She asked Donna for the expense side of the master workbook. Donna hesitated for a moment, as if she were deciding something. Then she sent the tab.
+
+Jess put her corrected revenue next to the costs. Against Dale's doubled number, 2023 looked like the best year in company history. Against the real number, Hart Outdoors had lost money. Not a rounding error. Tens of thousands of dollars.
+
+It wasn't hard to see why. Somebody had planned 2023 around a company that was growing twice as fast as it really was. There had been new paddleboards from Riverside, a dozen new e-bikes from TrailWorks, and extra seasonal hires at every shop. Each one made sense if revenue had doubled. Revenue hadn't.
+
+Then she split the costs by shop: each one's lease, staff, insurance, and equipment. Four of the six shops covered their own costs with room to spare. Star City barely did, which was one more reason to find out what had happened in June. And one shop didn't come close. Opekiska's canoe trips were the most expensive rentals the company sold, but the outpost was small, far from everything else, and needed a lease, a shuttle van, a driver, and its own insurance for overnight trips. It had lost money in every year of the data.
+
+Jess looked at the number for a long time. She thought about Hank Moyers, who ran Opekiska and whom she had met exactly once, by phone. She thought about the seasonal staff out there, whose names she didn't know yet.
+
+Then she wrote the sentence she was going to have to say out loud: *Hart Outdoors lost money in 2023, and it needs to close a location.*
+
+---
+
+The email came at 9:14 that night. The subject line was *ice cream?*
+
+*Hey. I know I'm probably the last person you want to hear from, and I know I owe you about four years of phone calls. Kirby's out past University High still does soft serve out of one window and night crawlers out of the other. Saturday? No pressure. —J*
+
+Jess read it three times. She closed her laptop, opened it again, and read it a fourth time.
+
+She thought about Kirby's: the picnic tables, the bait cooler humming next to the ice cream freezer, the summer after junior year when half their class had eaten there every night. She thought about the spreadsheet in the other window, the one that said his family's company was losing money, and about the meeting she was going to have to ask for.
+
+She did not answer. She left it sitting at the top of her inbox and went to bed.
 
 
 ## Application Problem: The Total Row

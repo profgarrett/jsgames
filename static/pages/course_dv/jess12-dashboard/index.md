@@ -1,20 +1,20 @@
-# Halyard, Week 12: A Dashboard for Luis
+# Hart Outdoors, Week 12: A Dashboard for Jed
 
-*Halyard* follows Jess Romano, the first data analyst at Halyard Outfitters, a kayak and bike rental company in Morgantown.
+*Hart Outdoors* follows Jess Romano, the first data analyst at Hart Outdoors, a family-owned kayak and bike rental company in Morgantown.
 
 **Goes with**: [tb12. Data refinements](/pages/course_dv/tb12-data-refinements/index) and [tb22. Dashboards](/pages/course_dv/tb22-dashboards/index)
 
 **Files**:
-- [halyard_clean.xlsx](../jess06-summer/halyard_clean.xlsx), the cleaned data (use `rentals`, `gear`, `locations`, and `customers`)
+- [hart_clean.xlsx](../jess06-summer/hart_clean.xlsx), the cleaned data (use `rentals`, `gear`, `locations`, and `customers`)
 
 
-## Chapter 12: A Dashboard for Luis
+## Chapter 12: A Dashboard for Jed
 
-SPRING23 had brought in $14,775, not $44,000. Peak Social's join had counted every SPRING23 rental three times, once for each channel the campaign ran on. TRAIL10 had run on two channels, so its revenue was doubled. STUDENT had run on one, so it came out right by accident. The real return on SPRING23 was about 3.7 to 1. That was a perfectly good campaign, just not an eleven-to-one miracle. Claire did not triple Peak Social's budget. She did forward Jess's email to them with the subject line *Please read before next invoice.*
+SPRING23 had brought in $14,775, not $44,000. Peak Social's join had counted every SPRING23 rental three times, once for each channel the campaign ran on. TRAIL10 had run on two channels, so its revenue was doubled. STUDENT had run on one, so it came out right by accident. The real return on SPRING23 was about 3.7 to 1. That was a perfectly good campaign, just not an eleven-to-one miracle. Donna did not triple Peak Social's budget. She did forward Jess's email to them with the subject line *Please read before next invoice.*
 
 Gary got his five names for the Point Marion cookout. The top Pennsylvania customer was Sharon Robinson, who had come back about a dozen times in 2023 and who, it turned out, had no idea anyone had noticed.
 
-Dale called the county about the bridge near Star City. The repair was scheduled for completion in August. In the meantime he approved a weekend shuttle van between Star City and the Wharf for the summer, and he drove up to Star City himself to tell Brett Harlan. Jess heard from Claire that the conversation had been short and that Dale had used the word *sorry*, which Claire said had last happened in 2016.
+Dale called the county about the bridge near Star City. The repair was scheduled for completion in August. In the meantime he approved a weekend shuttle van between Star City and the Wharf for the summer, using the van that used to carry canoes at Opekiska. Then he drove up to Star City himself to tell Brett Harlan, against the advice of his cardiologist and his wife. Donna said the conversation had been short and that Dale had used the word *sorry*, which she said had last happened in 2016, and that time it had been to her.
 
 ---
 
@@ -22,7 +22,7 @@ After the board meeting, the location managers wanted their own charts.
 
 They came to Jess one at a time, which is how she found out they had been comparing notes.
 
-Luis wanted to staff his Saturdays by the hour. He'd seen the heat map, and now he wanted it for *his* shop, not the whole company, and he wanted it on the counter tablet.
+Jed wanted to staff his Saturdays by the hour. He'd seen the heat map, and now he wanted it for *his* shop, not the whole company, and he wanted it on the counter tablet.
 
 Keisha wanted to know if the e-bikes were worth what they cost. "Not just total revenue. They cost three times what a hybrid does. Are they earning three times as much per hour on the trail?"
 
@@ -34,13 +34,13 @@ Four managers, four questions, and none of the answers were sitting in a single 
 
 ---
 
-Gary's question needed a **group**. The `state` field had twenty-some values. For his purposes there were really only two kinds of customer: people from the home region of West Virginia and Pennsylvania, and everyone else. In Tableau she could select states and group them into new categories without changing the underlying data. Walk-up customers had no account and no state, so they would show up as their own Null group. That was honest: Halyard simply didn't know where walk-ups were from.
+Gary's question needed a **group**. The `state` field had twenty-some values. For his purposes there were really only two kinds of customer: people from the home region of West Virginia and Pennsylvania, and everyone else. In Tableau she could select states and group them into new categories without changing the underlying data. Walk-up customers had no account and no state, so they would show up as their own Null group. That was honest: the company simply didn't know where walk-ups were from.
 
 Tara's question needed a **calculated field**. The data had a rental start time, but nothing that said *weekend*. Jess wrote a short formula that looked at the day of the week and returned "Weekend" for Saturday and Sunday and "Weekday" for everything else. Now Day Type could go on a chart like any other field.
 
 Keisha's question needed a calculated field too, but a different kind: a *ratio of sums*. Revenue per billed hour for e-bikes meant all e-bike revenue divided by all e-bike billed hours, not an average of each rental's own ratio. She wrote it as `SUM([amount]) / SUM([billed_hours])` so Tableau would aggregate first and divide second. She filtered to completed rentals, since refunds had zero hours and would muddy the ratio.
 
-Then Jess added one more question of her own. Who *are* Halyard's customers? The customer table had a birth year. She made an `Age` field, then used **bins** to chop it into ten-year ranges, the same tool she'd used for rental duration. A histogram of customers by age group, she thought, would help Claire with marketing.
+Then Jess added one more question of her own. Who *are* the company's customers? The customer table had a birth year. She made an `Age` field, then used **bins** to chop it into ten-year ranges, the same tool she'd used for rental duration. A histogram of customers by age group, she thought, would help Donna with marketing.
 
 The histogram looked right at first: a hump in the twenties and thirties, tapering off with age. Then she saw a tiny bar way out on the right edge, far beyond any of the others.
 
@@ -50,19 +50,33 @@ She knew what it was before she looked it up. She'd seen it in week 2 and filed 
 
 ---
 
-Then she put it all together.
+Then she put it all together, and she did it with Jed.
 
-A dashboard is not just several charts on one page. Her dashboard lesson had been clear about that. It's a tool for a specific person to answer specific questions, so the design starts with who is going to use it.
+A dashboard is not just several charts on one page. Her dashboard lesson had been clear about that. It's a tool for a specific person to answer specific questions, so the design starts with who is going to use it. The person was sitting next to her, three evenings in a row, eating cold pizza out of the box and asking questions.
 
-Luis would use it on a tablet at the counter, in the morning, in a hurry. So the location filter went at the very top, big, and applied to every chart on the page at once. Pick "Wharf" and everything became the Wharf. Below it went the heat map of rentals by day and hour, because that was the question he asked most. Next to it was revenue by gear type, and below that, a monthly line.
+"When I open it, what's the first thing you look at?" she asked him.
 
-She added one interaction. Clicking a gear type on the bar chart filtered the heat map to just that gear. Luis could tap "Bike (hybrid)" and see exactly when bikes went out versus boats. That's a dashboard filter action. It looks like magic to a user and takes about fifteen seconds to set up.
+"Who I need on the schedule tomorrow."
 
-She published it so the managers could open it on any device.
+"Then that goes at the top."
+
+Jed would use it on a tablet at the counter, in the morning, in a hurry. So the location filter went at the very top, big, and applied to every chart on the page at once. Pick "Wharf" and everything became the Wharf. Below it went the heat map of rentals by day and hour, because that was the question he asked most. Next to it was revenue by gear type, and below that, a monthly line.
+
+"Can I click on stuff?" Jed asked.
+
+"What do you want to happen when you click?"
+
+He thought about it. "If I tap bikes, show me when bikes go out."
+
+So she added one interaction. Clicking a gear type on the bar chart filtered the heat map to just that gear. That's a dashboard filter action. It looks like magic to a user and takes about fifteen seconds to set up. Jed tapped "Bike (hybrid)" and watched the heat map rearrange itself, and the look on his face was the same one he'd had on the new e-bikes.
+
+"I get it," he said quietly. "I actually get it." He looked at her. "Show me the profit one next. The one I couldn't read in January."
+
+She published the dashboard so the managers could open it on any device.
 
 ---
 
-The next Saturday, Jess stopped by the Wharf on her way to the farmers market. Luis was at the counter with the tablet propped against the register. The dashboard was open, filtered to the Wharf, with the hybrid bikes selected.
+The next Saturday, Jess stopped by the Wharf on her way to the farmers market. Jed was at the counter with the tablet propped against the register. The dashboard was open, filtered to the Wharf, with the hybrid bikes selected.
 
 "Ten to noon," he said, tapping the dark cells. "That's when I need the extra hands for bikes. Boats are later, after lunch, when it warms up. I've been scheduling them backwards."
 
@@ -70,18 +84,38 @@ He looked up at her.
 
 "Can you make it show next Saturday's weather?"
 
-Jess laughed. "Not yet," she said. Then she thought about Marty's question, still sitting unanswered on her list, and stopped laughing.
+Jess laughed. "Not yet."
+
+The bell over the door jingled. A young woman walked in wearing a navy quarter-zip and carrying a leather folder. She had long dark hair and the kind of confidence that made people straighten up. Jess knew her instantly. Kenzie Albright. Freshman year, Brooke Tower, fourth floor. The girl who had baked Jed cookies before every one of his exams and laughed at all of his jokes, including the bad ones.
+
+"Jed Hart," Kenzie said, smiling. Then she noticed Jess, and her smile changed shape a little. "Oh. Hi. Jess, right?"
+
+"Hi, Kenzie."
+
+"Jed, do you have a minute?" Kenzie said. "Just you and me? It's kind of important."
+
+Jed glanced at Jess. Jess studied the heat map as if it contained the secrets of the universe. "Sure," Jed said, and the two of them went into the back office and pulled the door mostly shut.
+
+Jess did not listen. She refreshed the dashboard. She checked the price list. She refreshed the dashboard again. She could hear Kenzie's voice, low and earnest, and once she heard Jed laugh.
+
+Then Jed's phone rang in the back office, and the laughing stopped.
+
+When he came out his face had gone white. "That was Mom," he said. "It's Dad. His heart. The ambulance is taking him to Ruby." He was patting his pockets for keys that were in his hand.
+
+Jess was already around the counter. She took the keys out of his hand.
+
+"I'll drive," she said.
 
 
-## Application Problem: A Dashboard for Luis
+## Application Problem: A Dashboard for Jed
 
 This week you are Jess. You'll create the groups, calculated fields, and bins the managers need, then build a dashboard for one of them.
 
 **Time**: about 60–90 minutes.
 
-**Write down your answers** to every numbered task. The in-class quiz will ask for the specific numbers you find. Save your workbook as `halyard_dashboard_v1.twbx`.
+**Write down your answers** to every numbered task. The in-class quiz will ask for the specific numbers you find. Save your workbook as `hart_dashboard_v1.twbx`.
 
-**Setup**: Connect to [halyard_clean.xlsx](../jess06-summer/halyard_clean.xlsx) and relate `rentals` to `gear`, `locations`, and `customers`. Unless a task says otherwise, filter to `YEAR(rental_date)` = 2023 and include all statuses.
+**Setup**: Connect to [hart_clean.xlsx](../jess06-summer/hart_clean.xlsx) and relate `rentals` to `gear`, `locations`, and `customers`. Unless a task says otherwise, filter to `YEAR(rental_date)` = 2023 and include all statuses.
 
 ### Tasks
 
@@ -102,14 +136,14 @@ This week you are Jess. You'll create the groups, calculated fields, and bins th
    - Which age bin has the most 2023 rentals?
    - What is the largest `Age` value in the data? (Try `MAX(Age)`.) What does it tell you about the data? Add a filter that keeps only realistic ages.
 
-5. **Build the dashboard (Luis).** Create a dashboard with at least three sheets, for example:
+5. **Build the dashboard (Jed).** Create a dashboard with at least three sheets, for example:
    - a heat map of rentals by `WEEKDAY(rental_start)` and `HOUR(rental_start)` (see week 9),
    - revenue by `gear_type`, and
    - monthly revenue.
 
    Add a `location_name` filter and set it to **Apply to Worksheets → All Using This Data Source**. Add a **filter action** so that clicking a gear type filters the heat map. Give the dashboard a title.
 
-6. **Publish or package.** Publish to Tableau Public (the Halyard data is fictional, so this is fine) or save a packaged `.twbx`.
+6. **Publish or package.** Publish to Tableau Public (the Hart Outdoors data is fictional, so this is fine) or save a packaged `.twbx`.
 
 ### Deliverable: a dashboard and a note for the managers
 
@@ -117,4 +151,4 @@ Submit your Tableau Public link or `.twbx` file and a short Word document with:
 
 - a screenshot of your dashboard filtered to one location,
 - three to five sentences titled *How to use this dashboard*, written for a location manager, and
-- one insight written for one specific manager (Luis, Keisha, Tara, or Gary) that answers their question with a number.
+- one insight written for one specific manager (Jed, Keisha, Tara, or Gary) that answers their question with a number.

@@ -2,9 +2,10 @@ import React, { ReactElement, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
 import { Message, Loading } from '../components/Misc';
-import ForceLogin from '../components/ForceLogin';
 import iPage from './iPage';
 import PageView from './PageView';
+import BookHome from './BookHome';
+import { isCourseHubSlug } from './bookCatalog';
 
 export const requestPage = async (slug: string): Promise<iPage> => {
 	const encodedSlug = slug.split('/').map(encodeURIComponent).join('/');
@@ -39,9 +40,11 @@ export const getParentPageSlugs = (slug: string): string[] => {
 };
 
 // Renders a single markdown page. Fetches /api/pages/:slug and converts the
-// markdown to sanitized HTML in the browser.
+// markdown to sanitized HTML in the browser. Open to visitors: reading needs
+// no account (the study tools on the page ask for one themselves).
 //
-// The page is laid out as a book (see PageView.tsx and book_theme.css): the
+// A course hub (course_ais/index) is a book's front page, BookHome.tsx.
+// Every other page is laid out as a book (see PageView.tsx and book_theme.css): the
 // course's chapters on the left and this chapter's sections on the right,
 // which replaces the breadcrumb trail this container used to render.
 // getParentPageSlugs above is still used to find the course hub page (see
@@ -104,10 +107,9 @@ export default function PageViewContainer(): ReactElement {
 
 	return (
 		<div className='book-page'>
-			<ForceLogin/>
 			<Message message={message} style={messageStyle} />
 			<Loading loading={isLoading} />
-			<PageView page={page} />
+			{ page && isCourseHubSlug(page.slug) ? <BookHome key={page.slug} page={page} /> : <PageView page={page} /> }
 		</div>
 	);
 }

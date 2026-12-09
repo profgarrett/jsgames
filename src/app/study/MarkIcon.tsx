@@ -50,7 +50,7 @@ export default function MarkIcon({ mark, started = false }: IMarkIconProps): Rea
 	const half = started && mark === 'none';
 	const name = half ? STARTED_NAME : MARK_NAMES[mark];
 	return (
-		<span title={name} style={{ marginRight: 6 }}>
+		<span className='mark-icon' title={name} style={{ marginRight: 6 }}>
 			<FontAwesomeIcon
 				icon={half ? faCircleHalfStroke : MARK_ICONS[mark]}
 				style={{ color: half ? STARTED_COLOR : MARK_COLORS[mark] }}

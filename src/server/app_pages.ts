@@ -1,8 +1,16 @@
 /**
 	Server-side routes for the markdown Pages module.
 
-	Reads in-repo markdown files from static/pages and serves them to
-	logged-in users. Markdown is returned raw; the client renders it to HTML.
+	Reads in-repo markdown files from static/pages. Any visitor may read a
+	single page -- the books are open to everyone, and only the interactive
+	study tools (flashcards, definitions, problems, tutorials) need an account.
+	Listing every page still needs a login. Markdown is returned raw; the
+	client renders it to HTML.
+
+	The page markdown is the same files static/pages already serves as plain
+	assets, so opening the route adds nothing a visitor could not already
+	fetch -- including the Practice Questions sections, whose first choice is
+	the correct one.
 
 	The markdown files live in the public static asset tree so they resolve in
 	both development and production without special branching.
@@ -118,9 +126,9 @@ router.get('/',
 });
 
 
-// Return a single page's raw markdown.
-router.get(/^\/(.+)$/, 
-	nocache, user_require_logged_in,
+// Return a single page's raw markdown. Open to visitors (see the top of this file).
+router.get(/^\/(.+)$/,
+	nocache,
 	async (req: Request, res: Response, next: NextFunction): Promise<any> => {
 	try {
 		const rawSlug = (req.params as any)[0];
