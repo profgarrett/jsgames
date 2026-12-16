@@ -57,13 +57,13 @@ import { requestPage } from './PageViewContainer';
 import { getUserFromBrowser } from './../components/Authentication';
 import { getModuleScope, extractModuleLinks, buildModuleLinkList, IModuleLink } from './PageModuleLinks';
 import { prepareMarkdownForSlug } from './PagePrepareMarkdown';
-import { toggleIndex, RandomPickControl } from './LiveQuizInstructor';
+import LiveQuizInstructor, { toggleIndex, RandomPickControl } from './LiveQuizInstructor';
 import PageFlashcards, { extractFlashcards, IFlashcard } from './PageFlashcards';
 import PageQuiz, { extractQuizQuestions, shuffle, IQuizQuestion } from './PageQuiz';
 import { buildTermSection, buildExportQuestions } from './PageExportWord';
 import { buildBlackboardFile, blackboardFileName, RECOMMENDED_MAX_QUESTIONS } from './PageExportBlackboard';
 
-type Step = 'loading' | 'select-modules' | 'loading-content' | 'select-format' | 'flashcards' | 'quiz' | 'export';
+type Step = 'loading' | 'select-modules' | 'loading-content' | 'select-format' | 'flashcards' | 'quiz' | 'export' | 'live';
 
 // A selected module's fetched content, keyed by slug. Seeded with the
 // current page (already known -- no fetch needed) and filled in with the
@@ -82,6 +82,10 @@ interface IPagePracticeProps {
 	modules?: IModuleLink[] | null;
 	// Text of the button that calls onExit.
 	exitLabel?: string;
+	// Admin only: pick chapters, then hand their pooled questions and terms
+	// to a live session (LiveQuizInstructor.tsx) -- the "Start a live
+	// session" link on a book's front page (BookHome.tsx).
+	liveSession?: boolean;
 }
 
 const idForSlug = (prefix: string, slug: string): string => `${prefix}-${slug.replace(/\//g, '-')}`;
@@ -99,7 +103,7 @@ const downloadTextFile = (fileName: string, text: string): void => {
 	setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 
-function PagePractice({ page, onExit, flashcardsOnly = false, modules = null, exitLabel = 'Back to reading' }: IPagePracticeProps): ReactElement {
+function PagePractice({ page, onExit, flashcardsOnly = false, modules = null, exitLabel = 'Back to reading', liveSession = false }: IPagePracticeProps): ReactElement {
 	const [step, setStep] = useState<Step>('loading');
 	const [linkItems, setLinkItems] = useState<IModuleLink[]>([]);
 	const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -125,13 +129,13 @@ function PagePractice({ page, onExit, flashcardsOnly = false, modules = null, ex
 		const items = !moduleScope.isHub
 			? asCurrentPageOnly()
 			: modules ?? buildModuleLinkList({ slug: page.slug, title: page.title }, links);
-		const pickFirst = flashcardsOnly && moduleScope.isHub;
+		const pickFirst = (flashcardsOnly || liveSession) && moduleScope.isHub;
 
 		setLinkItems(items);
 		setSelected(pickFirst ? new Set() : new Set(items.map((item) => item.slug)));
 		setContent(currentPageContent);
-		setStep(items.length > 1 || pickFirst ? 'select-modules' : flashcardsOnly ? 'flashcards' : 'select-format');
-	}, [page.slug, page.title, page.markdown, moduleScope, flashcardsOnly, modules]);
+		setStep(items.length > 1 || pickFirst ? 'select-modules' : flashcardsOnly ? 'flashcards' : liveSession ? 'live' : 'select-format');
+	}, [page.slug, page.title, page.markdown, moduleScope, flashcardsOnly, modules, liveSession]);
 
 	const toggleSlug = (slug: string): void => {
 		setSelected((prev) => {
@@ -162,7 +166,7 @@ function PagePractice({ page, onExit, flashcardsOnly = false, modules = null, ex
 			for (const [slug, value] of fetched) if (value) next.set(slug, value);
 			return next;
 		});
-		setStep(flashcardsOnly ? 'flashcards' : 'select-format');
+		setStep(flashcardsOnly ? 'flashcards' : liveSession ? 'live' : 'select-format');
 	};
 
 	// Selected modules whose content is loaded, in the same order as the
@@ -295,13 +299,15 @@ function PagePractice({ page, onExit, flashcardsOnly = false, modules = null, ex
 		return (
 			<div className='live-quiz'>
 				<div className='live-quiz-select'>
-					<h3>{ flashcardsOnly ? 'Choose chapters for flashcards' : 'Choose modules to practice' }</h3>
+					<h3>{ flashcardsOnly ? 'Choose chapters for flashcards' : liveSession ? 'Choose chapters for a live session' : 'Choose modules to practice' }</h3>
 					<p className='live-quiz-instructions'>
 						{ flashcardsOnly
 							? linkItems.length > 0
 								? 'Pick one or more chapters. Their key terms become one deck.'
 								: 'No chapter in this book has key terms yet.'
-							: 'Every module is included by default -- uncheck any you want to leave out.' }
+							: liveSession
+								? 'Pick one or more chapters. You choose the questions and terms from them next.'
+								: 'Every module is included by default -- uncheck any you want to leave out.' }
 					</p>
 
 					<div className='live-quiz-select-section'>
@@ -340,7 +346,7 @@ function PagePractice({ page, onExit, flashcardsOnly = false, modules = null, ex
 						{ flashcardsOnly ? 'Start flashcards' : 'Continue' }
 					</Button>
 					<Button variant='outline-secondary' className='ms-2' onClick={onExit}>
-						{ flashcardsOnly ? exitLabel : 'Cancel' }
+						{ flashcardsOnly || liveSession ? exitLabel : 'Cancel' }
 					</Button>
 				</div>
 			</div>
@@ -352,6 +358,20 @@ function PagePractice({ page, onExit, flashcardsOnly = false, modules = null, ex
 			<div className='live-quiz'>
 				<p className='live-quiz-message'>Loading the selected modules…</p>
 			</div>
+		);
+	}
+
+	if (step === 'live') {
+		return (
+			<>
+				<div className='live-quiz-select-actions'>
+					{ linkItems.length > 1 ? (
+						<Button variant='link' size='sm' onClick={() => setStep('select-modules')}>Change chapters</Button>
+					) : null }
+					<Button variant='outline-secondary' size='sm' onClick={onExit}>{ exitLabel }</Button>
+				</div>
+				<LiveQuizInstructor quizQuestions={allQuestions} flashcards={allTerms} page={page.slug} />
+			</>
 		);
 	}
 

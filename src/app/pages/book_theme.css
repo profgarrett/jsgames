@@ -466,6 +466,76 @@ body.book-theme-body .book-main .chapter-outcomes li + li {
 	margin-top: 6px;
 }
 
+/* Exam review pages: the student's preparedness for each chapter on the exam (PageView.tsx). */
+body.book-theme-body .book-main .exam-prep {
+	margin-bottom: 40px;
+	padding: 18px 24px 16px;
+	border-top: 2px solid var(--book-accent);
+	border-bottom: 1px solid var(--book-rule);
+	background-color: var(--book-tint);
+	font-family: var(--book-sans);
+}
+
+body.book-theme-body .book-main .exam-prep-overall {
+	margin-left: 12px;
+	padding: 1px 9px;
+	border-radius: 10px;
+	background: var(--book-gold);
+	color: #1E1B18;
+	letter-spacing: 0.04em;
+}
+
+body.book-theme-body .book-main .exam-prep-table {
+	width: 100%;
+	margin: 4px 0 8px;
+	border-collapse: collapse;
+	font-size: 0.9rem;
+}
+
+body.book-theme-body .book-main .exam-prep-table th,
+body.book-theme-body .book-main .exam-prep-table td {
+	padding: 7px 10px 7px 0;
+	border-bottom: 1px solid var(--book-rule);
+	text-align: left;
+	vertical-align: middle;
+}
+
+body.book-theme-body .book-main .exam-prep-table thead th {
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--book-caption);
+}
+
+body.book-theme-body .book-main .exam-prep-table tbody th {
+	font-weight: 600;
+}
+
+body.book-theme-body .book-main .exam-prep-code {
+	display: inline-block;
+	min-width: 3.4em;
+	margin-right: 6px;
+	color: var(--book-caption);
+	font-weight: 500;
+}
+
+body.book-theme-body .book-main .exam-prep-element {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	white-space: nowrap;
+}
+
+body.book-theme-body .book-main .exam-prep-none {
+	color: var(--book-caption);
+}
+
+body.book-theme-body .book-main .exam-prep-message,
+body.book-theme-body .book-main .exam-prep-note {
+	margin: 6px 0 0;
+	font-size: 0.85rem;
+	color: var(--book-caption);
+}
+
 /* Headings */
 
 body.book-theme-body .book-main h1,

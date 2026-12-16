@@ -6,6 +6,7 @@ const assert = require('node:assert');
 
 const {
 	combinedStatus, formatReadingTime, dueChapterCodes, dueSummary, loginUrl, extractHubIntro, summarizeTutorials, tutorialsDoneText,
+	extractHubExams, shortExamTitle,
 } = require('../src/app/pages/bookStatus.ts');
 
 const el = (over) => ({
@@ -116,5 +117,35 @@ describe('tutorial progress', () => {
 		assert.strictEqual(t[3].href, '/ifgame/levels/math4/');
 		assert.strictEqual(tutorialsDoneText(t), '1 of 4 done');
 		assert.strictEqual(tutorialsDoneText(null), '');
+	});
+});
+
+describe('extractHubExams: exam review pages a hub links to', () => {
+	test('finds relative and absolute exam links in order, once each', () => {
+		const md = [
+			'# Course',
+			'[Exam 2 Review](exams/exam2)',
+			'- [AIS Chapter 8](ais08-fraud/index): Fraud',
+			'[Exam 3 Review](./exams/exam3/index)',
+			'See [Exam 2 Review](exams/exam2) again.',
+			'[Final](/pages/course_ais/exams/final)',
+			'[Other course](/pages/course_dv/exams/exam1)',
+			'<!-- [Hidden](exams/exam9) -->',
+		].join('\n');
+		assert.deepStrictEqual(extractHubExams(md, 'course_ais'), [
+			{ slug: 'course_ais/exams/exam2', title: 'Exam 2 Review' },
+			{ slug: 'course_ais/exams/exam3', title: 'Exam 3 Review' },
+			{ slug: 'course_ais/exams/final', title: 'Final' },
+		]);
+	});
+
+	test('no exams, no links', () => {
+		assert.deepStrictEqual(extractHubExams('# Course\n[Ch 1](ais01/index)', 'course_ais'), []);
+		assert.deepStrictEqual(extractHubExams(undefined, 'course_ais'), []);
+	});
+
+	test('shortExamTitle drops a trailing "Review"', () => {
+		assert.strictEqual(shortExamTitle('Exam 2 Review'), 'Exam 2');
+		assert.strictEqual(shortExamTitle('Final exam'), 'Final exam');
 	});
 });

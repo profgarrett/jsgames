@@ -13,11 +13,13 @@ import { extractQuizQuestions, removeQuizSection } from './PageQuiz';
 import { IModuleLink } from './PageModuleLinks';
 import { bookForCourse } from './bookCatalog';
 import {
-	combinedStatus, dueChapterCodes, dueSummary, extractHubIntro, formatReadingTime, loginUrl,
+	combinedStatus, dueChapterCodes, dueSummary, extractHubExams, extractHubIntro, formatReadingTime, loginUrl, shortExamTitle,
 } from './bookStatus';
+import { getUserFromBrowser } from '../components/Authentication';
+import { faculty_sections } from '../if/ClassProgressContainer';
 import { useStudyDashboard, isSignedIn } from './useStudyData';
 import { ChapterStatusIcon, LockIcon, SignInIcon } from './StatusBits';
-import { chapterFromSlug, formatShortDate, reviewUrl } from '../study/studyFormat';
+import { chapterFromSlug, formatShare, formatShortDate, reviewUrl } from '../study/studyFormat';
 import { studyDay } from '../../shared/studySchedule';
 import { tutorialsForChapter } from '../../shared/chapterTutorials';
 import { IChapterSummary } from '../../shared/studyPlan';
@@ -41,9 +43,16 @@ import './book_home.css';
 	    reading it and one status for its Definitions and Problems together
 	    (the worse of the two; combinedStatus in bookStatus.ts), which links
 	    to the chapter. A large Review button pulls in everything due across
-	    the book, and a smaller Flashcards button lets them pick chapters.
+	    the book, and a Flashcards button of the same height lets them pick
+	    chapters. Beside them, a box links to each exam review page the hub
+	    links to (extractHubExams), with the student's readiness for it.
 	  - Visitors see "? Sign in to track" in place of reading time and
 	    status, and the Review and Flashcards buttons lead to the login page.
+	  - Instructors (site admins, and faculty on a section) get a row of
+	    their own links: generate exams (the Word / Blackboard exports from
+	    the chapters picked), start a live session over the chapters picked,
+	    and student progress. The first two are admin-only, as the live
+	    session API is.
 
 	The hub's full schedule as written (extra readings, further resources)
 	folds away at the foot of the page.
@@ -61,8 +70,22 @@ export default function BookHome({ page }: IBookHomeProps): ReactElement {
 	const title = book?.title || hub.title || page.title;
 	const signedIn = isSignedIn();
 	const dashboard = useStudyDashboard(course);
-	const [mode, setMode] = useState<'book' | 'flashcards'>('book');
+	const [mode, setMode] = useState<'book' | 'flashcards' | 'generate' | 'live'>('book');
 	const here = `/pages/${page.slug}`;
+	const exams = useMemo(() => extractHubExams(page.markdown, course), [page.markdown, course]);
+	const user = getUserFromBrowser();
+	const [isFaculty, setIsFaculty] = useState(false);
+
+	// Student progress is for site admins and anyone recorded as faculty on a section.
+	useEffect(() => {
+		if (!signedIn || user.isAdmin) return;
+		let ignore = false;
+		fetch('/api/sections', { credentials: 'include' })
+			.then((response) => response.json())
+			.then((json) => { if (!ignore) setIsFaculty(faculty_sections(Array.isArray(json) ? json : []).length > 0); })
+			.catch(() => { if (!ignore) setIsFaculty(false); });
+		return () => { ignore = true; };
+	}, [signedIn, user.isAdmin]);
 
 	useEffect(() => {
 		document.body.classList.add('book-theme-body');
@@ -95,10 +118,34 @@ export default function BookHome({ page }: IBookHomeProps): ReactElement {
 		return list;
 	}, [dashboard, hub, byFolder]);
 
+	// Every chapter in the contents, for the instructor's exam generator and
+	// live session -- they read each chapter's practice questions and key
+	// terms themselves, so no dashboard is needed.
+	const allChapters = useMemo((): IModuleLink[] => hub.sections.flatMap((section) => section.chapters.map((chapter) => ({
+		slug: chapter.slug,
+		title: `${chapter.code ? `${chapter.code} · ` : ''}${chapter.title}`,
+	}))), [hub]);
+
 	const schedule = useMemo(() => {
 		const body = extractTitle(prepareMarkdownForSlug(page.markdown, page.slug)).body;
 		return extractQuizQuestions(body).length > 0 ? removeQuizSection(body) : body;
 	}, [page.markdown, page.slug]);
+
+	if (mode === 'generate' || mode === 'live') {
+		return (
+			<div className='bookhome'>
+				<main className='book-main markdown-page bookhome-practice'>
+					<PagePractice
+						page={page}
+						liveSession={mode === 'live'}
+						modules={allChapters}
+						onExit={() => setMode('book')}
+						exitLabel='Back to the book'
+					/>
+				</main>
+			</div>
+		);
+	}
 
 	if (mode === 'flashcards') {
 		return (
@@ -148,13 +195,50 @@ export default function BookHome({ page }: IBookHomeProps): ReactElement {
 
 	const flashcardsAction = signedIn ? (
 		<button type='button' className='bookhome-flash' onClick={() => setMode('flashcards')}>
-			Flashcards · pick chapters
+			Flashcards
 		</button>
 	) : (
 		<a className='bookhome-flash' href={loginUrl(here)} title='Sign in to use flashcards'>
 			<LockIcon />Flashcards
 		</a>
 	);
+
+	const readinessFor = (slug: string): string => {
+		if (!signedIn || !dashboard) return '';
+		const readiness = dashboard.examReadiness.find((e) => e.slug === slug);
+		return readiness && readiness.ready !== null ? `${formatShare(readiness.ready)} ready` : '';
+	};
+
+	const examsAction = exams.length > 0 ? (
+		<nav className='bookhome-exams' aria-label='Exams'>
+			<span className='bookhome-exams-label'>Exams</span>
+			<ul>
+				{ exams.map((exam) => {
+					const ready = readinessFor(exam.slug);
+					return (
+						<li key={exam.slug}>
+							<Link to={`/pages/${exam.slug}`} title={exam.title}>{ shortExamTitle(exam.title) }</Link>
+							{ ready ? <span className='bookhome-exams-ready'>{ ready }</span> : null }
+						</li>
+					);
+				}) }
+			</ul>
+		</nav>
+	) : null;
+
+	const teaches = signedIn && (user.isAdmin || isFaculty);
+	const teachingLinks = teaches ? (
+		<div className='bookhome-teach' aria-label='Instructor tools' role='group'>
+			<span className='bookhome-teach-label'>Instructor</span>
+			{ user.isAdmin ? (
+				<>
+					<button type='button' className='bookhome-teach-link' onClick={() => setMode('generate')}>Generate exams</button>
+					<button type='button' className='bookhome-teach-link' onClick={() => setMode('live')}>Start a live session</button>
+				</>
+			) : null }
+			<Link className='bookhome-teach-link' to='/study/class'>See student progress</Link>
+		</div>
+	) : null;
 
 	const thisWeek = currentWeekDate(hub, studyDay());
 
@@ -223,12 +307,9 @@ export default function BookHome({ page }: IBookHomeProps): ReactElement {
 							<div className='bookhome-actions'>
 								{ reviewAction }
 								{ flashcardsAction }
-								{ signedIn ? (
-									<Link className='bookhome-dashboard-link' to={`/study/me?${new URLSearchParams({ course }).toString()}`}>
-										Weak spots and exam readiness
-									</Link>
-								) : null }
+								{ examsAction }
 							</div>
+							{ teachingLinks }
 						</div>
 					</div>
 				</div>

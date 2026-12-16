@@ -119,6 +119,33 @@ export const extractHubIntro = (markdown: string): { byline: string[]; paragraph
 
 
 /*
+	The exam review pages a course hub links to, in the order first linked,
+	e.g. "[Exam 2 Review](exams/exam2)" -> { slug: 'course_ais/exams/exam2',
+	title: 'Exam 2 Review' }. Relative ("exams/exam2", "./exams/exam2") and
+	absolute ("/pages/course_ais/exams/exam2") links both count; a trailing
+	"/index" or ".md" is dropped. HTML comments are skipped.
+*/
+export const extractHubExams = (markdown: string, course: string): { slug: string; title: string }[] => {
+	const exams: { slug: string; title: string }[] = [];
+	const seen = new Set<string>();
+	const text = (markdown ?? '').replace(/<!--[\s\S]*?-->/g, '');
+	const LINK_RE = /\[([^\]]+)\]\(\s*(?:\/pages\/([\w-]+)\/|\.\/)?exams\/([\w-]+?)(?:\/index)?(?:\.md)?\s*\)/g;
+
+	for (let match = LINK_RE.exec(text); match !== null; match = LINK_RE.exec(text)) {
+		if (match[2] && match[2] !== course) continue;
+		const slug = `${course}/exams/${match[3]}`;
+		if (seen.has(slug)) continue;
+		seen.add(slug);
+		exams.push({ slug, title: match[1].trim() });
+	}
+
+	return exams;
+};
+
+// "Exam 2 Review" -> "Exam 2", for the compact exam links on a book's front page.
+export const shortExamTitle = (title: string): string => (title ?? '').replace(/\s+review\s*$/i, '').trim() || title;
+
+/*
 	Tutorial progress for a chapter's Excel.fun tutorials.
 
 	grades is one row of /api/reports/grades (highest score per level code,

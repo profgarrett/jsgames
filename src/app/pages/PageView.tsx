@@ -29,7 +29,8 @@ import { CustomPre, CustomCode } from './PageCodeBlock';
 import LiveQuizInstructor from './LiveQuizInstructor';
 import LiveQuizHistory from './LiveQuizHistory';
 import { getUserFromBrowser } from './../components/Authentication';
-import { chapterFromSlug } from './../study/studyFormat';
+import { chapterFromSlug, elementStatus, formatShare } from './../study/studyFormat';
+import { IElementSummary } from './../../shared/studyPlan';
 import MarkIcon from './../study/MarkIcon';
 import { tutorialsForChapter } from './../../shared/chapterTutorials';
 import ChapterStudyBar from './ChapterStudyBar';
@@ -708,6 +709,79 @@ function PageView({ page }: IPageViewProps): ReactElement {
 		return <ChapterStatusIcon status={combinedStatus(dashboard.chapters.find((c) => c.folder === folder))} />;
 	};
 
+	/*
+		Exam review pages: how prepared the student is for each chapter the
+		page pulls in with {{lesson}} references -- its Definitions and
+		Problems status, and the exam's overall readiness (the share of those
+		elements done or only due for review; examReadiness in studyPlan.ts).
+	*/
+	const examReadiness = isExam ? dashboard?.examReadiness.find((e) => e.slug === page.slug) : undefined;
+	const examElementCell = (e: IElementSummary | undefined): ReactElement => {
+		if (!e || e.total === 0) return <span className='exam-prep-none'>&ndash;</span>;
+		const { text, detail } = elementStatus(e);
+		return (
+			<span className='exam-prep-element' title={detail || undefined}>
+				<MarkIcon mark={e.mark} started={e.mark === 'none' && e.done > 0} />{ text }
+			</span>
+		);
+	};
+	const examPreparedness = isExam && examRefs.length > 0 ? (
+		<section className='exam-prep' aria-labelledby='exam-prep-label'>
+			<div id='exam-prep-label' className='chapter-outcomes-label'>
+				Your preparedness
+				{ examReadiness && examReadiness.ready !== null ? <span className='exam-prep-overall'>{ formatShare(examReadiness.ready) } ready</span> : null }
+			</div>
+			{ !signedIn ? (
+				<p className='exam-prep-message'>
+					<Link to={loginUrl(pagePath)}><LockIcon />Sign in to see how prepared you are for each chapter on this exam</Link>
+				</p>
+			) : !dashboard ? (
+				<p className='exam-prep-message'>Loading your progress…</p>
+			) : (
+				<>
+					<table className='exam-prep-table'>
+						<thead>
+							<tr>
+								<th scope='col'>Chapter</th>
+								<th scope='col'>Definitions</th>
+								<th scope='col'>Problems</th>
+								<th scope='col'>Overall</th>
+							</tr>
+						</thead>
+						<tbody>
+							{ examRefs.map((ref) => {
+								const slug = resolveExamOutcomeSlug(page.slug, ref);
+								const folder = chapterFromSlug(slug)?.folder;
+								const summary = dashboard.chapters.find((c) => c.folder === folder);
+								const status = combinedStatus(summary);
+								const code = getChapterCode(slug)?.code;
+								const title = summary?.title ?? examResults.get(ref)?.title ?? ref;
+								return (
+									<tr key={ref}>
+										<th scope='row'>
+											<Link to={`/pages/${slug}`}>{ code ? <span className='exam-prep-code'>{ code }</span> : null }{ title }</Link>
+										</th>
+										<td>{ examElementCell(summary?.definitions) }</td>
+										<td>{ examElementCell(summary?.questions) }</td>
+										<td>
+											{ status.hasContent ? (
+												<span className='exam-prep-element'><ChapterStatusIcon status={status} />{ status.label }</span>
+											) : <span className='exam-prep-none'>&ndash;</span> }
+										</td>
+									</tr>
+								);
+							}) }
+						</tbody>
+					</table>
+					<p className='exam-prep-note'>
+						Ready counts the definitions and problems you have finished and kept up with; an overdue review no longer counts.
+						Open a chapter to work on it.
+					</p>
+				</>
+			) }
+		</section>
+	) : null;
+
 	const practiceButtons = isAdmin && showPracticeButton ? (
 		<div className='book-actions'>
 			<button
@@ -809,6 +883,7 @@ function PageView({ page }: IPageViewProps): ReactElement {
 						{chapterTitle ? <h1 className='chapter-title'><InlineMarkdown>{chapterTitle}</InlineMarkdown></h1> : null}
 						{studyBar}
 						{practiceButtons}
+						{examPreparedness}
 
 						{outcomes.length > 0 ? (
 							<section className='chapter-outcomes' aria-labelledby='chapter-outcomes-label'>

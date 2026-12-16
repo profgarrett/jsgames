@@ -384,7 +384,8 @@ a.book-cover:focus-visible {
 .bookhome-actions {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: center;
+	/* Review, Flashcards and the Exams box share one height. */
+	align-items: stretch;
 	gap: 14px 18px;
 	margin-top: 24px;
 }
@@ -459,13 +460,13 @@ a.bookhome-review:focus-visible {
 	align-items: center;
 	gap: 8px;
 	min-height: 44px;
-	padding: 10px 16px;
+	padding: 10px 22px;
 	border: 1px solid #8A8176;
-	border-radius: 4px;
+	border-radius: 6px;
 	background: transparent;
 	color: var(--book-ink);
 	font-family: var(--book-sans);
-	font-size: 0.95rem;
+	font-size: 1.05rem;
 	font-weight: 600;
 	text-decoration: none;
 	cursor: pointer;
@@ -477,9 +478,93 @@ a.bookhome-review:focus-visible {
 	color: var(--book-accent);
 }
 
-.bookhome-dashboard-link {
-	font-size: 0.9rem;
+/* Links to each exam review page, boxed to match the buttons beside it. */
+.bookhome-exams {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 6px;
+	padding: 10px 18px;
+	border: 1px solid #8A8176;
+	border-radius: 6px;
+	font-family: var(--book-sans);
+}
+
+.bookhome-exams-label {
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--book-caption);
+}
+
+.bookhome-exams ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 18px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bookhome-exams li {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+}
+
+.bookhome-exams a {
+	font-size: 0.95rem;
+	font-weight: 600;
 	color: var(--book-accent);
+	text-decoration: none;
+}
+
+.bookhome-exams a:hover,
+.bookhome-exams a:focus-visible {
+	text-decoration: underline;
+}
+
+.bookhome-exams-ready {
+	font-size: 0.8125rem;
+	color: var(--book-caption);
+}
+
+/* Instructor-only links under the student actions. */
+.bookhome-teach {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 16px;
+	margin-top: 16px;
+	padding-top: 12px;
+	border-top: 1px dashed var(--book-rule);
+	font-family: var(--book-sans);
+	font-size: 0.9rem;
+}
+
+.bookhome-teach-label {
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--book-caption);
+}
+
+.bookhome-teach-link {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--book-accent);
+	font: inherit;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.bookhome-teach-link:hover,
+.bookhome-teach-link:focus-visible {
+	text-decoration: underline;
 }
 
 .bookhome-contents-head {
