@@ -23,6 +23,8 @@ import {
 	the page, which prints with the report.
 */
 
+const EXCLUDE_KEY = 'semesterReport.exclude';
+
 const JSON_HEADERS = { 'Accept': 'application/json', 'Content-Type': 'application/json' };
 
 // Chart colors: one series = one blue; last year is a recessive neutral.
@@ -82,7 +84,8 @@ async function error_from_response( response: Response ): Promise<string> {
 
 
 function Stat( props: { label: string, value: string, now?: number, before?: number, note?: string } ): ReactElement {
-	const c = props.now !== undefined && props.before !== undefined ? change(props.now, props.before) : undefined;
+	// No comparison at all when last year has nothing in it (e.g. the first term tracked).
+	const c = props.now !== undefined && props.before !== undefined && props.before > 0 ? change(props.now, props.before) : undefined;
 	return (
 		<Card className='h-100'>
 			<Card.Body className='py-2'>
@@ -151,13 +154,15 @@ function WeeklyChart( props: { weekly: any[], field: 'users' | 'secs', label: st
 	);
 }
 
-function EngagementChart( props: { now: any[], before: any[] } ): ReactElement {
-	const data = props.now.map((b, i) => ({ bucket: b.label, 'This term': b.users, 'Last year': props.before[i]?.users ?? 0 }));
+function EngagementChart( props: { now: any[], before: any[] | null } ): ReactElement {
+	const before = props.before;
+	const keys = before ? ['This term', 'Last year'] : ['This term'];
+	const data = props.now.map((b, i) => ({ bucket: b.label, 'This term': b.users, 'Last year': before ? before[i]?.users ?? 0 : 0 }));
 	return (
 		<div style={{ height: 220 }} role='img' aria-label='Students by number of active days, this term vs. last year'>
 			<ResponsiveBar
 				data={ data }
-				keys={ ['This term', 'Last year'] }
+				keys={ keys }
 				indexBy='bucket'
 				groupMode='grouped'
 				margin={{ top: 10, right: 10, bottom: 50, left: 44 }}
@@ -170,7 +175,7 @@ function EngagementChart( props: { now: any[], before: any[] } ): ReactElement {
 				axisLeft={{ ...AXIS, tickValues: 4 }}
 				axisBottom={ AXIS }
 				gridYValues={ 4 }
-				legends={[{ dataFrom: 'keys', anchor: 'bottom', direction: 'row', translateY: 46, itemWidth: 90, itemHeight: 14, symbolSize: 10 }]}
+				legends={ before ? [{ dataFrom: 'keys', anchor: 'bottom', direction: 'row', translateY: 46, itemWidth: 90, itemHeight: 14, symbolSize: 10 }] : [] }
 				tooltip={ ({ id, value, indexValue }: any) => (
 					<Tip title={ String(indexValue) } lines={[ id + ': ' + fmt_int(value) + ' students' ]} />
 				)}
@@ -239,6 +244,10 @@ export default function AdminSemesterContainer(): ReactElement {
 	const [end, setEnd] = useState(term_dates(initial.term, initial.year).end);
 	const [idsections, setIdsections] = useState<string[]>([]);
 	const [includeStaff, setIncludeStaff] = useState(false);
+	// Remembered in this browser: the same accounts need leaving out every term.
+	const [exclude, setExclude] = useState<string>(() => {
+		try { return window.localStorage.getItem(EXCLUDE_KEY) ?? ''; } catch { return ''; }
+	});
 
 	const [sections, setSections] = useState<iAdminSection[]>([]);
 	const [report, setReport] = useState<any>(null);
@@ -272,6 +281,8 @@ export default function AdminSemesterContainer(): ReactElement {
 			const args = ['start=' + encodeURIComponent(start), 'end=' + encodeURIComponent(end)];
 			if( idsections.length > 0 ) args.push('idsection=' + encodeURIComponent(idsections.join(',')));
 			if( includeStaff ) args.push('include_staff=1');
+			if( exclude.trim() !== '' ) args.push('exclude=' + encodeURIComponent(exclude.trim()));
+			try { window.localStorage.setItem(EXCLUDE_KEY, exclude.trim()); } catch { /* storage unavailable */ }
 			const response = await fetch('/api/admin/semester/report?' + args.join('&'),
 				{ credentials: 'include', headers: JSON_HEADERS });
 			if( !response.ok ) throw new Error(await error_from_response(response));
@@ -383,7 +394,7 @@ export default function AdminSemesterContainer(): ReactElement {
 										))}
 									</ButtonGroup>
 								</Col>
-								<Col md={1}>
+								<Col md='auto'>
 									<Form.Label className='mb-1'>Year</Form.Label>
 									<Form.Select size='sm' value={ year } onChange={ e => pickTerm(term, Number(e.target.value)) }>
 										{ years.map(y => <option key={y} value={y}>{y}</option>) }
@@ -412,9 +423,17 @@ export default function AdminSemesterContainer(): ReactElement {
 									<Button type='submit' size='sm' disabled={ isLoading }>Build report</Button>
 								</Col>
 							</Row>
-							<Form.Check className='mt-2' type='checkbox' id='semester_staff'
-								label='Include faculty / non-student accounts'
-								checked={ includeStaff } onChange={ e => setIncludeStaff(e.target.checked) } />
+							<Row className='g-2 mt-1 align-items-center'>
+								<Col md='auto'>
+									<Form.Check type='checkbox' id='semester_staff'
+										label='Include faculty / non-student accounts'
+										checked={ includeStaff } onChange={ e => setIncludeStaff(e.target.checked) } />
+								</Col>
+								<Col md={6}>
+									<Form.Control size='sm' value={ exclude } onChange={ e => setExclude(e.target.value) }
+										placeholder='Also exclude usernames (comma-separated), e.g. your other accounts' />
+								</Col>
+							</Row>
 						</Form>
 					</Card.Body>
 				</Card>
@@ -430,7 +449,10 @@ export default function AdminSemesterContainer(): ReactElement {
 						<p className='text-muted mb-2'>
 							{ fmt_date(report.filter.start) }, { report.filter.start.slice(0, 4) } – { fmt_date(report.filter.end) }, { report.filter.end.slice(0, 4) }
 							{ report.filter.idsections.length > 0 ? ` · ${report.filter.idsections.length} section(s)` : ' · all students' }
-							{ ' · compared with ' }{ fmt_date(report.compare.start) } – { fmt_date(report.compare.end) }, { report.compare.end.slice(0, 4) }
+							{ p.active_users > 0
+								? <>{ ' · compared with ' }{ fmt_date(report.compare.start) } – { fmt_date(report.compare.end) }, { report.compare.end.slice(0, 4) }</>
+								: ' · no activity in the same dates last year to compare against' }
+							{ report.filter.exclude.length > 0 ? ` · ${report.filter.exclude.length} username(s) excluded` : '' }
 						</p>
 						<div className='d-print-none'>
 							<Button size='sm' variant='outline-secondary' onClick={ export_summary }>Summary CSV</Button>{ ' ' }
@@ -441,11 +463,11 @@ export default function AdminSemesterContainer(): ReactElement {
 
 					<Row className='g-2 mb-2'>
 						<Col xs={6} md={3}><Stat label='Active students' value={ fmt_int(c.active_users) } now={ c.active_users } before={ p.active_users }
-							note={ `${fmt_int(c.new_users)} new accounts` } /></Col>
+							note={ c.new_users < c.active_users ? `${fmt_int(c.new_users)} first-time users` : 'first term with data' } /></Col>
 						<Col xs={6} md={3}><Stat label='Engaged reading hours' value={ fmt_hours(c.active_seconds) } now={ c.active_seconds } before={ p.active_seconds }
 							note={ `median ${c.median_active_minutes.toFixed(0)} min per student` } /></Col>
 						<Col xs={6} md={3}><Stat label='Practice answers' value={ fmt_int(c.answers) } now={ c.answers } before={ p.answers }
-							note={ `${fmt_pct(c.accuracy)} correct · ${fmt_pct(c.first_try_accuracy)} first try` } /></Col>
+							note={ `${fmt_pct(c.accuracy)} correct` + (c.first_try_accuracy !== null ? ` · ${fmt_pct(c.first_try_accuracy)} first try` : '') } /></Col>
 						<Col xs={6} md={3}><Stat label='Student-days of use' value={ fmt_int(c.user_days) } now={ c.user_days } before={ p.user_days }
 							note={ `median ${c.median_active_days} active days per student` } /></Col>
 					</Row>
@@ -492,8 +514,8 @@ export default function AdminSemesterContainer(): ReactElement {
 							<Heatmap grid={ report.heatmap } />
 						</Card.Body></Card></Col>
 						<Col lg={5}><Card><Card.Body>
-							<Card.Subtitle className='mb-2'>How many days each student was active</Card.Subtitle>
-							<EngagementChart now={ report.engagement } before={ report.prior_engagement } />
+							<Card.Subtitle className='mb-2'>How many days each student was active{ p.active_users > 0 ? '' : ' (number of students)' }</Card.Subtitle>
+							<EngagementChart now={ report.engagement } before={ p.active_users > 0 ? report.prior_engagement : null } />
 						</Card.Body></Card></Col>
 					</Row>
 
@@ -563,12 +585,16 @@ export default function AdminSemesterContainer(): ReactElement {
 						<Col md={5}>
 							<Table size='sm'>
 								<tbody>
+									{ report.practice.reviews.available === false &&
+										<tr><td colSpan={2} className='text-muted'>Weekly reviews and chapter steps aren’t in this database yet (schema before sql29/30).</td></tr> }
+									{ report.practice.reviews.available !== false && <>
 									<tr><td>Weekly reviews generated</td><td className='text-end'>{ fmt_int(report.practice.reviews.reviews) }</td></tr>
 									<tr><td>Students with a review</td><td className='text-end'>{ fmt_int(report.practice.reviews.users) }</td></tr>
 									{ report.practice.reviews.marks.map((m: any) => (
 										<tr key={ m.element }><td>Chapter “{ m.element }” steps completed</td>
 											<td className='text-end'>{ fmt_int(m.completed) } <span className='text-muted'>({ fmt_int(m.users) } students)</span></td></tr>
 									))}
+									</> }
 									<tr><td>Excel levels started</td><td className='text-end'>{ fmt_int(report.practice.levels.reduce((a: number, l: any) => a + l.started, 0)) }</td></tr>
 									<tr><td>Excel levels completed</td><td className='text-end'>{ fmt_int(report.practice.levels.reduce((a: number, l: any) => a + l.completed, 0)) }</td></tr>
 									<tr><td>Live quiz sessions run</td><td className='text-end'>{ fmt_int(report.live.length) }
@@ -585,7 +611,7 @@ export default function AdminSemesterContainer(): ReactElement {
 								<th>Section</th><th className='text-end'>Enrolled</th><th className='text-end'>Used site</th>
 								<th className='text-end'>Never used</th><th className='text-end'>Reading hours</th>
 								<th className='text-end'>Median days</th><th className='text-end'>Median min</th>
-								<th className='text-end'>Answers</th><th className='text-end'>Correct</th><th className='text-end'>Excel levels</th>
+								<th className='text-end'>Answers</th><th className='text-end'>Correct</th><th className='text-end'>Excel levels</th><th className='text-end'>Last busy week</th>
 							</tr></thead>
 							<tbody>
 								{ report.sections.map((s: any) => (
@@ -600,6 +626,7 @@ export default function AdminSemesterContainer(): ReactElement {
 										<td className='text-end'>{ fmt_int(s.answers) }</td>
 										<td className='text-end'>{ fmt_pct(s.accuracy) }</td>
 										<td className='text-end'>{ fmt_int(s.levels_completed) }</td>
+										<td className='text-end'>{ s.active_end ? 'ends ' + fmt_date(s.active_end) : '' }</td>
 									</tr>
 								))}
 							</tbody>
@@ -625,7 +652,7 @@ export default function AdminSemesterContainer(): ReactElement {
 								value={ studentSearch } onChange={ e => setStudentSearch(e.target.value) } />
 						</div>
 						<p className='text-muted' style={{ fontSize: '85%' }}>
-							Faded: active on 3+ days but nothing in the last 3 weeks. Never active: enrolled in a reported section, no activity in this window.
+							Faded: active on 3+ days but nothing in the 3 weeks before their section’s last busy week (shown in the Sections table). Never active: enrolled in a reported section, no activity in this window.
 						</p>
 						<Table size='sm' hover responsive>
 							<thead><tr>

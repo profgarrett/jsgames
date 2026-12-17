@@ -21,9 +21,8 @@ import { nocache, log_error, session_refresh, session_initialize, build_api_erro
 
 
 import type { Request, Response, NextFunction } from 'express';
-import { SQLJS_URL_ROOT, SQLJS_FILES } from '../shared/sqljsPaths';
-// @ts-ignore -- plain CommonJS, shared with the webpack configs and build.sh
-import { sqljsDistDir, sqljsVersion } from './sqljsInstalled';
+// @ts-ignore -- plain CommonJS, also run directly by build.sh and the tests
+import { sqljsVersion } from './sqljsInstalled';
 // import type { Connection } from 'mysql';
 
 const app = express();
@@ -228,6 +227,7 @@ app.get('/api/health', nocache,
 */
 type VersionInfo = {
 	version: string | null;
+	sqljs_version: string | null;
 	build_file: string | null;
 	build_dt: string | null;
 };
@@ -287,7 +287,16 @@ const get_version_info = (): VersionInfo => {
 		version = null;
 	}
 
-	version_info = { version, ...read_build_info() };
+	// The sql.js this process actually loaded, from node_modules (not package.json's
+	// pin), so deploy.sh's printout shows what is really running SQL exercises.
+	let sqljs_version: string | null;
+	try {
+		sqljs_version = sqljsVersion();
+	} catch {
+		sqljs_version = null;
+	}
+
+	version_info = { version, sqljs_version, ...read_build_info() };
 	return version_info;
 };
 
@@ -298,6 +307,7 @@ app.get('/api/version', nocache, (req: Request, res: Response) => {
 
 	res.json({
 		version: info.version,
+		sqljs_version: info.sqljs_version,
 		build_file: info.build_file,
 		build_dt: info.build_dt,
 		environment: process.env.NODE_ENV,
@@ -384,16 +394,6 @@ const staticRoots = (DEBUG
 		path.resolve(__dirname, '../../static'),
 	]
 ).filter((candidate) => fs.existsSync(candidate));
-
-// sql.js, at its versioned URL (src/shared/sqljsPaths.ts), straight from node_modules.
-// In production nginx serves /static/ off disk and this never runs; build.sh copies
-// the same two files to build/public/static/sqljs/<version>/. In development this is
-// what makes the URL work without a build, and it can never serve a stale copy.
-app.use(SQLJS_URL_ROOT + '/' + sqljsVersion(), (req: Request, res: Response, next: NextFunction) => {
-	const file = req.path.replace(/^\//, '');
-	if (!SQLJS_FILES.includes(file)) return next();
-	res.sendFile(path.join(sqljsDistDir(), file));
-});
 
 for (const staticRoot of staticRoots) {
 	app.use('/static', express.static(staticRoot));

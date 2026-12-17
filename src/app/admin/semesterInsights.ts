@@ -199,9 +199,9 @@ export function build_insights( r: any ): iInsight[] {
 	}
 	const faded = (r.students || []).filter((s: any) => s.faded).length;
 	if( faded > 0 ) {
-		out.push({ kind: 'watch', text: `${fmt_int(faded)} student${faded > 1 ? 's' : ''} were active early but had no activity in the last 3 weeks.` });
+		out.push({ kind: 'watch', text: `${fmt_int(faded)} student${faded > 1 ? 's were' : ' was'} active on several days but stopped more than 3 weeks before their section's last busy week.` });
 	}
-	if( c.new_users > 0 ) {
+	if( c.new_users > 0 && c.new_users < c.active_users ) {
 		out.push({ kind: 'note', text: `${fmt_int(c.new_users)} accounts were used for the first time this term; ${fmt_int(c.returning_from_last_year)} students were also active in the same window last year.` });
 	}
 

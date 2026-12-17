@@ -228,6 +228,27 @@ To test without downtime, wait 5 minutes and check that `~/cronlogs/pm2.log` exi
 After upgrading node with nvm: reinstall pm2 under the new version (`npm install pm2@latest -g`), set the pax flags, update `NODE_BIN` in pm2-check.sh, and deploy. The deploy's watchdog check warns if `NODE_BIN` doesn't match the node your shell uses.
 
 
+## Updating sql.js
+
+sql.js runs every SQL exercise, and only on the server (`src/shared/queryFactory.ts`). The browser never loads it. A new sql.js brings a new SQLite, which can change results, row order, number formatting or error messages without anything crashing, so upgrades are deliberate:
+
+- `package.json` pins it exactly (`"sql.js": "1.17.0"`, no `^`), so `npm update` never moves it.
+- `test/sqljs.test.cjs` runs every SQL question in `src/server/kcs/kc_sql_*.ts` and compares the results to `test/fixtures/sqljs_solutions.json`. It also checks STRICT tables and the error text students see.
+- `/api/version` reports `sqljs_version`, the version actually loaded, and `deploy.sh` prints it after every deploy.
+
+To upgrade:
+
+1. `npm install sql.js@<new version> --save-exact`
+2. `npm test -- --test-name-pattern="sql.js"`
+    - Passes: nothing a student sees has changed.
+    - Fails on "gives different results": look at the diff. If the new output is right, run `UPDATE_SQLJS_SNAPSHOT=1 npm test -- --test-name-pattern="sql.js"` and check `git diff test/fixtures/sqljs_solutions.json` before committing.
+    - Fails on an error-text test: the message students see changed. Check that it still makes sense, then update the test.
+3. Run the full `npm test`, then try one SQL tutorial on localhost.
+4. Commit `package.json`, `package-lock.json` and the snapshot together, then `./build.sh && ./deploy.sh`. The changed lockfile makes the server run `npm ci`. Check that the version line in the deploy output shows the new `sqljs_version`.
+5. To go back, `./rollback.sh <previous release>`. Each release keeps its own node_modules, so that includes the old sql.js.
+
+If a new question is added to `src/server/kcs/`, the test reports it as new. Refresh the snapshot the same way.
+
 ## Test Plan
 
 Authorization

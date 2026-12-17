@@ -1,14 +1,19 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- plain CommonJS on purpose, see below */
 /*
-	Which sql.js is installed, and where its files are.
+	Which sql.js is installed.
 
-	The single source of truth for the sql.js version: webpack (both configs), build.sh
-	and app.ts all ask this file rather than hard-coding a number. Plain CommonJS so
-	the webpack configs and build.sh can require/run it directly.
+	sql.js runs only on the server: every SQL exercise is built and checked by
+	src/shared/queryFactory.ts. This file answers "which version is that, really?"
+	from node_modules, so /api/version (and therefore deploy.sh's printout) and the
+	tests in test/sqljs.test.cjs report what is actually loaded, not what package.json
+	asks for. Plain CommonJS so it can also be run directly:
+
+		node src/server/sqljsInstalled.js      # prints e.g. 1.17.0
 
 	sql.js's package.json "exports" does not export package.json itself, so the version
 	is read off disk next to the resolved main file (node_modules/sql.js/dist/...).
 
-	Run directly to print the version:  node src/server/sqljsInstalled.js
+	See "Updating sql.js" in README.md.
 */
 const fs = require('fs');
 const path = require('path');

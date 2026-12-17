@@ -1,0 +1,4958 @@
+{
+	"sqljs_version": "1.17.0",
+	"results": {
+		"kc_sql_groupby.ts:kc_sql_groupby.test_pages[0]": {
+			"sql": "SELECT \n\t\t\t\t{val2},\n\t\t\t\tMIN({val1}) as MinValue, MAX({val1}) as MaxValue, \n\t\t\t\tSUM({val1}) as SumValue, AVG({val1}) as AvgValue\n\t\t\t\tFROM cats\n\t\t\t\tGROUP BY {val2}",
+			"titles": [
+				"Gender",
+				"MinValue",
+				"MaxValue",
+				"SumValue",
+				"AvgValue"
+			],
+			"rows": [
+				[
+					"Unknown",
+					1,
+					1,
+					1,
+					1
+				],
+				[
+					"f",
+					2,
+					8,
+					10,
+					5
+				],
+				[
+					"m",
+					4,
+					12,
+					33,
+					6.6
+				]
+			]
+		},
+		"kc_sql_groupby.ts:kc_sql_groupby.test_pages[1]": {
+			"sql": "SELECT \n\t\t\t\t{val}, COUNT(*) as CountResult\n\t\t\t\tFROM cats\n\t\t\t\tGROUP BY {val}\n\t\t\t\tHAVING CountResult > 1\n\t\t\t\tORDER BY {val}",
+			"titles": [
+				"Gender",
+				"CountResult"
+			],
+			"rows": [
+				[
+					"f",
+					2
+				],
+				[
+					"m",
+					5
+				]
+			]
+		},
+		"kc_sql_groupby.ts:kc_sql_groupby.test_pages[2]": {
+			"sql": "SELECT \n\t\t\t\t{val2},\n\t\t\t\tAVG({val1}) as AvgValue\n\t\t\t\tFROM cats\n\t\t\t\tWHERE CatID > {n}\n\t\t\t\tGROUP BY {val2}",
+			"titles": [
+				"Gender",
+				"AvgValue"
+			],
+			"rows": [
+				[
+					"Unknown",
+					1
+				],
+				[
+					"f",
+					8
+				],
+				[
+					"m",
+					6
+				]
+			]
+		},
+		"kc_sql_groupby.ts:kc_sql_groupby.test_pages[3]": {
+			"sql": "SELECT \n\t\t\t\t{val2},\n\t\t\t\tMIN({val1}) as MinValue\n\t\t\t\tFROM cats\n\t\t\t\tGROUP BY {val2}\n\t\t\t\tORDER BY MinValue",
+			"titles": [
+				"Breed",
+				"MinValue"
+			],
+			"rows": [
+				[
+					"Maine Coon",
+					4
+				],
+				[
+					"Persian",
+					7
+				],
+				[
+					"Unknown",
+					8
+				]
+			]
+		},
+		"kc_sql_groupby.ts:kc_sql_groupby.test_pages[4]": {
+			"sql": "SELECT \n\t\t\t\t{val2},\n\t\t\t\tMAX({val1}) as MaxValue\n\t\t\t\tFROM cats\n\t\t\t\tWHERE name != 'Blarg'\n\t\t\t\tGROUP BY {val2}\n\t\t\t\tORDER BY MaxValue DESC",
+			"titles": [
+				"Gender",
+				"MaxValue"
+			],
+			"rows": [
+				[
+					"m",
+					18
+				],
+				[
+					"f",
+					12
+				]
+			]
+		},
+		"kc_sql_groupby.ts:kc_sql_groupby.tutorial_pages[1]": {
+			"sql": "SELECT count(*) as RowCount from sales",
+			"titles": [
+				"RowCount"
+			],
+			"rows": [
+				[
+					6
+				]
+			]
+		},
+		"kc_sql_groupby.ts:kc_sql_groupby.tutorial_pages[2]": {
+			"sql": "SELECT AVG({val1}) as AverageValue from sales",
+			"titles": [
+				"AverageValue"
+			],
+			"rows": [
+				[
+					14.666666666666666
+				]
+			]
+		},
+		"kc_sql_groupby.ts:kc_sql_groupby.tutorial_pages[3]": {
+			"sql": "SELECT SUM({val1}) as SumValue from sales",
+			"titles": [
+				"SumValue"
+			],
+			"rows": [
+				[
+					21
+				]
+			]
+		},
+		"kc_sql_groupby.ts:kc_sql_groupby.tutorial_pages[4]": {
+			"sql": "SELECT {val2}, AVG({val1}) AS AverageValue from sales GROUP BY {val2}",
+			"titles": [
+				"Month",
+				"AverageValue"
+			],
+			"rows": [
+				[
+					"April",
+					20
+				],
+				[
+					"February",
+					16.5
+				],
+				[
+					"January",
+					11.666666666666666
+				]
+			]
+		},
+		"kc_sql_groupby.ts:kc_sql_groupby.tutorial_pages[5]": {
+			"sql": "SELECT {val2}, MIN({val1}) AS MinimumValue, MAX({val1}) AS MaximumValue FROM sales GROUP BY {val2}",
+			"titles": [
+				"Product",
+				"MinimumValue",
+				"MaximumValue"
+			],
+			"rows": [
+				[
+					"boat",
+					12,
+					20
+				],
+				[
+					"car",
+					11,
+					20
+				]
+			]
+		},
+		"kc_sql_groupby.ts:kc_sql_groupby.tutorial_pages[6]": {
+			"sql": "SELECT month, product, count(*) as SalesCount FROM sales WHERE product = \"{val1}\" GROUP BY month ORDER BY month",
+			"titles": [
+				"Month",
+				"Product",
+				"SalesCount"
+			],
+			"rows": [
+				[
+					"April",
+					"boat",
+					1
+				],
+				[
+					"February",
+					"boat",
+					1
+				],
+				[
+					"January",
+					"boat",
+					2
+				]
+			]
+		},
+		"kc_sql_groupby.ts:kc_sql_groupby.tutorial_pages[7]": {
+			"sql": "SELECT month, count(*) as SalesCount FROM sales GROUP BY month HAVING SalesCount > 1 ORDER BY month",
+			"titles": [
+				"Month",
+				"SalesCount"
+			],
+			"rows": [
+				[
+					"February",
+					2
+				],
+				[
+					"January",
+					3
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_intro.test_pages[0]": {
+			"sql": "SELECT puppies.puppy_pk as {v2} FROM puppies",
+			"titles": [
+				"primary_key"
+			],
+			"rows": [
+				[
+					1
+				],
+				[
+					2
+				],
+				[
+					3
+				],
+				[
+					4
+				],
+				[
+					5
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_intro.test_pages[1]": {
+			"sql": "SELECT breeds.breed_pk as {v2} FROM breeds",
+			"titles": [
+				"primary_key"
+			],
+			"rows": [
+				[
+					"1"
+				],
+				[
+					"2"
+				],
+				[
+					"3"
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_intro.test_pages[2]": {
+			"sql": "SELECT parents.parent_pk as {v2} FROM parents",
+			"titles": [
+				"primary_key"
+			],
+			"rows": [
+				[
+					10
+				],
+				[
+					11
+				],
+				[
+					12
+				],
+				[
+					13
+				],
+				[
+					14
+				],
+				[
+					15
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_intro.test_pages[3]": {
+			"sql": "SELECT puppies.fk_to_parent as {v2} FROM puppies",
+			"titles": [
+				"foreign_key_to_parents"
+			],
+			"rows": [
+				[
+					11
+				],
+				[
+					11
+				],
+				[
+					12
+				],
+				[
+					12
+				],
+				[
+					12
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_intro.test_pages[4]": {
+			"sql": "SELECT puppies.fk_to_breed_pk as {v2} FROM puppies",
+			"titles": [
+				"linking_field_to_breed"
+			],
+			"rows": [
+				[
+					1
+				],
+				[
+					1
+				],
+				[
+					2
+				],
+				[
+					2
+				],
+				[
+					2
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_intro.test_pages[5]": {
+			"sql": "SELECT parents.FK_to_Breed_PK as {v2} FROM parents",
+			"titles": [
+				"foreign_key_link"
+			],
+			"rows": [
+				[
+					1
+				],
+				[
+					1
+				],
+				[
+					2
+				],
+				[
+					2
+				],
+				[
+					3
+				],
+				[
+					3
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_intro.tutorial_pages[1]": {
+			"sql": "SELECT parents.parent_pk, parents.name FROM parents WHERE name = 'Snoopy'",
+			"titles": [
+				"Parent_PK",
+				"Name"
+			],
+			"rows": [
+				[
+					11,
+					"Snoopy"
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_intro.tutorial_pages[2]": {
+			"sql": "SELECT puppies.* FROM puppies WHERE puppies.FK_to_Parent = 11",
+			"titles": [
+				"FK_to_Parent",
+				"Puppy_PK",
+				"Name",
+				"Age_in_months",
+				"FK_to_Breed_PK"
+			],
+			"rows": [
+				[
+					11,
+					1,
+					"Little Snoopy",
+					8,
+					1
+				],
+				[
+					11,
+					2,
+					"Little Snoopet",
+					8,
+					1
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_intro.tutorial_pages[3]": {
+			"sql": "SELECT puppies.name as {v1} FROM puppies WHERE puppies.FK_to_Parent = 11",
+			"titles": [
+				"name_of_puppy"
+			],
+			"rows": [
+				[
+					"Little Snoopet"
+				],
+				[
+					"Little Snoopy"
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_practice.test_pages[0]": {
+			"sql": "SELECT puppies.name as {v1}, breeds.name as {v2}\n\t\t\t\t\t\tFROM puppies INNER JOIN breeds \n\t\t\t\t\t\tON puppies.FK_to_Breed_PK = breeds.breed_pk",
+			"titles": [
+				"puppy_name",
+				"breed_title"
+			],
+			"rows": [
+				[
+					"Dog Junior",
+					"Cattle Dog"
+				],
+				[
+					"Dog the last",
+					"Cattle Dog"
+				],
+				[
+					"Dog the third",
+					"Cattle Dog"
+				],
+				[
+					"Little Snoopet",
+					"Beagle"
+				],
+				[
+					"Little Snoopy",
+					"Beagle"
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_practice.test_pages[1]": {
+			"sql": "SELECT parents.name as {v1}, breeds.name as {v2}\n\t\t\t\t\t\tFROM parents INNER JOIN breeds \n\t\t\t\t\t\tON parents.FK_to_Breed_PK = breeds.breed_pk",
+			"titles": [
+				"parent",
+				"pup_breed"
+			],
+			"rows": [
+				[
+					"Billy",
+					"Mutt"
+				],
+				[
+					"Bones",
+					"Beagle"
+				],
+				[
+					"Daisy",
+					"Cattle Dog"
+				],
+				[
+					"Dog Senior",
+					"Cattle Dog"
+				],
+				[
+					"Snoopy",
+					"Beagle"
+				],
+				[
+					"Spot",
+					"Mutt"
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_practice.test_pages[2]": {
+			"sql": "SELECT parents.*, puppies.name as {v2}\n\t\t\t\t\t\tFROM parents INNER JOIN puppies\n\t\t\t\t\t\tON parents.parent_pk = puppies.fk_to_parent",
+			"titles": [
+				"Parent_PK",
+				"Name",
+				"FK_to_Breed_PK",
+				"Price",
+				"pupper"
+			],
+			"rows": [
+				[
+					11,
+					"Snoopy",
+					1,
+					250,
+					"Little Snoopet"
+				],
+				[
+					11,
+					"Snoopy",
+					1,
+					250,
+					"Little Snoopy"
+				],
+				[
+					12,
+					"Dog Senior",
+					2,
+					500,
+					"Dog Junior"
+				],
+				[
+					12,
+					"Dog Senior",
+					2,
+					500,
+					"Dog the last"
+				],
+				[
+					12,
+					"Dog Senior",
+					2,
+					500,
+					"Dog the third"
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_practice.test_pages[3]": {
+			"sql": "SELECT puppies.name as {v1}, breeds.*\n\t\t\t\t\t\tFROM puppies INNER JOIN breeds \n\t\t\t\t\t\tON puppies.FK_to_Breed_PK = breeds.breed_pk",
+			"titles": [
+				"puppy_name",
+				"Breed_PK",
+				"Name",
+				"Location"
+			],
+			"rows": [
+				[
+					"Dog Junior",
+					"2",
+					"Cattle Dog",
+					"West Virginia"
+				],
+				[
+					"Dog the last",
+					"2",
+					"Cattle Dog",
+					"West Virginia"
+				],
+				[
+					"Dog the third",
+					"2",
+					"Cattle Dog",
+					"West Virginia"
+				],
+				[
+					"Little Snoopet",
+					"1",
+					"Beagle",
+					"Los Angeles"
+				],
+				[
+					"Little Snoopy",
+					"1",
+					"Beagle",
+					"Los Angeles"
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_practice.test_pages[4]": {
+			"sql": "SELECT parents.name as {v1}, breeds.*\n\t\t\t\t\t\tFROM parents INNER JOIN breeds \n\t\t\t\t\t\tON parents.FK_to_Breed_PK = breeds.breed_pk",
+			"titles": [
+				"mom_or_dad_name",
+				"Breed_PK",
+				"Name",
+				"Location"
+			],
+			"rows": [
+				[
+					"Billy",
+					"3",
+					"Mutt",
+					"New York"
+				],
+				[
+					"Bones",
+					"1",
+					"Beagle",
+					"Los Angeles"
+				],
+				[
+					"Daisy",
+					"2",
+					"Cattle Dog",
+					"West Virginia"
+				],
+				[
+					"Dog Senior",
+					"2",
+					"Cattle Dog",
+					"West Virginia"
+				],
+				[
+					"Snoopy",
+					"1",
+					"Beagle",
+					"Los Angeles"
+				],
+				[
+					"Spot",
+					"3",
+					"Mutt",
+					"New York"
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_practice.tutorial_pages[1]": {
+			"sql": "SELECT parents.*, puppies.* FROM puppies \n\t\t\tINNER JOIN parents ON puppies.FK_to_Parent = parents.parent_pk",
+			"titles": [
+				"Parent_PK",
+				"Name",
+				"FK_to_Breed_PK",
+				"Price",
+				"FK_to_Parent",
+				"Puppy_PK",
+				"Name",
+				"Age_in_months",
+				"FK_to_Breed_PK"
+			],
+			"rows": [
+				[
+					11,
+					"Snoopy",
+					1,
+					250,
+					11,
+					1,
+					"Little Snoopy",
+					8,
+					1
+				],
+				[
+					11,
+					"Snoopy",
+					1,
+					250,
+					11,
+					2,
+					"Little Snoopet",
+					8,
+					1
+				],
+				[
+					12,
+					"Dog Senior",
+					2,
+					500,
+					12,
+					3,
+					"Dog Junior",
+					4,
+					2
+				],
+				[
+					12,
+					"Dog Senior",
+					2,
+					500,
+					12,
+					4,
+					"Dog the third",
+					4,
+					2
+				],
+				[
+					12,
+					"Dog Senior",
+					2,
+					500,
+					12,
+					5,
+					"Dog the last",
+					4,
+					2
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_practice.tutorial_pages[2]": {
+			"sql": "SELECT puppies.name, parents.name FROM puppies \n\t\t\tINNER JOIN parents ON puppies.FK_to_Parent = parents.parent_pk",
+			"titles": [
+				"Name",
+				"Name"
+			],
+			"rows": [
+				[
+					"Dog Junior",
+					"Dog Senior"
+				],
+				[
+					"Dog the last",
+					"Dog Senior"
+				],
+				[
+					"Dog the third",
+					"Dog Senior"
+				],
+				[
+					"Little Snoopet",
+					"Snoopy"
+				],
+				[
+					"Little Snoopy",
+					"Snoopy"
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_practice.tutorial_pages[3]": {
+			"sql": "SELECT puppies.name as {v1}, parents.name as {v2} FROM puppies \n\t\t\tINNER JOIN parents ON puppies.FK_to_Parent = parents.parent_pk",
+			"titles": [
+				"puppy_name",
+				"parent_name"
+			],
+			"rows": [
+				[
+					"Dog Junior",
+					"Dog Senior"
+				],
+				[
+					"Dog the last",
+					"Dog Senior"
+				],
+				[
+					"Dog the third",
+					"Dog Senior"
+				],
+				[
+					"Little Snoopet",
+					"Snoopy"
+				],
+				[
+					"Little Snoopy",
+					"Snoopy"
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_practice.tutorial_pages[4]": {
+			"sql": "SELECT parents.*, breeds.* FROM parents \n\t\t\tINNER JOIN breeds ON parents.fk_to_breed_pk = breeds.breed_pk",
+			"titles": [
+				"Parent_PK",
+				"Name",
+				"FK_to_Breed_PK",
+				"Price",
+				"Breed_PK",
+				"Name",
+				"Location"
+			],
+			"rows": [
+				[
+					10,
+					"Bones",
+					1,
+					200,
+					"1",
+					"Beagle",
+					"Los Angeles"
+				],
+				[
+					11,
+					"Snoopy",
+					1,
+					250,
+					"1",
+					"Beagle",
+					"Los Angeles"
+				],
+				[
+					12,
+					"Dog Senior",
+					2,
+					500,
+					"2",
+					"Cattle Dog",
+					"West Virginia"
+				],
+				[
+					13,
+					"Daisy",
+					2,
+					550,
+					"2",
+					"Cattle Dog",
+					"West Virginia"
+				],
+				[
+					14,
+					"Billy",
+					3,
+					125,
+					"3",
+					"Mutt",
+					"New York"
+				],
+				[
+					15,
+					"Spot",
+					3,
+					325,
+					"3",
+					"Mutt",
+					"New York"
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_practice.tutorial_pages[5]": {
+			"sql": "SELECT parents.name as {v1}, breeds.name as {v2}, breeds.location FROM parents \n\t\t\tINNER JOIN breeds ON parents.fk_to_breed_pk = breeds.breed_pk",
+			"titles": [
+				"parent_name",
+				"name_of_breed",
+				"Location"
+			],
+			"rows": [
+				[
+					"Billy",
+					"Mutt",
+					"New York"
+				],
+				[
+					"Bones",
+					"Beagle",
+					"Los Angeles"
+				],
+				[
+					"Daisy",
+					"Cattle Dog",
+					"West Virginia"
+				],
+				[
+					"Dog Senior",
+					"Cattle Dog",
+					"West Virginia"
+				],
+				[
+					"Snoopy",
+					"Beagle",
+					"Los Angeles"
+				],
+				[
+					"Spot",
+					"Mutt",
+					"New York"
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_prep.test_pages[0]": {
+			"sql": "SELECT puppies.name as {v2}, puppies.{v1} FROM puppies",
+			"titles": [
+				"puppies_name",
+				"FK_to_Breed_PK"
+			],
+			"rows": [
+				[
+					"Dog Junior",
+					2
+				],
+				[
+					"Dog the last",
+					2
+				],
+				[
+					"Dog the third",
+					2
+				],
+				[
+					"Little Snoopet",
+					1
+				],
+				[
+					"Little Snoopy",
+					1
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_prep.test_pages[1]": {
+			"sql": "SELECT puppies.{v1}, puppies.{v2}, puppies.{v3} FROM puppies",
+			"titles": [
+				"FK_to_Breed_PK",
+				"Age_in_months",
+				"Puppy_PK"
+			],
+			"rows": [
+				[
+					1,
+					8,
+					1
+				],
+				[
+					1,
+					8,
+					2
+				],
+				[
+					2,
+					4,
+					3
+				],
+				[
+					2,
+					4,
+					4
+				],
+				[
+					2,
+					4,
+					5
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_prep.test_pages[2]": {
+			"sql": "SELECT breeds.name as {v2}, breeds.{v1} FROM breeds",
+			"titles": [
+				"breed_name",
+				"Breed_PK"
+			],
+			"rows": [
+				[
+					"Beagle",
+					"1"
+				],
+				[
+					"Cattle Dog",
+					"2"
+				],
+				[
+					"Mutt",
+					"3"
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_prep.test_pages[3]": {
+			"sql": "SELECT breeds.{v1} as {v2} FROM breeds",
+			"titles": [
+				"query_output"
+			],
+			"rows": [
+				[
+					"Los Angeles"
+				],
+				[
+					"New York"
+				],
+				[
+					"West Virginia"
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_prep.test_pages[4]": {
+			"sql": "SELECT breeds.{v1}, breeds.{v2} FROM breeds",
+			"titles": [
+				"Location",
+				"Name"
+			],
+			"rows": [
+				[
+					"Los Angeles",
+					"Beagle"
+				],
+				[
+					"New York",
+					"Mutt"
+				],
+				[
+					"West Virginia",
+					"Cattle Dog"
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_prep.tutorial_pages[2]": {
+			"sql": "SELECT {v1}, {v2} FROM breeds",
+			"titles": [
+				"Location",
+				"Name"
+			],
+			"rows": [
+				[
+					"Los Angeles",
+					"Beagle"
+				],
+				[
+					"New York",
+					"Mutt"
+				],
+				[
+					"West Virginia",
+					"Cattle Dog"
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_prep.tutorial_pages[3]": {
+			"sql": "SELECT breeds.{v1}, breeds.{v2} FROM breeds",
+			"titles": [
+				"Location",
+				"Name"
+			],
+			"rows": [
+				[
+					"Los Angeles",
+					"Beagle"
+				],
+				[
+					"New York",
+					"Mutt"
+				],
+				[
+					"West Virginia",
+					"Cattle Dog"
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_prep.tutorial_pages[4]": {
+			"sql": "SELECT breeds.* FROM breeds",
+			"titles": [
+				"Breed_PK",
+				"Name",
+				"Location"
+			],
+			"rows": [
+				[
+					"1",
+					"Beagle",
+					"Los Angeles"
+				],
+				[
+					"2",
+					"Cattle Dog",
+					"West Virginia"
+				],
+				[
+					"3",
+					"Mutt",
+					"New York"
+				]
+			]
+		},
+		"kc_sql_join_inner.ts:kc_sql_join_inner_prep.tutorial_pages[5]": {
+			"sql": "SELECT breeds.breed_pk as {v1}, breeds.name as {v2} FROM breeds",
+			"titles": [
+				"breed_id",
+				"breed_name"
+			],
+			"rows": [
+				[
+					"1",
+					"Beagle"
+				],
+				[
+					"2",
+					"Cattle Dog"
+				],
+				[
+					"3",
+					"Mutt"
+				]
+			]
+		},
+		"kc_sql_join_keys.ts:kc_sql_join_keys.test_pages[0]": {
+			"sql": "SELECT sales.sale_pk, sales.person, sales.price, months.sale_bonus\n\t\t\t\tFROM sales INNER JOIN months ON sales.month = months.month\n\t\t\t\tWHERE months.month != \"{val1}\"\n\t\t\t\tORDER BY sales.sale_pk",
+			"titles": [
+				"Sale_PK",
+				"Person",
+				"Price",
+				"Sale_Bonus"
+			],
+			"rows": [
+				[
+					3,
+					"Bob",
+					30,
+					20
+				],
+				[
+					4,
+					"Joe",
+					20,
+					40
+				]
+			]
+		},
+		"kc_sql_join_keys.ts:kc_sql_join_keys.test_pages[1]": {
+			"sql": "SELECT sales.sale_pk, sales.person, sales.price, months.sale_bonus\n\t\t\t\tFROM sales INNER JOIN months ON sales.month = months.month\n\t\t\t\tWHERE sales.person != \"{val1}\"\n\t\t\t\tORDER BY sales.sale_pk",
+			"titles": [
+				"Sale_PK",
+				"Person",
+				"Price",
+				"Sale_Bonus"
+			],
+			"rows": [
+				[
+					1,
+					"Bob",
+					40,
+					40
+				],
+				[
+					2,
+					"Sarah",
+					50,
+					40
+				],
+				[
+					3,
+					"Bob",
+					30,
+					20
+				]
+			]
+		},
+		"kc_sql_join_keys.ts:kc_sql_join_keys.test_pages[2]": {
+			"sql": "SELECT sales.sale_pk, sales.person, people.name, people.boss\n\t\t\t\tFROM sales INNER JOIN people ON sales.person = people.name\n\t\t\t\tWHERE people.hire_month == \"{val1}\"\n\t\t\t\tORDER BY sales.sale_pk",
+			"titles": [
+				"Sale_PK",
+				"Person",
+				"Name",
+				"Boss"
+			],
+			"rows": [
+				[
+					4,
+					"Joe",
+					"Joe",
+					"Bob"
+				]
+			]
+		},
+		"kc_sql_join_keys.ts:kc_sql_join_keys.test_pages[3]": {
+			"sql": "SELECT people.name, people.boss, months.hire_bonus\n\t\t\t\tFROM people INNER JOIN months ON people.hire_month = months.month\n\t\t\t\tORDER BY people.name",
+			"titles": [
+				"Name",
+				"Boss",
+				"Hire_Bonus"
+			],
+			"rows": [
+				[
+					"Jane",
+					"Bob",
+					300
+				],
+				[
+					"Joe",
+					"Bob",
+					300
+				],
+				[
+					"Sarah",
+					"Bob",
+					100
+				]
+			]
+		},
+		"kc_sql_join_keys.ts:kc_sql_join_keys.test_pages[4]": {
+			"sql": "SELECT people.name, people.boss, months.hire_bonus\n\t\t\t\tFROM people LEFT OUTER JOIN months ON people.hire_month = months.month\n\t\t\t\tWHERE months.hire_bonus IS NOT NULL\n\t\t\t\tORDER BY people.name",
+			"titles": [
+				"Name",
+				"Boss",
+				"Hire_Bonus"
+			],
+			"rows": [
+				[
+					"Jane",
+					"Bob",
+					300
+				],
+				[
+					"Joe",
+					"Bob",
+					300
+				],
+				[
+					"Sarah",
+					"Bob",
+					100
+				]
+			]
+		},
+		"kc_sql_join_keys.ts:kc_sql_join_keys.tutorial_pages[2]": {
+			"sql": "SELECT sale_pk, sales.month, months.hire_bonus FROM sales\n\t\t\tINNER JOIN months ON sales.month = months.month",
+			"titles": [
+				"Sale_PK",
+				"Month",
+				"Hire_Bonus"
+			],
+			"rows": [
+				[
+					1,
+					"January",
+					100
+				],
+				[
+					2,
+					"January",
+					100
+				],
+				[
+					3,
+					"March",
+					300
+				],
+				[
+					4,
+					"April",
+					400
+				]
+			]
+		},
+		"kc_sql_join_keys.ts:kc_sql_join_keys.tutorial_pages[3]": {
+			"sql": "SELECT sales.price, months.month FROM months\n\t\t\tLEFT OUTER JOIN sales ON sales.month = months.month",
+			"titles": [
+				"Price",
+				"Month"
+			],
+			"rows": [
+				[
+					null,
+					"February"
+				],
+				[
+					20,
+					"April"
+				],
+				[
+					30,
+					"March"
+				],
+				[
+					40,
+					"January"
+				],
+				[
+					50,
+					"January"
+				]
+			]
+		},
+		"kc_sql_join_keys.ts:kc_sql_join_keys.tutorial_pages[4]": {
+			"sql": "SELECT months.month FROM months\n\t\t\tLEFT OUTER JOIN sales ON sales.month = months.month\n\t\t\tWHERE sales.price is null",
+			"titles": [
+				"Month"
+			],
+			"rows": [
+				[
+					"February"
+				]
+			]
+		},
+		"kc_sql_join_keys.ts:kc_sql_join_keys.tutorial_pages[5]": {
+			"sql": "SELECT name, hire_bonus FROM people\n\t\t\tINNER JOIN months ON people.hire_month = months.month\n\t\t\t",
+			"titles": [
+				"Name",
+				"Hire_Bonus"
+			],
+			"rows": [
+				[
+					"Jane",
+					300
+				],
+				[
+					"Joe",
+					300
+				],
+				[
+					"Sarah",
+					100
+				]
+			]
+		},
+		"kc_sql_join_keys.ts:kc_sql_join_keys.tutorial_pages[6]": {
+			"sql": "SELECT name FROM people\n\t\t\tLEFT OUTER JOIN months ON people.hire_month = months.month\n\t\t\tWHERE hire_bonus IS NULL",
+			"titles": [
+				"Name"
+			],
+			"rows": [
+				[
+					"Bob"
+				]
+			]
+		},
+		"kc_sql_join_leftouter.ts:kc_sql_join_leftouter.test_pages[0]": {
+			"sql": "SELECT puppy_name, breed_name \n\t\t\t\t\t\tFROM puppies LEFT OUTER JOIN breeds \n\t\t\t\t\t\tON puppies.FK_to_Breed_PK = breeds.breed_pk",
+			"titles": [
+				"Puppy_Name",
+				"Breed_Name"
+			],
+			"rows": [
+				[
+					"Dog Junior",
+					"Cattle Dog"
+				],
+				[
+					"Dog the third",
+					"Cattle Dog"
+				],
+				[
+					"Kitty",
+					null
+				],
+				[
+					"Little Snoopy",
+					"Beagle"
+				]
+			]
+		},
+		"kc_sql_join_leftouter.ts:kc_sql_join_leftouter.test_pages[1]": {
+			"sql": "SELECT puppy_name, breed_name \n\t\t\t\t\t\tFROM puppies LEFT OUTER JOIN breeds \n\t\t\t\t\t\tON puppies.FK_to_Breed_PK = breeds.breed_pk\n\t\t\t\t\t\tWHERE breed_name IS NULL",
+			"titles": [
+				"Puppy_Name",
+				"Breed_Name"
+			],
+			"rows": [
+				[
+					"Kitty",
+					null
+				]
+			]
+		},
+		"kc_sql_join_leftouter.ts:kc_sql_join_leftouter.test_pages[2]": {
+			"sql": "SELECT breed_name, puppy_name \n\t\t\t\t\t\tFROM breeds LEFT OUTER JOIN puppies \n\t\t\t\t\t\tON puppies.FK_to_Breed_PK = breeds.breed_pk",
+			"titles": [
+				"Breed_Name",
+				"Puppy_Name"
+			],
+			"rows": [
+				[
+					"Beagle",
+					"Little Snoopy"
+				],
+				[
+					"Cattle Dog",
+					"Dog Junior"
+				],
+				[
+					"Cattle Dog",
+					"Dog the third"
+				],
+				[
+					"Mutt",
+					null
+				],
+				[
+					"Unknown",
+					null
+				]
+			]
+		},
+		"kc_sql_join_leftouter.ts:kc_sql_join_leftouter.test_pages[3]": {
+			"sql": "SELECT breed_name \n\t\t\t\t\t\tFROM breeds LEFT OUTER JOIN puppies \n\t\t\t\t\t\tON puppies.FK_to_Breed_PK = breeds.breed_pk\n\t\t\t\t\t\tWHERE puppy_name IS NULL",
+			"titles": [
+				"Breed_Name"
+			],
+			"rows": [
+				[
+					"Mutt"
+				],
+				[
+					"Unknown"
+				]
+			]
+		},
+		"kc_sql_join_leftouter.ts:kc_sql_join_leftouter.test_pages[4]": {
+			"sql": "SELECT parent_name, breed_name \n\t\t\t\t\t\tFROM parents LEFT OUTER JOIN breeds \n\t\t\t\t\t\tON parents.FK_to_Breed_PK = breeds.breed_pk",
+			"titles": [
+				"Parent_Name",
+				"Breed_Name"
+			],
+			"rows": [
+				[
+					"Billy",
+					"Mutt"
+				],
+				[
+					"Bones",
+					null
+				],
+				[
+					"Daisy",
+					"Cattle Dog"
+				],
+				[
+					"Dog Senior",
+					"Cattle Dog"
+				],
+				[
+					"Snoopy",
+					"Beagle"
+				],
+				[
+					"Spot",
+					"Mutt"
+				]
+			]
+		},
+		"kc_sql_join_leftouter.ts:kc_sql_join_leftouter.test_pages[5]": {
+			"sql": "SELECT parent_name, breed_name \n\t\t\t\t\t\tFROM parents LEFT OUTER JOIN breeds \n\t\t\t\t\t\tON parents.FK_to_Breed_PK = breeds.breed_pk\n\t\t\t\t\t\tWHERE breed_name IS NULL",
+			"titles": [
+				"Parent_Name",
+				"Breed_Name"
+			],
+			"rows": [
+				[
+					"Bones",
+					null
+				]
+			]
+		},
+		"kc_sql_join_leftouter.ts:kc_sql_join_leftouter.test_pages[6]": {
+			"sql": "SELECT breed_name, parent_name \n\t\t\t\t\t\tFROM breeds LEFT OUTER JOIN parents \n\t\t\t\t\t\tON parents.FK_to_Breed_PK = breeds.breed_pk",
+			"titles": [
+				"Breed_Name",
+				"Parent_Name"
+			],
+			"rows": [
+				[
+					"Beagle",
+					"Snoopy"
+				],
+				[
+					"Cattle Dog",
+					"Daisy"
+				],
+				[
+					"Cattle Dog",
+					"Dog Senior"
+				],
+				[
+					"Mutt",
+					"Billy"
+				],
+				[
+					"Mutt",
+					"Spot"
+				],
+				[
+					"Unknown",
+					null
+				]
+			]
+		},
+		"kc_sql_join_leftouter.ts:kc_sql_join_leftouter.test_pages[7]": {
+			"sql": "SELECT breed_name \n\t\t\t\t\t\tFROM breeds LEFT OUTER JOIN parents \n\t\t\t\t\t\tON parents.FK_to_Breed_PK = breeds.breed_pk\n\t\t\t\t\t\tWHERE parent_name IS NULL",
+			"titles": [
+				"Breed_Name"
+			],
+			"rows": [
+				[
+					"Unknown"
+				]
+			]
+		},
+		"kc_sql_join_leftouter.ts:kc_sql_join_leftouter.tutorial_pages[2]": {
+			"sql": "SELECT parent_name, puppy_name FROM parents INNER JOIN puppies ON parents.parent_pk = puppies.FK_to_parent",
+			"titles": [
+				"Parent_Name",
+				"Puppy_Name"
+			],
+			"rows": [
+				[
+					"Dog Senior",
+					"Dog Junior"
+				],
+				[
+					"Dog Senior",
+					"Dog the third"
+				],
+				[
+					"Snoopy",
+					"Little Snoopy"
+				]
+			]
+		},
+		"kc_sql_join_leftouter.ts:kc_sql_join_leftouter.tutorial_pages[3]": {
+			"sql": "SELECT parent_name, puppy_name FROM parents LEFT OUTER JOIN puppies ON parents.parent_pk = puppies.FK_to_parent",
+			"titles": [
+				"Parent_Name",
+				"Puppy_Name"
+			],
+			"rows": [
+				[
+					"Billy",
+					null
+				],
+				[
+					"Bones",
+					null
+				],
+				[
+					"Daisy",
+					null
+				],
+				[
+					"Dog Senior",
+					"Dog Junior"
+				],
+				[
+					"Dog Senior",
+					"Dog the third"
+				],
+				[
+					"Snoopy",
+					"Little Snoopy"
+				],
+				[
+					"Spot",
+					null
+				]
+			]
+		},
+		"kc_sql_join_leftouter.ts:kc_sql_join_leftouter.tutorial_pages[4]": {
+			"sql": "SELECT parent_name FROM parents LEFT OUTER JOIN puppies ON parents.parent_pk = puppies.FK_to_parent WHERE puppy_name IS NULL",
+			"titles": [
+				"Parent_Name"
+			],
+			"rows": [
+				[
+					"Billy"
+				],
+				[
+					"Bones"
+				],
+				[
+					"Daisy"
+				],
+				[
+					"Spot"
+				]
+			]
+		},
+		"kc_sql_join_leftouter.ts:kc_sql_join_leftouter.tutorial_pages[5]": {
+			"sql": "SELECT parent_name FROM parents LEFT OUTER JOIN puppies ON parents.parent_pk = puppies.FK_to_parent WHERE puppy_name IS NOT NULL",
+			"titles": [
+				"Parent_Name"
+			],
+			"rows": [
+				[
+					"Dog Senior"
+				],
+				[
+					"Dog Senior"
+				],
+				[
+					"Snoopy"
+				]
+			]
+		},
+		"kc_sql_join_self.ts:kc_sql_join_self.test_pages[0]": {
+			"sql": "SELECT staff.name as staff_name, recruiter.name as recruiter_name\n\t\t\t\tFROM people as staff \n\t\t\t\tLEFT OUTER JOIN people as recruiter ON staff.recruiter_id = recruiter.id",
+			"titles": [
+				"staff_name",
+				"recruiter_name"
+			],
+			"rows": [
+				[
+					"Ann",
+					null
+				],
+				[
+					"Jane",
+					null
+				],
+				[
+					"Joe",
+					"Joe"
+				],
+				[
+					"Joseph",
+					"Joe"
+				],
+				[
+					"Robert",
+					"Joe"
+				],
+				[
+					"Sarah",
+					null
+				],
+				[
+					"Tara",
+					null
+				]
+			]
+		},
+		"kc_sql_join_self.ts:kc_sql_join_self.test_pages[1]": {
+			"sql": "SELECT staff.name as staff_name, recruiter.name as recruiter_name\n\t\t\t\tFROM people as staff \n\t\t\t\tLEFT OUTER JOIN people as recruiter ON staff.recruiter_id = recruiter.id\n\t\t\t\tWHERE recruiter.id IS NULL",
+			"titles": [
+				"staff_name",
+				"recruiter_name"
+			],
+			"rows": [
+				[
+					"Ann",
+					null
+				],
+				[
+					"Jane",
+					null
+				],
+				[
+					"Sarah",
+					null
+				],
+				[
+					"Tara",
+					null
+				]
+			]
+		},
+		"kc_sql_join_self.ts:kc_sql_join_self.test_pages[2]": {
+			"sql": "SELECT staff.name as staff_name, recruiter.name as recruiter_name\n\t\t\t\tFROM people as staff \n\t\t\t\tINNER JOIN people as recruiter ON staff.recruiter_id = recruiter.id",
+			"titles": [
+				"staff_name",
+				"recruiter_name"
+			],
+			"rows": [
+				[
+					"Joe",
+					"Joe"
+				],
+				[
+					"Joseph",
+					"Joe"
+				],
+				[
+					"Robert",
+					"Joe"
+				]
+			]
+		},
+		"kc_sql_join_self.ts:kc_sql_join_self.test_pages[3]": {
+			"sql": "SELECT staff.name as staff_name, boss.name as boss_name\n\t\t\t\tFROM people as staff \n\t\t\t\tLEFT OUTER JOIN people as boss ON staff.boss_id = boss.id",
+			"titles": [
+				"staff_name",
+				"boss_name"
+			],
+			"rows": [
+				[
+					"Ann",
+					"Joe"
+				],
+				[
+					"Jane",
+					"Robert"
+				],
+				[
+					"Joe",
+					"Sarah"
+				],
+				[
+					"Joseph",
+					"Robert"
+				],
+				[
+					"Robert",
+					"Sarah"
+				],
+				[
+					"Sarah",
+					null
+				],
+				[
+					"Tara",
+					null
+				]
+			]
+		},
+		"kc_sql_join_self.ts:kc_sql_join_self.test_pages[4]": {
+			"sql": "SELECT staff.name as staff_name, boss.name as boss_name\n\t\t\t\tFROM people as staff \n\t\t\t\tINNER JOIN people as boss ON staff.boss_id = boss.id",
+			"titles": [
+				"staff_name",
+				"boss_name"
+			],
+			"rows": [
+				[
+					"Ann",
+					"Joe"
+				],
+				[
+					"Jane",
+					"Robert"
+				],
+				[
+					"Joe",
+					"Sarah"
+				],
+				[
+					"Joseph",
+					"Robert"
+				],
+				[
+					"Robert",
+					"Sarah"
+				]
+			]
+		},
+		"kc_sql_join_self.ts:kc_sql_join_self.test_pages[5]": {
+			"sql": "SELECT staff.name as staff_name, boss.name as boss_name\n\t\t\t\tFROM people as staff \n\t\t\t\tLEFT OUTER JOIN people as boss ON staff.boss_id = boss.id\n\t\t\t\tWHERE boss_name IS NULL",
+			"titles": [
+				"staff_name",
+				"boss_name"
+			],
+			"rows": [
+				[
+					"Sarah",
+					null
+				],
+				[
+					"Tara",
+					null
+				]
+			]
+		},
+		"kc_sql_join_self.ts:kc_sql_join_self.tutorial_pages[1]": {
+			"sql": "SELECT name AS Staff_Name FROM people WHERE staff_name != \"Sarah\"",
+			"titles": [
+				"Staff_Name"
+			],
+			"rows": [
+				[
+					"Ann"
+				],
+				[
+					"Jane"
+				],
+				[
+					"Joe"
+				],
+				[
+					"Joseph"
+				],
+				[
+					"Robert"
+				],
+				[
+					"Tara"
+				]
+			]
+		},
+		"kc_sql_join_self.ts:kc_sql_join_self.tutorial_pages[2]": {
+			"sql": "SELECT staff.* FROM people AS staff",
+			"titles": [
+				"ID",
+				"Name",
+				"Job",
+				"Boss_ID",
+				"Recruiter_ID"
+			],
+			"rows": [
+				[
+					1,
+					"Sarah",
+					"CEO",
+					null,
+					null
+				],
+				[
+					2,
+					"Robert",
+					"VP, Finance",
+					1,
+					3
+				],
+				[
+					3,
+					"Joe",
+					"VP, HR",
+					1,
+					3
+				],
+				[
+					4,
+					"Jane",
+					"Accountant",
+					2,
+					9
+				],
+				[
+					5,
+					"Joseph",
+					"Accountant",
+					2,
+					3
+				],
+				[
+					6,
+					"Ann",
+					"Recruiting",
+					3,
+					null
+				],
+				[
+					7,
+					"Tara",
+					"Internal Audit",
+					null,
+					9
+				]
+			]
+		},
+		"kc_sql_join_self.ts:kc_sql_join_self.tutorial_pages[4]": {
+			"sql": "SELECT staff.name, bosses.name \n\t\t\tFROM people AS staff\n\t\t\tLEFT OUTER JOIN people AS bosses \n\t\t\tON staff.boss_id = bosses.id",
+			"titles": [
+				"Name",
+				"Name"
+			],
+			"rows": [
+				[
+					"Ann",
+					"Joe"
+				],
+				[
+					"Jane",
+					"Robert"
+				],
+				[
+					"Joe",
+					"Sarah"
+				],
+				[
+					"Joseph",
+					"Robert"
+				],
+				[
+					"Robert",
+					"Sarah"
+				],
+				[
+					"Sarah",
+					null
+				],
+				[
+					"Tara",
+					null
+				]
+			]
+		},
+		"kc_sql_join_self.ts:kc_sql_join_self.tutorial_pages[5]": {
+			"sql": "SELECT staff.name as staff_name, bosses.name as boss_name \n\t\t\tFROM people AS staff\n\t\t\tLEFT OUTER JOIN people AS bosses \n\t\t\tON staff.boss_id = bosses.id",
+			"titles": [
+				"staff_name",
+				"boss_name"
+			],
+			"rows": [
+				[
+					"Ann",
+					"Joe"
+				],
+				[
+					"Jane",
+					"Robert"
+				],
+				[
+					"Joe",
+					"Sarah"
+				],
+				[
+					"Joseph",
+					"Robert"
+				],
+				[
+					"Robert",
+					"Sarah"
+				],
+				[
+					"Sarah",
+					null
+				],
+				[
+					"Tara",
+					null
+				]
+			]
+		},
+		"kc_sql_join_self.ts:kc_sql_join_self.tutorial_pages[6]": {
+			"sql": "SELECT staff.name as staff_name, bosses.name as boss_name \n\t\t\tFROM people AS staff\n\t\t\tLEFT OUTER JOIN people AS bosses \n\t\t\tON staff.boss_id = bosses.id\n\t\t\tWHERE boss_name IS NOT NULL",
+			"titles": [
+				"staff_name",
+				"boss_name"
+			],
+			"rows": [
+				[
+					"Ann",
+					"Joe"
+				],
+				[
+					"Jane",
+					"Robert"
+				],
+				[
+					"Joe",
+					"Sarah"
+				],
+				[
+					"Joseph",
+					"Robert"
+				],
+				[
+					"Robert",
+					"Sarah"
+				]
+			]
+		},
+		"kc_sql_join_self.ts:kc_sql_join_self.tutorial_pages[7]": {
+			"sql": "SELECT staff.name as staff_name, bosses.name as boss_name \n\t\t\tFROM people AS staff\n\t\t\tLEFT OUTER JOIN people AS bosses \n\t\t\tON staff.boss_id = bosses.id\n\t\t\tWHERE boss_name IS NULL",
+			"titles": [
+				"staff_name",
+				"boss_name"
+			],
+			"rows": [
+				[
+					"Sarah",
+					null
+				],
+				[
+					"Tara",
+					null
+				]
+			]
+		},
+		"kc_sql_orderby.ts:kc_sql_orderby.test_pages[0]": {
+			"sql": "SELECT * FROM animals ORDER BY {col1}",
+			"titles": [
+				"Name",
+				"Cost",
+				"Inventory",
+				"Sold",
+				"Breed Rating"
+			],
+			"rows": [
+				[
+					"Pigs",
+					38,
+					58,
+					"No",
+					"A"
+				],
+				[
+					"Dogs",
+					13,
+					60,
+					"No",
+					"C"
+				],
+				[
+					"Sheep",
+					34,
+					54,
+					"Yes",
+					"A"
+				],
+				[
+					"Goats",
+					39,
+					49,
+					"Yes",
+					"B"
+				]
+			]
+		},
+		"kc_sql_orderby.ts:kc_sql_orderby.test_pages[1]": {
+			"sql": "SELECT * FROM animals ORDER BY {col1} DESC",
+			"titles": [
+				"Name",
+				"Cost",
+				"Inventory",
+				"Sold",
+				"Breed Rating"
+			],
+			"rows": [
+				[
+					"Sheep",
+					34,
+					54,
+					"Yes",
+					"A"
+				],
+				[
+					"Goats",
+					39,
+					49,
+					"Yes",
+					"B"
+				],
+				[
+					"Pigs",
+					38,
+					58,
+					"No",
+					"A"
+				],
+				[
+					"Dogs",
+					13,
+					60,
+					"No",
+					"C"
+				]
+			]
+		},
+		"kc_sql_orderby.ts:kc_sql_orderby.test_pages[2]": {
+			"sql": "SELECT * FROM animals ORDER BY {col1}, {col2}",
+			"titles": [
+				"Name",
+				"Cost",
+				"Inventory",
+				"Sold",
+				"Breed Rating"
+			],
+			"rows": [
+				[
+					"Pigs",
+					38,
+					58,
+					"No",
+					"A"
+				],
+				[
+					"Dogs",
+					13,
+					60,
+					"No",
+					"C"
+				],
+				[
+					"Goats",
+					39,
+					49,
+					"Yes",
+					"B"
+				],
+				[
+					"Sheep",
+					34,
+					54,
+					"Yes",
+					"A"
+				]
+			]
+		},
+		"kc_sql_orderby.ts:kc_sql_orderby.test_pages[3]": {
+			"sql": "SELECT * FROM animals ORDER BY \"{col1}\"",
+			"titles": [
+				"Name",
+				"Cost",
+				"Inventory",
+				"Sold",
+				"Breed Rating"
+			],
+			"rows": [
+				[
+					"Sheep",
+					34,
+					54,
+					"Yes",
+					"A"
+				],
+				[
+					"Goats",
+					39,
+					49,
+					"Yes",
+					"B"
+				],
+				[
+					"Pigs",
+					38,
+					58,
+					"No",
+					"A"
+				],
+				[
+					"Dogs",
+					13,
+					60,
+					"No",
+					"C"
+				]
+			]
+		},
+		"kc_sql_orderby.ts:kc_sql_orderby.test_pages[4]": {
+			"sql": "SELECT * FROM animals ORDER BY \"{col1}\" DESC",
+			"titles": [
+				"Name",
+				"Cost",
+				"Inventory",
+				"Sold",
+				"Breed Rating"
+			],
+			"rows": [
+				[
+					"Sheep",
+					34,
+					54,
+					"Yes",
+					"A"
+				],
+				[
+					"Goats",
+					39,
+					49,
+					"Yes",
+					"B"
+				],
+				[
+					"Pigs",
+					38,
+					58,
+					"No",
+					"A"
+				],
+				[
+					"Dogs",
+					13,
+					60,
+					"No",
+					"C"
+				]
+			]
+		},
+		"kc_sql_orderby.ts:kc_sql_orderby.test_pages[5]": {
+			"sql": "SELECT * FROM animals ORDER BY \"{col1}\", \"{col2}\"",
+			"titles": [
+				"Name",
+				"Cost",
+				"Inventory",
+				"Sold",
+				"Breed Rating"
+			],
+			"rows": [
+				[
+					"Sheep",
+					34,
+					54,
+					"Yes",
+					"A"
+				],
+				[
+					"Goats",
+					39,
+					49,
+					"Yes",
+					"B"
+				],
+				[
+					"Pigs",
+					38,
+					58,
+					"No",
+					"A"
+				],
+				[
+					"Dogs",
+					13,
+					60,
+					"No",
+					"C"
+				]
+			]
+		},
+		"kc_sql_orderby.ts:kc_sql_orderby.tutorial_pages[1]": {
+			"sql": "SELECT * FROM animals ORDER BY {col1}",
+			"titles": [
+				"Name",
+				"Cost",
+				"Inventory",
+				"Sold",
+				"Breed Rating"
+			],
+			"rows": [
+				[
+					"Pigs",
+					38,
+					58,
+					"No",
+					"A"
+				],
+				[
+					"Dogs",
+					13,
+					60,
+					"No",
+					"C"
+				],
+				[
+					"Sheep",
+					34,
+					54,
+					"Yes",
+					"A"
+				],
+				[
+					"Goats",
+					39,
+					49,
+					"Yes",
+					"B"
+				]
+			]
+		},
+		"kc_sql_orderby.ts:kc_sql_orderby.tutorial_pages[2]": {
+			"sql": "SELECT * FROM animals ORDER BY {col1} DESC",
+			"titles": [
+				"Name",
+				"Cost",
+				"Inventory",
+				"Sold",
+				"Breed Rating"
+			],
+			"rows": [
+				[
+					"Sheep",
+					34,
+					54,
+					"Yes",
+					"A"
+				],
+				[
+					"Goats",
+					39,
+					49,
+					"Yes",
+					"B"
+				],
+				[
+					"Pigs",
+					38,
+					58,
+					"No",
+					"A"
+				],
+				[
+					"Dogs",
+					13,
+					60,
+					"No",
+					"C"
+				]
+			]
+		},
+		"kc_sql_orderby.ts:kc_sql_orderby.tutorial_pages[3]": {
+			"sql": "SELECT * FROM animals ORDER BY {col1}, {col2}",
+			"titles": [
+				"Name",
+				"Cost",
+				"Inventory",
+				"Sold",
+				"Breed Rating"
+			],
+			"rows": [
+				[
+					"Pigs",
+					38,
+					58,
+					"No",
+					"A"
+				],
+				[
+					"Dogs",
+					13,
+					60,
+					"No",
+					"C"
+				],
+				[
+					"Goats",
+					39,
+					49,
+					"Yes",
+					"B"
+				],
+				[
+					"Sheep",
+					34,
+					54,
+					"Yes",
+					"A"
+				]
+			]
+		},
+		"kc_sql_orderby.ts:kc_sql_orderby.tutorial_pages[4]": {
+			"sql": "SELECT * FROM animals ORDER BY {col1} DESC, {col2} DESC",
+			"titles": [
+				"Name",
+				"Cost",
+				"Inventory",
+				"Sold",
+				"Breed Rating"
+			],
+			"rows": [
+				[
+					"Sheep",
+					34,
+					54,
+					"Yes",
+					"A"
+				],
+				[
+					"Goats",
+					39,
+					49,
+					"Yes",
+					"B"
+				],
+				[
+					"Dogs",
+					13,
+					60,
+					"No",
+					"C"
+				],
+				[
+					"Pigs",
+					38,
+					58,
+					"No",
+					"A"
+				]
+			]
+		},
+		"kc_sql_orderby.ts:kc_sql_orderby.tutorial_pages[5]": {
+			"sql": "SELECT * FROM pigs ORDER BY \"{col1}\"",
+			"titles": [
+				"Name",
+				"Gender",
+				"Price",
+				"Pig Weight",
+				"Pig Height"
+			],
+			"rows": [
+				[
+					"Jerry",
+					"Female",
+					81,
+					32,
+					8
+				],
+				[
+					"Ryan",
+					"Female",
+					154,
+					32,
+					12
+				],
+				[
+					"Jane",
+					"Male",
+					842,
+					132,
+					18
+				],
+				[
+					"Sarah",
+					"Female",
+					1531,
+					432,
+					23
+				],
+				[
+					"Sue",
+					"Female",
+					281,
+					332,
+					34
+				],
+				[
+					"Bob",
+					"Male",
+					240,
+					202,
+					54
+				]
+			]
+		},
+		"kc_sql_orderby.ts:kc_sql_orderby.tutorial_pages[6]": {
+			"sql": "SELECT * from dogs ORDER BY \"{col1}\", \"{col2}\"",
+			"titles": [
+				"Dog Name",
+				"Dog Gender",
+				"Dog Price",
+				"Dog Weight",
+				"Dog Height"
+			],
+			"rows": [
+				[
+					"June",
+					"Female",
+					81,
+					32,
+					8
+				],
+				[
+					"Jane",
+					"Female",
+					154,
+					32,
+					12
+				],
+				[
+					"Sarah",
+					"Male",
+					240,
+					202,
+					54
+				],
+				[
+					"Sam2",
+					"Female",
+					281,
+					332,
+					34
+				],
+				[
+					"Sam",
+					"Male",
+					842,
+					132,
+					18
+				],
+				[
+					"Pete",
+					"Female",
+					1531,
+					432,
+					23
+				]
+			]
+		},
+		"kc_sql_orderby.ts:kc_sql_orderby.tutorial_pages[7]": {
+			"sql": "SELECT * from dogs ORDER BY \"{col1}\" DESC, \"{col2}\" DESC",
+			"titles": [
+				"Dog Name",
+				"Dog Gender",
+				"Dog Price",
+				"Dog Weight",
+				"Dog Height"
+			],
+			"rows": [
+				[
+					"Pete",
+					"Female",
+					1531,
+					432,
+					23
+				],
+				[
+					"Sam",
+					"Male",
+					842,
+					132,
+					18
+				],
+				[
+					"Sam2",
+					"Female",
+					281,
+					332,
+					34
+				],
+				[
+					"Sarah",
+					"Male",
+					240,
+					202,
+					54
+				],
+				[
+					"Jane",
+					"Female",
+					154,
+					32,
+					12
+				],
+				[
+					"June",
+					"Female",
+					81,
+					32,
+					8
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom.test_pages[0]": {
+			"sql": "SELECT * FROM {tablename}",
+			"titles": [
+				"Name",
+				"Cost",
+				"Inventory",
+				"Sold",
+				"Breed Rating"
+			],
+			"rows": [
+				[
+					"Dogs",
+					13,
+					60,
+					167,
+					"C"
+				],
+				[
+					"Goats",
+					39,
+					49,
+					128,
+					"B"
+				],
+				[
+					"Pigs",
+					38,
+					58,
+					189,
+					"A"
+				],
+				[
+					"Sheep",
+					34,
+					54,
+					400,
+					"A"
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom.test_pages[1]": {
+			"sql": "SELECT {col1}, {col2} FROM pigs",
+			"titles": [
+				"Price",
+				"Gender"
+			],
+			"rows": [
+				[
+					81,
+					"Female"
+				],
+				[
+					154,
+					"Female"
+				],
+				[
+					240,
+					"Male"
+				],
+				[
+					281,
+					"Female"
+				],
+				[
+					842,
+					"Male"
+				],
+				[
+					1531,
+					"Female"
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom.test_pages[2]": {
+			"sql": "SELECT {col1} FROM pigs",
+			"titles": [
+				"Price"
+			],
+			"rows": [
+				[
+					81
+				],
+				[
+					154
+				],
+				[
+					240
+				],
+				[
+					281
+				],
+				[
+					842
+				],
+				[
+					1531
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom.test_pages[3]": {
+			"sql": "SELECT {col1}, {col2} FROM animals",
+			"titles": [
+				"Sold",
+				"Inventory"
+			],
+			"rows": [
+				[
+					128,
+					49
+				],
+				[
+					167,
+					60
+				],
+				[
+					189,
+					58
+				],
+				[
+					400,
+					54
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom.test_pages[4]": {
+			"sql": "SELECT {col1}, {col2}, {col3} FROM animals",
+			"titles": [
+				"Sold",
+				"Inventory",
+				"Cost"
+			],
+			"rows": [
+				[
+					128,
+					49,
+					39
+				],
+				[
+					167,
+					60,
+					13
+				],
+				[
+					189,
+					58,
+					38
+				],
+				[
+					400,
+					54,
+					34
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom.tutorial_pages[1]": {
+			"sql": "SELECT * FROM animals",
+			"titles": [
+				"Name",
+				"Cost",
+				"Inventory",
+				"Sold",
+				"Breed Rating"
+			],
+			"rows": [
+				[
+					"Dogs",
+					13,
+					60,
+					167,
+					"C"
+				],
+				[
+					"Goats",
+					39,
+					49,
+					128,
+					"B"
+				],
+				[
+					"Pigs",
+					38,
+					58,
+					189,
+					"A"
+				],
+				[
+					"Sheep",
+					34,
+					54,
+					400,
+					"A"
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom.tutorial_pages[2]": {
+			"sql": "SELECT name, {col1}, {col2} FROM animals",
+			"titles": [
+				"Name",
+				"Sold",
+				"Inventory"
+			],
+			"rows": [
+				[
+					"Dogs",
+					167,
+					60
+				],
+				[
+					"Goats",
+					128,
+					49
+				],
+				[
+					"Pigs",
+					189,
+					58
+				],
+				[
+					"Sheep",
+					400,
+					54
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom.tutorial_pages[3]": {
+			"sql": "SELECT name, {col1} FROM animals",
+			"titles": [
+				"Name",
+				"Inventory"
+			],
+			"rows": [
+				[
+					"Dogs",
+					60
+				],
+				[
+					"Goats",
+					49
+				],
+				[
+					"Pigs",
+					58
+				],
+				[
+					"Sheep",
+					54
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom.tutorial_pages[4]": {
+			"sql": "SELECT {col1} FROM animals ",
+			"titles": [
+				"Inventory"
+			],
+			"rows": [
+				[
+					49
+				],
+				[
+					54
+				],
+				[
+					58
+				],
+				[
+					60
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom.tutorial_pages[5]": {
+			"sql": "SELECT price FROM pigs",
+			"titles": [
+				"Price"
+			],
+			"rows": [
+				[
+					81
+				],
+				[
+					154
+				],
+				[
+					240
+				],
+				[
+					281
+				],
+				[
+					842
+				],
+				[
+					1531
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom_quotes.test_pages[0]": {
+			"sql": "SELECT \"dog name\", \"{col1}\" FROM dogs",
+			"titles": [
+				"Dog Name",
+				"Dog Height"
+			],
+			"rows": [
+				[
+					"Jane",
+					12
+				],
+				[
+					"June",
+					8
+				],
+				[
+					"Pete",
+					23
+				],
+				[
+					"Sam",
+					18
+				],
+				[
+					"Sam2",
+					34
+				],
+				[
+					"Sarah",
+					54
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom_quotes.test_pages[1]": {
+			"sql": "SELECT \"{col1}\", \"{col2}\" FROM dogs",
+			"titles": [
+				"Dog Height",
+				"Dog Weight"
+			],
+			"rows": [
+				[
+					8,
+					32
+				],
+				[
+					12,
+					32
+				],
+				[
+					18,
+					132
+				],
+				[
+					23,
+					432
+				],
+				[
+					34,
+					332
+				],
+				[
+					54,
+					202
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom_quotes.test_pages[2]": {
+			"sql": "SELECT \"{col1}\", \"{col2}\", \"{col3}\" FROM dogs",
+			"titles": [
+				"Dog Height",
+				"Dog Weight",
+				"Dog Price"
+			],
+			"rows": [
+				[
+					8,
+					32,
+					81
+				],
+				[
+					12,
+					32,
+					154
+				],
+				[
+					18,
+					132,
+					842
+				],
+				[
+					23,
+					432,
+					1531
+				],
+				[
+					34,
+					332,
+					281
+				],
+				[
+					54,
+					202,
+					240
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom_quotes.test_pages[3]": {
+			"sql": "SELECT name, price, \"{col1}\" FROM pigs",
+			"titles": [
+				"Name",
+				"Price",
+				"Pig Height"
+			],
+			"rows": [
+				[
+					"Bob",
+					240,
+					54
+				],
+				[
+					"Jane",
+					842,
+					18
+				],
+				[
+					"Jerry",
+					81,
+					8
+				],
+				[
+					"Ryan",
+					154,
+					12
+				],
+				[
+					"Sarah",
+					1531,
+					23
+				],
+				[
+					"Sue",
+					281,
+					34
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom_quotes.test_pages[4]": {
+			"sql": "SELECT name, \"{col1}\" FROM pigs",
+			"titles": [
+				"Name",
+				"Pig Height"
+			],
+			"rows": [
+				[
+					"Bob",
+					54
+				],
+				[
+					"Jane",
+					18
+				],
+				[
+					"Jerry",
+					8
+				],
+				[
+					"Ryan",
+					12
+				],
+				[
+					"Sarah",
+					23
+				],
+				[
+					"Sue",
+					34
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom_quotes.test_pages[5]": {
+			"sql": "SELECT name, price, \"{col1}\" FROM pigs",
+			"titles": [
+				"Name",
+				"Price",
+				"Pig Height"
+			],
+			"rows": [
+				[
+					"Bob",
+					240,
+					54
+				],
+				[
+					"Jane",
+					842,
+					18
+				],
+				[
+					"Jerry",
+					81,
+					8
+				],
+				[
+					"Ryan",
+					154,
+					12
+				],
+				[
+					"Sarah",
+					1531,
+					23
+				],
+				[
+					"Sue",
+					281,
+					34
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom_quotes.test_pages[6]": {
+			"sql": "SELECT \"{col1}\", \"{col2}\", \"{col3}\" FROM pigs",
+			"titles": [
+				"Pig Height",
+				"Pig Weight",
+				"Price"
+			],
+			"rows": [
+				[
+					8,
+					32,
+					81
+				],
+				[
+					12,
+					32,
+					154
+				],
+				[
+					18,
+					132,
+					842
+				],
+				[
+					23,
+					432,
+					1531
+				],
+				[
+					34,
+					332,
+					281
+				],
+				[
+					54,
+					202,
+					240
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom_quotes.tutorial_pages[1]": {
+			"sql": "SELECT \"{col1}\" FROM animals",
+			"titles": [
+				"Breed Rating"
+			],
+			"rows": [
+				[
+					"A"
+				],
+				[
+					"A"
+				],
+				[
+					"B"
+				],
+				[
+					"C"
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom_quotes.tutorial_pages[2]": {
+			"sql": "SELECT \"{col1}\" FROM dogs",
+			"titles": [
+				"Dog Price"
+			],
+			"rows": [
+				[
+					81
+				],
+				[
+					154
+				],
+				[
+					240
+				],
+				[
+					281
+				],
+				[
+					842
+				],
+				[
+					1531
+				]
+			]
+		},
+		"kc_sql_selectfrom.ts:kc_sql_selectfrom_quotes.tutorial_pages[3]": {
+			"sql": "SELECT \"{col1}\", \"{col2}\" FROM dogs",
+			"titles": [
+				"Dog Height",
+				"Dog Weight"
+			],
+			"rows": [
+				[
+					8,
+					32
+				],
+				[
+					12,
+					32
+				],
+				[
+					18,
+					132
+				],
+				[
+					23,
+					432
+				],
+				[
+					34,
+					332
+				],
+				[
+					54,
+					202
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_numbers.test_pages[0]": {
+			"sql": "SELECT * FROM animals WHERE overweight = 1",
+			"titles": [
+				"Name",
+				"Gender",
+				"Price",
+				"Weight",
+				"Overweight",
+				"Breeding Potential"
+			],
+			"rows": [
+				[
+					"Barty",
+					"male",
+					60,
+					82,
+					1,
+					"No"
+				],
+				[
+					"Mary Sue",
+					"female",
+					320,
+					100,
+					1,
+					"No"
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_numbers.test_pages[1]": {
+			"sql": "SELECT * FROM animals WHERE price > {compare}",
+			"titles": [
+				"Name",
+				"Gender",
+				"Price",
+				"Weight",
+				"Overweight",
+				"Breeding Potential"
+			],
+			"rows": [
+				[
+					"Bob",
+					"male",
+					1230,
+					240,
+					0,
+					"No"
+				],
+				[
+					"Mary",
+					"female",
+					230,
+					340,
+					0,
+					"Yes"
+				],
+				[
+					"Mary Sue",
+					"female",
+					320,
+					100,
+					1,
+					"No"
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_numbers.test_pages[2]": {
+			"sql": "SELECT * FROM animals WHERE price >= {compare}",
+			"titles": [
+				"Name",
+				"Gender",
+				"Price",
+				"Weight",
+				"Overweight",
+				"Breeding Potential"
+			],
+			"rows": [
+				[
+					"Barty",
+					"male",
+					60,
+					82,
+					1,
+					"No"
+				],
+				[
+					"Bob",
+					"male",
+					1230,
+					240,
+					0,
+					"No"
+				],
+				[
+					"Mary",
+					"female",
+					230,
+					340,
+					0,
+					"Yes"
+				],
+				[
+					"Mary Sue",
+					"female",
+					320,
+					100,
+					1,
+					"No"
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_numbers.test_pages[3]": {
+			"sql": "SELECT * FROM animals WHERE weight < {compare}",
+			"titles": [
+				"Name",
+				"Gender",
+				"Price",
+				"Weight",
+				"Overweight",
+				"Breeding Potential"
+			],
+			"rows": [
+				[
+					"Barty",
+					"male",
+					60,
+					82,
+					1,
+					"No"
+				],
+				[
+					"Mary Sue",
+					"female",
+					320,
+					100,
+					1,
+					"No"
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_numbers.test_pages[4]": {
+			"sql": "SELECT * FROM animals WHERE weight <= {compare}",
+			"titles": [
+				"Name",
+				"Gender",
+				"Price",
+				"Weight",
+				"Overweight",
+				"Breeding Potential"
+			],
+			"rows": [
+				[
+					"Barty",
+					"male",
+					60,
+					82,
+					1,
+					"No"
+				],
+				[
+					"Mary Sue",
+					"female",
+					320,
+					100,
+					1,
+					"No"
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_numbers.tutorial_pages[1]": {
+			"sql": "SELECT * FROM animals WHERE overweight = 1",
+			"titles": [
+				"Name",
+				"Gender",
+				"Price",
+				"Weight",
+				"Overweight",
+				"Breeding Potential"
+			],
+			"rows": [
+				[
+					"Barty",
+					"male",
+					60,
+					82,
+					1,
+					"No"
+				],
+				[
+					"Mary Sue",
+					"female",
+					320,
+					100,
+					1,
+					"No"
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_numbers.tutorial_pages[2]": {
+			"sql": "SELECT * FROM sheep WHERE age >= {v}",
+			"titles": [
+				"Name",
+				"Price",
+				"Age",
+				"Sold",
+				"Breed Rating"
+			],
+			"rows": [
+				[
+					"Aunt 1",
+					250,
+					5,
+					0,
+					"A"
+				],
+				[
+					"Aunt 2",
+					275,
+					4,
+					0,
+					"C"
+				],
+				[
+					"Dad",
+					300,
+					3,
+					1,
+					"A"
+				],
+				[
+					"Descendent",
+					50,
+					2,
+					0,
+					"D"
+				],
+				[
+					"Mother",
+					200,
+					3,
+					3,
+					"B"
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_numbers.tutorial_pages[3]": {
+			"sql": "SELECT * FROM animals WHERE price <> {v}",
+			"titles": [
+				"Name",
+				"Gender",
+				"Price",
+				"Weight",
+				"Overweight",
+				"Breeding Potential"
+			],
+			"rows": [
+				[
+					"Barty",
+					"male",
+					60,
+					82,
+					1,
+					"No"
+				],
+				[
+					"Bob",
+					"male",
+					1230,
+					240,
+					0,
+					"No"
+				],
+				[
+					"Mary",
+					"female",
+					230,
+					340,
+					0,
+					"Yes"
+				],
+				[
+					"Mary Sue",
+					"female",
+					320,
+					100,
+					1,
+					"No"
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_numbers.tutorial_pages[4]": {
+			"sql": "SELECT * FROM sheep WHERE sold = 1",
+			"titles": [
+				"Name",
+				"Price",
+				"Age",
+				"Sold",
+				"Breed Rating"
+			],
+			"rows": [
+				[
+					"Dad",
+					300,
+					3,
+					1,
+					"A"
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_quotes.test_pages[0]": {
+			"sql": "SELECT * FROM dogs WHERE \"Dog Name\" = '{v}'",
+			"titles": [
+				"Dog Name",
+				"Dog Gender",
+				"Dog Price",
+				"Dog Weight",
+				"Dog Height"
+			],
+			"rows": [
+				[
+					"Pete",
+					"Female",
+					1531,
+					432,
+					23
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_quotes.test_pages[1]": {
+			"sql": "SELECT * FROM dogs WHERE \"Dog Name\" <> '{v}'",
+			"titles": [
+				"Dog Name",
+				"Dog Gender",
+				"Dog Price",
+				"Dog Weight",
+				"Dog Height"
+			],
+			"rows": [
+				[
+					"Bosh",
+					"Male",
+					29,
+					202,
+					54
+				],
+				[
+					"Jane",
+					"Female",
+					154,
+					32,
+					12
+				],
+				[
+					"June",
+					"Female",
+					81,
+					32,
+					8
+				],
+				[
+					"Pete",
+					"Female",
+					1531,
+					432,
+					23
+				],
+				[
+					"Sam",
+					"Male",
+					842,
+					132,
+					18
+				],
+				[
+					"Sam2",
+					"Female",
+					281,
+					332,
+					34
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_quotes.test_pages[2]": {
+			"sql": "SELECT * FROM dogs WHERE \"Dog Gender\" = '{v}'",
+			"titles": [
+				"Dog Name",
+				"Dog Gender",
+				"Dog Price",
+				"Dog Weight",
+				"Dog Height"
+			],
+			"rows": [
+				[
+					"Jane",
+					"Female",
+					154,
+					32,
+					12
+				],
+				[
+					"June",
+					"Female",
+					81,
+					32,
+					8
+				],
+				[
+					"Pete",
+					"Female",
+					1531,
+					432,
+					23
+				],
+				[
+					"Sam2",
+					"Female",
+					281,
+					332,
+					34
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_quotes.test_pages[3]": {
+			"sql": "SELECT * FROM dogs WHERE \"Dog Name\" LIKE '{v}%'",
+			"titles": [
+				"Dog Name",
+				"Dog Gender",
+				"Dog Price",
+				"Dog Weight",
+				"Dog Height"
+			],
+			"rows": [
+				[
+					"Sam",
+					"Male",
+					842,
+					132,
+					18
+				],
+				[
+					"Sam2",
+					"Female",
+					281,
+					332,
+					34
+				],
+				[
+					"Sarah",
+					"Male",
+					240,
+					202,
+					54
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_quotes.test_pages[4]": {
+			"sql": "SELECT * FROM dogs WHERE \"Dog Name\" LIKE '%{v}'",
+			"titles": [
+				"Dog Name",
+				"Dog Gender",
+				"Dog Price",
+				"Dog Weight",
+				"Dog Height"
+			],
+			"rows": [
+				[
+					"Bosh",
+					"Male",
+					29,
+					202,
+					54
+				],
+				[
+					"Sarah",
+					"Male",
+					240,
+					202,
+					54
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_quotes.tutorial_pages[1]": {
+			"sql": "SELECT * FROM dogs WHERE \"Dog Name\" = '{v}'",
+			"titles": [
+				"Dog Name",
+				"Dog Gender",
+				"Dog Price",
+				"Dog Weight",
+				"Dog Height"
+			],
+			"rows": [
+				[
+					"Sam",
+					"Male",
+					842,
+					132,
+					18
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_quotes.tutorial_pages[2]": {
+			"sql": "SELECT * FROM dogs WHERE \"Dog Name\" <> '{v}'",
+			"titles": [
+				"Dog Name",
+				"Dog Gender",
+				"Dog Price",
+				"Dog Weight",
+				"Dog Height"
+			],
+			"rows": [
+				[
+					"Bosh",
+					"Male",
+					29,
+					202,
+					54
+				],
+				[
+					"Jane",
+					"Female",
+					154,
+					32,
+					12
+				],
+				[
+					"June",
+					"Female",
+					81,
+					32,
+					8
+				],
+				[
+					"Pete",
+					"Female",
+					1531,
+					432,
+					23
+				],
+				[
+					"Sam",
+					"Male",
+					842,
+					132,
+					18
+				],
+				[
+					"Sam2",
+					"Female",
+					281,
+					332,
+					34
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_quotes.tutorial_pages[3]": {
+			"sql": "SELECT * FROM dogs WHERE \"Dog Name\" LIKE '{v}%'",
+			"titles": [
+				"Dog Name",
+				"Dog Gender",
+				"Dog Price",
+				"Dog Weight",
+				"Dog Height"
+			],
+			"rows": [
+				[
+					"Sam",
+					"Male",
+					842,
+					132,
+					18
+				],
+				[
+					"Sam2",
+					"Female",
+					281,
+					332,
+					34
+				],
+				[
+					"Sarah",
+					"Male",
+					240,
+					202,
+					54
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_quotes.tutorial_pages[4]": {
+			"sql": "SELECT * FROM dogs WHERE \"Dog Name\" LIKE '%{v}'",
+			"titles": [
+				"Dog Name",
+				"Dog Gender",
+				"Dog Price",
+				"Dog Weight",
+				"Dog Height"
+			],
+			"rows": [
+				[
+					"Sam",
+					"Male",
+					842,
+					132,
+					18
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_text.test_pages[0]": {
+			"sql": "SELECT * FROM animals WHERE gender = '{v1}'",
+			"titles": [
+				"Name",
+				"Gender",
+				"Price",
+				"Weight",
+				"Overweight",
+				"Breeding Potential"
+			],
+			"rows": [
+				[
+					"Barty",
+					"male",
+					60,
+					82,
+					1,
+					"No"
+				],
+				[
+					"Bob",
+					"male",
+					1230,
+					240,
+					0,
+					"No"
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_text.test_pages[1]": {
+			"sql": "SELECT * FROM animals WHERE name = '{compare}'",
+			"titles": [
+				"Name",
+				"Gender",
+				"Price",
+				"Weight",
+				"Overweight",
+				"Breeding Potential"
+			],
+			"rows": [
+				[
+					"Bob",
+					"male",
+					1230,
+					240,
+					0,
+					"No"
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_text.test_pages[2]": {
+			"sql": "SELECT * FROM animals WHERE name <> '{compare}'",
+			"titles": [
+				"Name",
+				"Gender",
+				"Price",
+				"Weight",
+				"Overweight",
+				"Breeding Potential"
+			],
+			"rows": [
+				[
+					"Barty",
+					"male",
+					60,
+					82,
+					1,
+					"No"
+				],
+				[
+					"Bob",
+					"male",
+					1230,
+					240,
+					0,
+					"No"
+				],
+				[
+					"Mary Sue",
+					"female",
+					320,
+					100,
+					1,
+					"No"
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_text.test_pages[3]": {
+			"sql": "SELECT * FROM animals WHERE name LIKE '{compare}%'",
+			"titles": [
+				"Name",
+				"Gender",
+				"Price",
+				"Weight",
+				"Overweight",
+				"Breeding Potential"
+			],
+			"rows": [
+				[
+					"Barty",
+					"male",
+					60,
+					82,
+					1,
+					"No"
+				],
+				[
+					"Bob",
+					"male",
+					1230,
+					240,
+					0,
+					"No"
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_text.test_pages[4]": {
+			"sql": "SELECT * FROM animals WHERE name LIKE \"%{compare}\"",
+			"titles": [
+				"Name",
+				"Gender",
+				"Price",
+				"Weight",
+				"Overweight",
+				"Breeding Potential"
+			],
+			"rows": [
+				[
+					"Barty",
+					"male",
+					60,
+					82,
+					1,
+					"No"
+				],
+				[
+					"Mary",
+					"female",
+					230,
+					340,
+					0,
+					"Yes"
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_text.tutorial_pages[1]": {
+			"sql": "SELECT * FROM sheep WHERE name = '{v}'",
+			"titles": [
+				"Name",
+				"Price",
+				"Age",
+				"Sold",
+				"Breed Rating"
+			],
+			"rows": [
+				[
+					"Baby",
+					100,
+					1,
+					0,
+					"C"
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_text.tutorial_pages[2]": {
+			"sql": "SELECT * FROM sheep WHERE name <> '{v}'",
+			"titles": [
+				"Name",
+				"Price",
+				"Age",
+				"Sold",
+				"Breed Rating"
+			],
+			"rows": [
+				[
+					"Aunt 1",
+					250,
+					5,
+					0,
+					"A"
+				],
+				[
+					"Aunt 2",
+					275,
+					4,
+					0,
+					"C"
+				],
+				[
+					"Baby",
+					100,
+					1,
+					0,
+					"C"
+				],
+				[
+					"Descendent",
+					50,
+					2,
+					0,
+					"D"
+				],
+				[
+					"MiXeD CaSe",
+					100,
+					1,
+					0,
+					"C"
+				],
+				[
+					"Mother",
+					200,
+					3,
+					3,
+					"B"
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_text.tutorial_pages[3]": {
+			"sql": "SELECT * FROM sheep WHERE name LIKE '{v}%'",
+			"titles": [
+				"Name",
+				"Price",
+				"Age",
+				"Sold",
+				"Breed Rating"
+			],
+			"rows": [
+				[
+					"Dad",
+					300,
+					3,
+					1,
+					"A"
+				],
+				[
+					"Descendent",
+					50,
+					2,
+					0,
+					"D"
+				]
+			]
+		},
+		"kc_sql_where.ts:kc_sql_where_text.tutorial_pages[4]": {
+			"sql": "SELECT * FROM animals WHERE name LIKE '%{v}'",
+			"titles": [
+				"Name",
+				"Gender",
+				"Price",
+				"Weight",
+				"Overweight",
+				"Breeding Potential"
+			],
+			"rows": [
+				[
+					"Barty",
+					"male",
+					60,
+					82,
+					1,
+					"No"
+				],
+				[
+					"Mary",
+					"female",
+					230,
+					340,
+					0,
+					"Yes"
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_numbers.test_pages[0]": {
+			"sql": "SELECT * FROM cows WHERE price > {v1} AND kids > {v2}",
+			"titles": [
+				"Name",
+				"Price",
+				"Spots",
+				"Legs",
+				"Personality",
+				"Kids"
+			],
+			"rows": [
+				[
+					"A3",
+					800,
+					4,
+					3,
+					"Angry",
+					10
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_numbers.test_pages[1]": {
+			"sql": "SELECT * FROM cows WHERE price > {v1} OR kids > {v2}",
+			"titles": [
+				"Name",
+				"Price",
+				"Spots",
+				"Legs",
+				"Personality",
+				"Kids"
+			],
+			"rows": [
+				[
+					"A3",
+					800,
+					4,
+					3,
+					"Angry",
+					10
+				],
+				[
+					"D2",
+					1200,
+					3,
+					4,
+					"Docile",
+					3
+				],
+				[
+					"Unknown",
+					500,
+					1,
+					3,
+					"Docile",
+					9
+				],
+				[
+					"Unknown",
+					1000,
+					0,
+					4,
+					"Docile",
+					0
+				],
+				[
+					"Unknown",
+					1050,
+					1,
+					4,
+					"Angry",
+					6
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_numbers.test_pages[2]": {
+			"sql": "SELECT * FROM cows WHERE price > {v1} AND price < {v2}",
+			"titles": [
+				"Name",
+				"Price",
+				"Spots",
+				"Legs",
+				"Personality",
+				"Kids"
+			],
+			"rows": [
+				[
+					"A3",
+					800,
+					4,
+					3,
+					"Angry",
+					10
+				],
+				[
+					"A8",
+					850,
+					2,
+					4,
+					"Kind",
+					5
+				],
+				[
+					"Unknown",
+					1000,
+					0,
+					4,
+					"Docile",
+					0
+				],
+				[
+					"Unknown",
+					1050,
+					1,
+					4,
+					"Angry",
+					6
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_numbers.test_pages[3]": {
+			"sql": "SELECT * FROM cows WHERE price > {v2} OR price < {v1}",
+			"titles": [
+				"Name",
+				"Price",
+				"Spots",
+				"Legs",
+				"Personality",
+				"Kids"
+			],
+			"rows": [
+				[
+					"D2",
+					1200,
+					3,
+					4,
+					"Docile",
+					3
+				],
+				[
+					"Unknown",
+					500,
+					1,
+					3,
+					"Docile",
+					9
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_numbers.test_pages[4]": {
+			"sql": "SELECT * FROM cows WHERE price > {v1} AND kids < {v2} AND legs > 3",
+			"titles": [
+				"Name",
+				"Price",
+				"Spots",
+				"Legs",
+				"Personality",
+				"Kids"
+			],
+			"rows": [
+				[
+					"D2",
+					1200,
+					3,
+					4,
+					"Docile",
+					3
+				],
+				[
+					"Unknown",
+					1000,
+					0,
+					4,
+					"Docile",
+					0
+				],
+				[
+					"Unknown",
+					1050,
+					1,
+					4,
+					"Angry",
+					6
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_numbers.test_pages[5]": {
+			"sql": "SELECT * FROM cows WHERE price < {v1} OR kids > {v2} OR legs = 3",
+			"titles": [
+				"Name",
+				"Price",
+				"Spots",
+				"Legs",
+				"Personality",
+				"Kids"
+			],
+			"rows": [
+				[
+					"A3",
+					800,
+					4,
+					3,
+					"Angry",
+					10
+				],
+				[
+					"Unknown",
+					500,
+					1,
+					3,
+					"Docile",
+					9
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_numbers.tutorial_pages[1]": {
+			"sql": "SELECT * FROM cows WHERE price > {value} AND legs > 3",
+			"titles": [
+				"Name",
+				"Price",
+				"Spots",
+				"Legs",
+				"Personality",
+				"Kids"
+			],
+			"rows": [
+				[
+					"D2",
+					1200,
+					3,
+					4,
+					"Docile",
+					3
+				],
+				[
+					"Unknown",
+					1000,
+					0,
+					4,
+					"Docile",
+					0
+				],
+				[
+					"Unknown",
+					1050,
+					1,
+					4,
+					"Angry",
+					6
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_numbers.tutorial_pages[2]": {
+			"sql": "SELECT * FROM cows WHERE kids > {value1} AND kids < {value2}",
+			"titles": [
+				"Name",
+				"Price",
+				"Spots",
+				"Legs",
+				"Personality",
+				"Kids"
+			],
+			"rows": [
+				[
+					"A8",
+					850,
+					2,
+					4,
+					"Kind",
+					5
+				],
+				[
+					"Unknown",
+					1050,
+					1,
+					4,
+					"Angry",
+					6
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_numbers.tutorial_pages[3]": {
+			"sql": "SELECT * FROM cows WHERE price < {value1} AND kids > {value2} AND spots = 4",
+			"titles": [
+				"Name",
+				"Price",
+				"Spots",
+				"Legs",
+				"Personality",
+				"Kids"
+			],
+			"rows": [
+				[
+					"A3",
+					800,
+					4,
+					3,
+					"Angry",
+					10
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_numbers.tutorial_pages[4]": {
+			"sql": "SELECT * FROM cows WHERE price > {value} OR legs > 3",
+			"titles": [
+				"Name",
+				"Price",
+				"Spots",
+				"Legs",
+				"Personality",
+				"Kids"
+			],
+			"rows": [
+				[
+					"A8",
+					850,
+					2,
+					4,
+					"Kind",
+					5
+				],
+				[
+					"D2",
+					1200,
+					3,
+					4,
+					"Docile",
+					3
+				],
+				[
+					"Unknown",
+					1000,
+					0,
+					4,
+					"Docile",
+					0
+				],
+				[
+					"Unknown",
+					1050,
+					1,
+					4,
+					"Angry",
+					6
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_numbers.tutorial_pages[5]": {
+			"sql": "SELECT * FROM cows WHERE kids < {value1} OR kids > {value2}",
+			"titles": [
+				"Name",
+				"Price",
+				"Spots",
+				"Legs",
+				"Personality",
+				"Kids"
+			],
+			"rows": [
+				[
+					"A3",
+					800,
+					4,
+					3,
+					"Angry",
+					10
+				],
+				[
+					"Unknown",
+					500,
+					1,
+					3,
+					"Docile",
+					9
+				],
+				[
+					"Unknown",
+					1000,
+					0,
+					4,
+					"Docile",
+					0
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_numbers.tutorial_pages[6]": {
+			"sql": "SELECT * FROM cows WHERE price = {value1} OR price = {value2} or price = {value3}",
+			"titles": [
+				"Name",
+				"Price",
+				"Spots",
+				"Legs",
+				"Personality",
+				"Kids"
+			],
+			"rows": [
+				[
+					"A3",
+					800,
+					4,
+					3,
+					"Angry",
+					10
+				],
+				[
+					"Unknown",
+					1000,
+					0,
+					4,
+					"Docile",
+					0
+				],
+				[
+					"Unknown",
+					1050,
+					1,
+					4,
+					"Angry",
+					6
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_numbers.tutorial_pages[7]": {
+			"sql": "SELECT * FROM cows WHERE price > {value1} OR kids > {value2} OR spots > {value3}",
+			"titles": [
+				"Name",
+				"Price",
+				"Spots",
+				"Legs",
+				"Personality",
+				"Kids"
+			],
+			"rows": [
+				[
+					"A3",
+					800,
+					4,
+					3,
+					"Angry",
+					10
+				],
+				[
+					"A8",
+					850,
+					2,
+					4,
+					"Kind",
+					5
+				],
+				[
+					"D2",
+					1200,
+					3,
+					4,
+					"Docile",
+					3
+				],
+				[
+					"Unknown",
+					500,
+					1,
+					3,
+					"Docile",
+					9
+				],
+				[
+					"Unknown",
+					1050,
+					1,
+					4,
+					"Angry",
+					6
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_quotes.test_pages[0]": {
+			"sql": "SELECT * FROM dogs WHERE \"Dog Name\" = '{v1}' OR \"Dog Name\" = '{v2}'",
+			"titles": [
+				"Dog Name",
+				"Dog Gender",
+				"Dog Price",
+				"Dog Weight",
+				"Dog Height"
+			],
+			"rows": [
+				[
+					"Jane",
+					"Female",
+					154,
+					32,
+					12
+				],
+				[
+					"Pete",
+					"Female",
+					1531,
+					432,
+					23
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_quotes.test_pages[1]": {
+			"sql": "SELECT * FROM dogs WHERE \"Dog Name\" <> '{v1}' AND \"Dog Name\" <> '{v2}'",
+			"titles": [
+				"Dog Name",
+				"Dog Gender",
+				"Dog Price",
+				"Dog Weight",
+				"Dog Height"
+			],
+			"rows": [
+				[
+					"Bosh",
+					"Male",
+					29,
+					202,
+					54
+				],
+				[
+					"Cade",
+					"Male",
+					350,
+					10,
+					10
+				],
+				[
+					"Jane",
+					"Female",
+					154,
+					32,
+					12
+				],
+				[
+					"Pete",
+					"Female",
+					1531,
+					432,
+					23
+				],
+				[
+					"Sam",
+					"Male",
+					842,
+					132,
+					18
+				],
+				[
+					"Sarah",
+					"Male",
+					240,
+					202,
+					54
+				],
+				[
+					"Suzy",
+					"Female",
+					550,
+					10,
+					10
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_quotes.test_pages[2]": {
+			"sql": "SELECT * FROM dogs WHERE \"Dog Gender\" = '{v1}' AND \"Dog Price\" > {v2}",
+			"titles": [
+				"Dog Name",
+				"Dog Gender",
+				"Dog Price",
+				"Dog Weight",
+				"Dog Height"
+			],
+			"rows": [
+				[
+					"Cade",
+					"Male",
+					350,
+					10,
+					10
+				],
+				[
+					"Sam",
+					"Male",
+					842,
+					132,
+					18
+				],
+				[
+					"Sarah",
+					"Male",
+					240,
+					202,
+					54
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_quotes.test_pages[3]": {
+			"sql": "SELECT * FROM dogs WHERE \"Dog Height\" = {v1} OR \"Dog Height\" = {v2} OR \"Dog Height\" = {v3}",
+			"titles": [
+				"Dog Name",
+				"Dog Gender",
+				"Dog Price",
+				"Dog Weight",
+				"Dog Height"
+			],
+			"rows": [
+				[
+					"Bosh",
+					"Male",
+					29,
+					202,
+					54
+				],
+				[
+					"June",
+					"Female",
+					81,
+					32,
+					8
+				],
+				[
+					"Pete",
+					"Female",
+					1531,
+					432,
+					23
+				],
+				[
+					"Sarah",
+					"Male",
+					240,
+					202,
+					54
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_quotes.test_pages[4]": {
+			"sql": "SELECT * FROM dogs WHERE \"Dog Gender\" = '{v1}' AND \"Dog Height\" > {v2}",
+			"titles": [
+				"Dog Name",
+				"Dog Gender",
+				"Dog Price",
+				"Dog Weight",
+				"Dog Height"
+			],
+			"rows": [
+				[
+					"Bosh",
+					"Male",
+					29,
+					202,
+					54
+				],
+				[
+					"Sam",
+					"Male",
+					842,
+					132,
+					18
+				],
+				[
+					"Sarah",
+					"Male",
+					240,
+					202,
+					54
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_quotes.tutorial_pages[1]": {
+			"sql": "SELECT * FROM dogs WHERE \"Dog Name\" = '{v1}' OR \"Dog Name\" = '{v2}'",
+			"titles": [
+				"Dog Name",
+				"Dog Gender",
+				"Dog Price",
+				"Dog Weight",
+				"Dog Height"
+			],
+			"rows": [
+				[
+					"Jane",
+					"Female",
+					154,
+					32,
+					12
+				],
+				[
+					"Sam2",
+					"Female",
+					281,
+					332,
+					34
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_quotes.tutorial_pages[2]": {
+			"sql": "SELECT * FROM dogs WHERE \"Dog Gender\" = '{v1}' AND \"Dog Weight\" < {v2}",
+			"titles": [
+				"Dog Name",
+				"Dog Gender",
+				"Dog Price",
+				"Dog Weight",
+				"Dog Height"
+			],
+			"rows": [
+				[
+					"Jane",
+					"Female",
+					154,
+					32,
+					12
+				],
+				[
+					"June",
+					"Female",
+					81,
+					32,
+					8
+				],
+				[
+					"Suzy",
+					"Female",
+					550,
+					10,
+					10
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_text.test_pages[0]": {
+			"sql": "SELECT * FROM cows WHERE personality = '{v1}' AND color <> '{v2}'",
+			"titles": [
+				"Name",
+				"Age",
+				"Color",
+				"Personality"
+			],
+			"rows": [
+				[
+					"A3",
+					"Old",
+					"Black",
+					"Angry"
+				],
+				[
+					"X9",
+					"Young",
+					"Black",
+					"Angry"
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_text.test_pages[1]": {
+			"sql": "SELECT * FROM cows WHERE age = '{v1}' AND color= '{v2}'",
+			"titles": [
+				"Name",
+				"Age",
+				"Color",
+				"Personality"
+			],
+			"rows": [
+				[
+					"A8",
+					"Young",
+					"Brown",
+					"Kind"
+				],
+				[
+					"Unknown",
+					"Young",
+					"Brown",
+					"Angry"
+				],
+				[
+					"Unknown",
+					"Young",
+					"Brown",
+					"Docile"
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_text.test_pages[2]": {
+			"sql": "SELECT * FROM cows WHERE age = '{v1}' OR color= '{v2}'",
+			"titles": [
+				"Name",
+				"Age",
+				"Color",
+				"Personality"
+			],
+			"rows": [
+				[
+					"A8",
+					"Young",
+					"Brown",
+					"Kind"
+				],
+				[
+					"D2",
+					"Old",
+					"Brown",
+					"Docile"
+				],
+				[
+					"Unknown",
+					"Young",
+					"Brown",
+					"Angry"
+				],
+				[
+					"Unknown",
+					"Young",
+					"Brown",
+					"Docile"
+				],
+				[
+					"X9",
+					"Young",
+					"Black",
+					"Angry"
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_text.test_pages[3]": {
+			"sql": "SELECT * FROM cows WHERE name = '{v1}' OR name = '{v2}' OR name = '{v3}'",
+			"titles": [
+				"Name",
+				"Age",
+				"Color",
+				"Personality"
+			],
+			"rows": [
+				[
+					"A3",
+					"Old",
+					"Black",
+					"Angry"
+				],
+				[
+					"A4",
+					"Old",
+					"Black",
+					"Docile"
+				],
+				[
+					"X9",
+					"Young",
+					"Black",
+					"Angry"
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_text.test_pages[4]": {
+			"sql": "SELECT * FROM cows WHERE name <> '{v1}' AND name <> '{v2}' AND name <> '{v3}'",
+			"titles": [
+				"Name",
+				"Age",
+				"Color",
+				"Personality"
+			],
+			"rows": [
+				[
+					"A8",
+					"Young",
+					"Brown",
+					"Kind"
+				],
+				[
+					"D2",
+					"Old",
+					"Brown",
+					"Docile"
+				],
+				[
+					"Unknown",
+					"Old",
+					"Black",
+					"Docile"
+				],
+				[
+					"Unknown",
+					"Young",
+					"Brown",
+					"Angry"
+				],
+				[
+					"Unknown",
+					"Young",
+					"Brown",
+					"Docile"
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_text.tutorial_pages[1]": {
+			"sql": "SELECT * FROM cows WHERE age = '{v1}' AND color = '{v2}'",
+			"titles": [
+				"Name",
+				"Age",
+				"Color",
+				"Personality"
+			],
+			"rows": [
+				[
+					"A3",
+					"Old",
+					"Black",
+					"Angry"
+				],
+				[
+					"A4",
+					"Old",
+					"Black",
+					"Docile"
+				],
+				[
+					"Unknown",
+					"Old",
+					"Black",
+					"Docile"
+				]
+			]
+		},
+		"kc_sql_where_and_or.ts:kc_sql_where_and_or_text.tutorial_pages[2]": {
+			"sql": "SELECT * FROM cows WHERE name = '{v1}' OR name = '{v2}' OR name = '{v3}'",
+			"titles": [
+				"Name",
+				"Age",
+				"Color",
+				"Personality"
+			],
+			"rows": [
+				[
+					"A3",
+					"Old",
+					"Black",
+					"Angry"
+				],
+				[
+					"A8",
+					"Young",
+					"Brown",
+					"Kind"
+				],
+				[
+					"Unknown",
+					"Old",
+					"Black",
+					"Docile"
+				],
+				[
+					"Unknown",
+					"Young",
+					"Brown",
+					"Angry"
+				],
+				[
+					"Unknown",
+					"Young",
+					"Brown",
+					"Docile"
+				]
+			]
+		}
+	}
+}

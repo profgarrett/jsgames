@@ -12,7 +12,7 @@ const {
 	parse_date, parse_id_list, add_days, days_between, shift_year, week_start,
 	tz_offset_minutes, local_midnight_utc, sql_utc, make_window,
 	offset_segments, local_sql, population_sql, median,
-	summarize_users, headline, series, engagement,
+	summarize_users, headline, series, engagement, effective_end, parse_username_list, PAGE_COURSE,
 } = require('../src/server/app_semester.ts');
 
 const { build_insights, fmt_change, fmt_hour } = require('../src/app/admin/semesterInsights.ts');
@@ -131,6 +131,26 @@ describe('aggregation', () => {
 		assert.strictEqual(median([]), 0);
 		assert.strictEqual(median([3, 1, 2]), 2);
 		assert.strictEqual(median([1, 2, 3, 4]), 2.5);
+	});
+});
+
+describe('term end and exclusions', () => {
+	test('effective_end skips the quiet tail after finals', () => {
+		const weekly = [
+			{ week: '2026-11-16', users: 80 }, { week: '2026-11-23', users: 45 },
+			{ week: '2026-11-30', users: 60 }, { week: '2026-12-07', users: 3 }, { week: '2026-12-14', users: 1 },
+		];
+		assert.strictEqual(effective_end(weekly, '2026-12-20'), '2026-12-06');
+	});
+	test('effective_end never passes the window end', () => {
+		assert.strictEqual(effective_end([{ week: '2026-12-14', users: 5 }], '2026-12-16'), '2026-12-16');
+	});
+	test('parse_username_list', () => {
+		assert.deepStrictEqual(parse_username_list(' a@b.com, garrettn;garrettn '), ['a@b.com', 'garrettn']);
+		assert.deepStrictEqual(parse_username_list(undefined), []);
+	});
+	test('PAGE_COURSE handles both path styles', () => {
+		assert.match(PAGE_COURSE('q.page'), /LEFT\(q\.page, 7\) = '\/pages\/'/);
 	});
 });
 

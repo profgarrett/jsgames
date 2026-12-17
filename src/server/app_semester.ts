@@ -4,6 +4,7 @@
 		GET /api/admin/semester/report?start=YYYY-MM-DD&end=YYYY-MM-DD
 			[&idsection=1,2,3]      only members of these sections
 			[&include_staff=1]      keep faculty / non-student accounts
+			[&exclude=a,b]          also leave out these usernames
 
 	One request returns everything the end-of-semester report page needs:
 	headline numbers (with the same dates one year earlier for comparison),
@@ -44,6 +45,9 @@ import * as secret from './secret.js';
 import { run_mysql_query } from './mysql';
 import { nocache, log_error, user_require_logged_in, user_require_admin } from './network';
 import { getStudyIndex } from './studyIndex';
+import { PAGES_DIR } from './app_pages';
+import fs from 'fs';
+import path from 'path';
 
 import type { Request, Response, NextFunction } from 'express';
 
@@ -185,6 +189,46 @@ export function median( xs: number[] ): number {
 	return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
 }
 
+/*
+	Title for a chapter folder the course hub no longer links to (renamed or
+	retired chapters still have pageviews): the first '# ' heading of its page.
+*/
+export function chapter_heading( course: string, folder: string, pages_dir: string = PAGES_DIR ): string | null {
+	if( !/^[a-z0-9_-]+$/i.test(course) || !/^[a-z0-9_-]+$/i.test(folder) ) return null;
+	try {
+		const md = fs.readFileSync(path.join(pages_dir, course, folder, 'index.md'), 'utf8');
+		const m = md.match(/^#\s+(.+?)\s*$/m);
+		return m ? `${m[1].trim()} (${folder})` : null;
+	} catch {
+		return null;
+	}
+}
+
+/*
+	The last day of real term activity: the end of the latest week whose
+	active-student count is at least half a typical week. A report window
+	usually runs past finals, and measuring "faded" from the window's end
+	would flag everyone who simply finished the course.
+*/
+export function effective_end( weekly: Array<{ week: string, users: number }>, end: string ): string {
+	const med = median(weekly.map(w => w.users));
+	if( med === 0 ) return end;
+	for( let i = weekly.length - 1; i >= 0; i-- ) {
+		if( weekly[i].users >= med * 0.5 ) {
+			const last = add_days(weekly[i].week, 6);
+			return last < end ? last : end;
+		}
+	}
+	return end;
+}
+
+// Active on 3+ days, but nothing in the FADED_DAYS before the student's term end.
+export function is_faded( s: { active_days: number, last_day: string | null } | undefined, start: string, term_end: string ): boolean {
+	if( !s || s.last_day === null || s.active_days < 3 ) return false;
+	if( days_between(start, term_end) < FADED_DAYS * 2 ) return false;
+	return s.last_day < add_days(term_end, -FADED_DAYS);
+}
+
 export function excluded_usernames(): string[] {
 	const s: any = secret;
 	return [s.ADMIN_USERNAME, s.TEST_USERNAME, s.AI_AGENT_USERNAME]
@@ -195,6 +239,25 @@ export function excluded_usernames(): string[] {
 ////////////////////////////////////////////////////////////////////////
 //  SQL building blocks
 ////////////////////////////////////////////////////////////////////////
+
+
+/*
+	Which optional tables exist. The study tables arrived in later schema
+	versions (sql29/sql30); a database restored from before then lacks them,
+	and the report should still run, just without those sources.
+*/
+export type iTables = Set<string>;
+
+async function existing_tables(): Promise<iTables> {
+	const rows = await run_mysql_query(
+		'SELECT table_name AS t FROM information_schema.tables WHERE table_schema = DATABASE()');
+	const set = new Set<string>(rows.map((r: any) => String(r.t ?? r.T ?? r.TABLE_NAME).toLowerCase()));
+	// Optional columns are recorded as 'table.column'.
+	const cols = await run_mysql_query(`SELECT table_name AS t, column_name AS c FROM information_schema.columns
+		WHERE table_schema = DATABASE() AND table_name = 'sections' AND column_name = 'course'`);
+	for( const c of cols ) set.add(`${String(c.t).toLowerCase()}.${String(c.c).toLowerCase()}`);
+	return set;
+}
 
 
 interface iWindow {
@@ -215,12 +278,19 @@ export function make_window( start: string, end: string, tz: string = REPORT_TZ 
 interface iPopulation {
 	idsections: number[];
 	include_staff: boolean;
+	exclude: string[];		// extra usernames to leave out (the admin's other accounts, test logins)
+}
+
+// "a@b.com, garrettn" -> ['a@b.com', 'garrettn']
+export function parse_username_list( v: any ): string[] {
+	if( typeof v !== 'string' ) return [];
+	return Array.from(new Set(v.split(/[\s,;]+/).map(s => s.trim()).filter(s => s !== '' && s.length <= 100))).slice(0, 200);
 }
 
 // Which accounts count, as a predicate on a username column.
 export function population_sql( col: string, pop: iPopulation ): { sql: string, values: any[] } {
 	const clauses = [`${col} NOT IN (?)`];
-	const values: any[] = [excluded_usernames()];
+	const values: any[] = [[...excluded_usernames(), ...(pop.exclude ?? [])]];
 	if( values[0].length === 0 ) values[0] = [''];
 
 	if( !pop.include_staff ) {
@@ -236,32 +306,30 @@ export function population_sql( col: string, pop: iPopulation ): { sql: string, 
 }
 
 // Every activity event in the window, one row each: username, ts, kind, secs, correct, first_try.
-function events_sql( w: iWindow ): { sql: string, values: any[] } {
-	const sql = `
-		SELECT pv.username AS username, pv.start_datetime AS ts, 'view' AS kind,
+export function events_sql( w: iWindow, tables: iTables ): { sql: string, values: any[] } {
+	const parts: string[] = [];
+	const values: any[] = [];
+	const add = ( sql: string ): void => { parts.push(sql); values.push(w.from, w.to); };
+
+	add(`SELECT pv.username AS username, pv.start_datetime AS ts, 'view' AS kind,
 				pv.active_seconds AS secs, NULL AS correct, NULL AS first_try
 			FROM pageviews pv
-			WHERE pv.start_datetime >= ? AND pv.start_datetime < ?
-		UNION ALL
-		SELECT u.username, sa.answer_datetime, 'answer', 0, sa.correct, sa.first_try
+			WHERE pv.start_datetime >= ? AND pv.start_datetime < ?`);
+	if( tables.has('study_answers') ) add(`SELECT u.username, sa.answer_datetime, 'answer', 0, sa.correct, sa.first_try
 			FROM study_answers sa INNER JOIN users u ON u.iduser = sa.iduser
-			WHERE sa.answer_datetime >= ? AND sa.answer_datetime < ?
-		UNION ALL
-		SELECT q.username, q.answer_datetime, 'answer', 0, q.correct, 1
+			WHERE sa.answer_datetime >= ? AND sa.answer_datetime < ?`);
+	if( tables.has('quizviews') ) add(`SELECT q.username AS username, q.answer_datetime AS ts, 'answer' AS kind, 0 AS secs, q.correct AS correct, NULL AS first_try
 			FROM quizviews q
-			WHERE q.answer_datetime >= ? AND q.answer_datetime < ?
-				AND NOT EXISTS (SELECT 1 FROM study_answers s2 WHERE s2.idquizview = q.idquizview)
-		UNION ALL
-		SELECT l.username, l.updated, 'level', 0, l.completed, NULL
+			WHERE q.answer_datetime >= ? AND q.answer_datetime < ?` +
+			(tables.has('study_answers') ? `
+				AND NOT EXISTS (SELECT 1 FROM study_answers s2 WHERE s2.idquizview = q.idquizview)` : ''));
+	add(`SELECT l.username, l.updated, 'level', 0, l.completed, NULL
 			FROM iflevels l
-			WHERE l.updated >= ? AND l.updated < ?
-		UNION ALL
-		SELECT p.username, p.joined_datetime, 'live', 0, NULL, NULL
+			WHERE l.updated >= ? AND l.updated < ?`);
+	if( tables.has('quizsession_participants') ) add(`SELECT p.username, p.joined_datetime, 'live', 0, NULL, NULL
 			FROM quizsession_participants p
-			WHERE p.joined_datetime >= ? AND p.joined_datetime < ?`;
-	const values: any[] = [];
-	for( let i = 0; i < 5; i++ ) values.push(w.from, w.to);
-	return { sql, values };
+			WHERE p.joined_datetime >= ? AND p.joined_datetime < ?`);
+	return { sql: parts.join('\n\t\tUNION ALL\n\t\t'), values };
 }
 
 
@@ -284,9 +352,9 @@ interface iUserDay {
 	live: number;
 }
 
-async function query_user_days( w: iWindow, pop: iPopulation, segs: any ): Promise<iUserDay[]> {
+async function query_user_days( w: iWindow, pop: iPopulation, segs: any, tables: iTables ): Promise<iUserDay[]> {
 	const local = local_sql('e.ts', segs);
-	const ev = events_sql(w);
+	const ev = events_sql(w, tables);
 	const p = population_sql('e.username', pop);
 	const sql = `SELECT e.username AS username,
 				DATE_FORMAT(${local.sql}, '%Y-%m-%d') AS day,
@@ -312,9 +380,9 @@ async function query_user_days( w: iWindow, pop: iPopulation, segs: any ): Promi
 	}));
 }
 
-async function query_heatmap( w: iWindow, pop: iPopulation, segs: any ): Promise<number[][]> {
+async function query_heatmap( w: iWindow, pop: iPopulation, segs: any, tables: iTables ): Promise<number[][]> {
 	const local = local_sql('e.ts', segs);
-	const ev = events_sql(w);
+	const ev = events_sql(w, tables);
 	const p = population_sql('e.username', pop);
 	const sql = `SELECT DAYOFWEEK(x.lt) AS dow, HOUR(x.lt) AS hr, COUNT(DISTINCT x.username, DATE(x.lt)) AS user_hours
 			FROM ( SELECT e.username AS username, ${local.sql} AS lt
@@ -330,10 +398,19 @@ async function query_heatmap( w: iWindow, pop: iPopulation, segs: any ): Promise
 	return grid;
 }
 
+/*
+	Course and chapter from a page path. pageviews stores '/pages/course_ais/ais09-x/index';
+	quizviews and quizsessions store 'course_ais/ais09-x/index'. Both normalize to the
+	second form first.
+*/
+const PAGE_PATH = ( col: string ): string => `TRIM(LEADING '/' FROM IF(LEFT(${col}, 7) = '/pages/', SUBSTRING(${col}, 8), ${col}))`;
+export const PAGE_COURSE = ( col: string ): string => `SUBSTRING_INDEX(${PAGE_PATH(col)}, '/', 1)`;
+export const PAGE_CHAPTER = ( col: string ): string => `SUBSTRING_INDEX(SUBSTRING_INDEX(${PAGE_PATH(col)}, '/', 2), '/', -1)`;
+
 async function query_reading( w: iWindow, pop: iPopulation ): Promise<{ chapters: any[], courses: any[] }> {
 	const p = population_sql('pv.username', pop);
-	const course_expr = `SUBSTRING_INDEX(SUBSTRING_INDEX(pv.page, '/', 3), '/', -1)`;
-	const chapter_expr = `SUBSTRING_INDEX(SUBSTRING_INDEX(pv.page, '/', 4), '/', -1)`;
+	const course_expr = PAGE_COURSE('pv.page');
+	const chapter_expr = PAGE_CHAPTER('pv.page');
 	const where = `pv.start_datetime >= ? AND pv.start_datetime < ? AND pv.page LIKE '/pages/%' AND ${p.sql}`;
 	const values = [w.from, w.to, ...p.values];
 
@@ -346,25 +423,51 @@ async function query_reading( w: iWindow, pop: iPopulation ): Promise<{ chapters
 	return { chapters, courses };
 }
 
-async function query_study( w: iWindow, pop: iPopulation ): Promise<{ by_chapter: any[], by_setting: any[], by_course: any[] }> {
-	const p = population_sql('u.username', pop);
-	const from = `FROM study_answers sa INNER JOIN users u ON u.iduser = sa.iduser
-		WHERE sa.answer_datetime >= ? AND sa.answer_datetime < ? AND ${p.sql}`;
-	const values = [w.from, w.to, ...p.values];
-	const cols = `COUNT(*) AS answers, COUNT(DISTINCT sa.iduser) AS users,
-		SUM(sa.correct) AS correct, SUM(sa.first_try) AS first_tries,
-		SUM(sa.first_try = 1 AND sa.correct = 1) AS first_correct`;
+async function query_study( w: iWindow, pop: iPopulation, tables: iTables ): Promise<{ by_chapter: any[], by_setting: any[], by_course: any[] }> {
+	const cols = `COUNT(*) AS answers, COUNT(DISTINCT a.username) AS users,
+		SUM(a.correct) AS correct, SUM(a.first_try) AS first_tries,
+		SUM(a.first_try = 1 AND a.correct = 1) AS first_correct`;
 
-	const by_chapter = await run_mysql_query(`SELECT sa.course AS course, sa.chapter AS chapter, ${cols} ${from}
-		GROUP BY sa.course, sa.chapter`, values);
-	const by_setting = await run_mysql_query(`SELECT sa.setting AS setting, ${cols} ${from}
-		GROUP BY sa.setting`, values);
-	const by_course = await run_mysql_query(`SELECT sa.course AS course, ${cols} ${from}
-		GROUP BY sa.course`, values);
+	/*
+		One answer log: study_answers (canonical, has course/chapter/setting)
+		plus legacy quizviews rows not imported into it. A quizviews row only
+		has a page path, so its course and chapter are read off that path and
+		its setting is 'practice' (the chapter practice quiz that wrote it).
+	*/
+	const parts: string[] = [];
+	const values: any[] = [];
+	if( tables.has('study_answers') ) {
+		parts.push(`SELECT u.username AS username, sa.course AS course, sa.chapter AS chapter, sa.setting AS setting,
+				sa.correct AS correct, sa.first_try AS first_try
+			FROM study_answers sa INNER JOIN users u ON u.iduser = sa.iduser
+			WHERE sa.answer_datetime >= ? AND sa.answer_datetime < ?`);
+		values.push(w.from, w.to);
+	}
+	if( tables.has('quizviews') ) {
+		parts.push(`SELECT q.username AS username, ${PAGE_COURSE('q.page')} AS course, ${PAGE_CHAPTER('q.page')} AS chapter,
+				'practice' AS setting, q.correct AS correct, NULL AS first_try
+			FROM quizviews q
+			WHERE q.answer_datetime >= ? AND q.answer_datetime < ?` +
+			(tables.has('study_answers') ? ' AND NOT EXISTS (SELECT 1 FROM study_answers s2 WHERE s2.idquizview = q.idquizview)' : ''));
+		values.push(w.from, w.to);
+	}
+	if( parts.length === 0 ) return { by_chapter: [], by_setting: [], by_course: [] };
+
+	const p = population_sql('a.username', pop);
+	const from = `FROM ( ${parts.join(' UNION ALL ')} ) a WHERE ${p.sql}`;
+	const all = [...values, ...p.values];
+
+	const by_chapter = await run_mysql_query(`SELECT a.course AS course, a.chapter AS chapter, ${cols} ${from}
+		GROUP BY a.course, a.chapter`, all);
+	const by_setting = await run_mysql_query(`SELECT a.setting AS setting, ${cols} ${from}
+		GROUP BY a.setting`, all);
+	const by_course = await run_mysql_query(`SELECT a.course AS course, ${cols} ${from}
+		GROUP BY a.course`, all);
 	return { by_chapter, by_setting, by_course };
 }
 
-async function query_reviews( w: iWindow, pop: iPopulation ): Promise<any> {
+async function query_reviews( w: iWindow, pop: iPopulation, tables: iTables ): Promise<any> {
+	if( !tables.has('study_reviews') || !tables.has('study_marks') ) return { reviews: 0, users: 0, marks: [], available: false };
 	const p = population_sql('u.username', pop);
 	const values = [w.from, w.to, ...p.values];
 	const [reviews] = await run_mysql_query(`SELECT COUNT(*) AS reviews, COUNT(DISTINCT r.iduser) AS users
@@ -378,6 +481,7 @@ async function query_reviews( w: iWindow, pop: iPopulation ): Promise<any> {
 		reviews: Number(reviews?.reviews ?? 0),
 		users: Number(reviews?.users ?? 0),
 		marks: marks.map((m: any) => ({ element: m.element, completed: Number(m.completed), users: Number(m.users) })),
+		available: true,
 	};
 }
 
@@ -398,7 +502,8 @@ async function query_levels( w: iWindow, pop: iPopulation ): Promise<any> {
 	}));
 }
 
-async function query_live( w: iWindow, pop: iPopulation ): Promise<any> {
+async function query_live( w: iWindow, pop: iPopulation, tables: iTables ): Promise<any> {
+	if( !tables.has('quizsessions') || !tables.has('quizsession_participants') ) return [];
 	const p = population_sql('pp.username', pop);
 	const rows = await run_mysql_query(`SELECT s.idsession AS idsession, s.page AS page,
 			DATE_FORMAT(s.created_datetime, '%Y-%m-%dT%TZ') AS created,
@@ -416,32 +521,31 @@ async function query_live( w: iWindow, pop: iPopulation ): Promise<any> {
 }
 
 // Earliest activity ever for each username, to tell new accounts from returning ones.
-async function query_first_seen( usernames: string[] ): Promise<Record<string, string>> {
+async function query_first_seen( usernames: string[], tables: iTables ): Promise<Record<string, string>> {
 	const out: Record<string, string> = {};
 	for( let i = 0; i < usernames.length; i += 1000 ) {
 		const chunk = usernames.slice(i, i + 1000);
-		const rows = await run_mysql_query(`SELECT f.username AS username, DATE_FORMAT(MIN(f.ts), '%Y-%m-%d %H:%i:%s') AS first_ts FROM (
-				SELECT username, MIN(start_datetime) AS ts FROM pageviews WHERE username IN (?) GROUP BY username
-				UNION ALL
-				SELECT u.username, MIN(sa.answer_datetime) FROM study_answers sa INNER JOIN users u ON u.iduser = sa.iduser
-					WHERE u.username IN (?) GROUP BY u.username
-				UNION ALL
-				SELECT username, MIN(created) FROM iflevels WHERE username IN (?) GROUP BY username
-				UNION ALL
-				SELECT username, MIN(answer_datetime) FROM quizviews WHERE username IN (?) GROUP BY username
-			) f GROUP BY f.username`, [chunk, chunk, chunk, chunk]);
+		const parts = [
+			'SELECT username, MIN(start_datetime) AS ts FROM pageviews WHERE username IN (?) GROUP BY username',
+			'SELECT username, MIN(created) AS ts FROM iflevels WHERE username IN (?) GROUP BY username',
+		];
+		if( tables.has('study_answers') ) parts.push(`SELECT u.username, MIN(sa.answer_datetime) FROM study_answers sa
+			INNER JOIN users u ON u.iduser = sa.iduser WHERE u.username IN (?) GROUP BY u.username`);
+		if( tables.has('quizviews') ) parts.push('SELECT username, MIN(answer_datetime) FROM quizviews WHERE username IN (?) GROUP BY username');
+		const rows = await run_mysql_query(`SELECT f.username AS username, DATE_FORMAT(MIN(f.ts), '%Y-%m-%d %H:%i:%s') AS first_ts
+			FROM ( ${parts.join(' UNION ALL ')} ) f GROUP BY f.username`, parts.map(() => chunk));
 		for( const r of rows ) out[r.username] = r.first_ts;
 	}
 	return out;
 }
 
-async function query_sections( w: iWindow, pop: iPopulation ): Promise<{ sections: any[], members: any[] }> {
+async function query_sections( w: iWindow, pop: iPopulation, tables: iTables ): Promise<{ sections: any[], members: any[] }> {
 	const where = pop.idsections.length > 0
 		? 's.idsection IN (?)'
 		: 's.opens <= ? AND s.closes >= ?';
 	const values: any[] = pop.idsections.length > 0 ? [pop.idsections] : [w.end, w.start];
 	const sections = await run_mysql_query(`SELECT s.idsection AS idsection, s.code AS code, s.title AS title,
-			s.term AS term, s.year AS year, s.course AS course,
+			s.term AS term, s.year AS year, ${tables.has('sections.course') ? 's.course' : 'NULL'} AS course,
 			DATE_FORMAT(s.opens, '%Y-%m-%d') AS opens, DATE_FORMAT(s.closes, '%Y-%m-%d') AS closes
 		FROM sections s WHERE ${where} ORDER BY s.year, s.term, s.code`, values);
 	if( sections.length === 0 ) return { sections: [], members: [] };
@@ -594,7 +698,7 @@ router.get('/report',
 		if( end < start ) return res.status(400).json({ error: 'The end date is before the start date.' });
 		if( days_between(start, end) > MAX_WINDOW_DAYS ) return res.status(400).json({ error: `The window is longer than ${MAX_WINDOW_DAYS} days.` });
 
-		const pop: iPopulation = { idsections: parse_id_list(q.idsection), include_staff: parse_flag(q.include_staff) };
+		const pop: iPopulation = { idsections: parse_id_list(q.idsection), include_staff: parse_flag(q.include_staff), exclude: parse_username_list(q.exclude) };
 
 		const w = make_window(start, end);
 		const pstart = shift_year(start, -1), pend = shift_year(end, -1);
@@ -603,26 +707,27 @@ router.get('/report',
 		// One segment list covers both the current window and last year's.
 		const segs = offset_segments(REPORT_TZ, local_midnight_utc(pstart) - 86400000, local_midnight_utc(add_days(end, 1)) + 86400000);
 
-		const user_days = await query_user_days(w, pop, segs);
-		const prior_days = await query_user_days(pw, pop, segs);
-		const heatmap = await query_heatmap(w, pop, segs);
+		const tables = await existing_tables();
+		const user_days = await query_user_days(w, pop, segs, tables);
+		const prior_days = await query_user_days(pw, pop, segs, tables);
+		const heatmap = await query_heatmap(w, pop, segs, tables);
 		const reading = await query_reading(w, pop);
-		const study = await query_study(w, pop);
-		const reviews = await query_reviews(w, pop);
+		const study = await query_study(w, pop, tables);
+		const reviews = await query_reviews(w, pop, tables);
 		const levels = await query_levels(w, pop);
-		const live = await query_live(w, pop);
-		const { sections, members } = await query_sections(w, pop);
+		const live = await query_live(w, pop, tables);
+		const { sections, members } = await query_sections(w, pop, tables);
 
 		const users = summarize_users(user_days);
 		const prior_users = summarize_users(prior_days);
 		const active_names = Array.from(users.keys());
-		const first_seen = await query_first_seen(active_names);
+		const first_seen = await query_first_seen(active_names, tables);
 
 		// Students enrolled in a reported section, so the inactive ones show up too.
 		const enrolled = new Map<string, number[]>();
 		for( const m of members ) {
 			if( m.role !== 'student' ) continue;
-			if( excluded_usernames().includes(m.username) ) continue;
+			if( excluded_usernames().includes(m.username) || pop.exclude.includes(m.username) ) continue;
 			if( !enrolled.has(m.username) ) enrolled.set(m.username, []);
 			enrolled.get(m.username)!.push(Number(m.idsection));
 		}
@@ -662,7 +767,7 @@ router.get('/report',
 		};
 		const ensure_chapter = (c: any, folder: string, title?: string, module?: string, week?: string): any => {
 			if( !c.chapters.has(folder) ) c.chapters.set(folder, {
-				folder, title: title ?? folder, module: module ?? '', week: week ?? '', in_catalog: title !== undefined,
+				folder, title: title ?? chapter_heading(c.course, folder) ?? folder, module: module ?? '', week: week ?? '', in_catalog: title !== undefined,
 				views: 0, users: 0, secs: 0, answers: 0, answer_users: 0, correct: 0, first_tries: 0, first_correct: 0,
 			});
 			return c.chapters.get(folder);
@@ -678,7 +783,7 @@ router.get('/report',
 		}
 		for( const r of reading.chapters ) {
 			if( !r.course ) continue;
-			const ch = ensure_chapter(ensure_course(r.course), r.chapter === 'index' ? '(course home)' : r.chapter);
+			const ch = ensure_chapter(ensure_course(r.course), r.chapter === 'index' || r.chapter === r.course ? '(course home)' : r.chapter);
 			ch.views += num(r.views); ch.users = Math.max(ch.users, num(r.users)); ch.secs += num(r.secs);
 		}
 		for( const r of study.by_course ) {
@@ -687,7 +792,7 @@ router.get('/report',
 			c.first_tries = num(r.first_tries); c.first_correct = num(r.first_correct);
 		}
 		for( const r of study.by_chapter ) {
-			const ch = ensure_chapter(ensure_course(r.course), r.chapter);
+			const ch = ensure_chapter(ensure_course(r.course), r.chapter === 'index' || r.chapter === r.course ? '(course home)' : r.chapter);
 			ch.answers = num(r.answers); ch.answer_users = num(r.users); ch.correct = num(r.correct);
 			ch.first_tries = num(r.first_tries); ch.first_correct = num(r.first_correct);
 		}
@@ -723,13 +828,35 @@ router.get('/report',
 				accuracy: ratio(stats.reduce((a, u) => a + u.correct, 0), answers),
 				levels_completed: stats.reduce((a, u) => a + u.levels_done, 0),
 				never_active: roster.length - stats.length,
+				active_end: null as string | null,
 			};
 		});
+		// filled in once the section calendars are known (below)
 		const section_codes = new Map<number, string>(sections.map((s: any) => [Number(s.idsection), s.code]));
 
 		// Students
-		const faded_cutoff = add_days(end, -FADED_DAYS);
-		const long_window = days_between(start, end) >= FADED_DAYS * 2;
+		const { daily, weekly } = series(user_days, start, end);
+		const active_end = effective_end(weekly, end);
+
+		/*
+			"Faded" is judged against each section's own last busy week, since
+			sections run on different calendars (an 8-week course ends in
+			October). A student in several sections uses the latest of them;
+			one in none uses the site-wide date.
+		*/
+		const section_end = new Map<number, string>();
+		for( const sec of sections ) {
+			const id = Number(sec.idsection);
+			const roster = new Set(Array.from(enrolled.entries()).filter(([, ids]) => ids.includes(id)).map(([u]) => u));
+			const rows = user_days.filter(r => roster.has(r.username));
+			section_end.set(id, rows.length > 0 ? effective_end(series(rows, start, end).weekly, end) : active_end);
+		}
+		for( const row of section_rows ) row.active_end = section_end.get(row.idsection) ?? null;
+		const student_end = (u: string): string => {
+			const ids = enrolled.get(u) ?? [];
+			const ends = ids.map(id => section_end.get(id)).filter(Boolean) as string[];
+			return ends.length > 0 ? ends.sort()[ends.length - 1] : active_end;
+		};
 		const students = all_names.map(u => {
 			const s = users.get(u);
 			const ids = enrolled.get(u) ?? [];
@@ -748,14 +875,13 @@ router.get('/report',
 				last_day: s?.last_day ?? null,
 				new_account: !!(s && first_seen[u] && first_seen[u] >= w.from),
 				never_active: !s,
-				faded: !!(s && long_window && s.active_days >= 3 && s.last_day !== null && s.last_day < faded_cutoff),
+				faded: is_faded(s, start, student_end(u)),
 			};
 		}).sort((a, b) => b.secs - a.secs || b.answers - a.answers).slice(0, MAX_STUDENTS);
 
-		const { daily, weekly } = series(user_days, start, end);
-
 		res.json({
-			filter: { start, end, idsections: pop.idsections, include_staff: pop.include_staff, tz: REPORT_TZ },
+			active_end,
+			filter: { start, end, idsections: pop.idsections, include_staff: pop.include_staff, exclude: pop.exclude, tz: REPORT_TZ },
 			compare: { start: pstart, end: pend },
 			excluded: excluded_usernames().length,
 			current,
@@ -778,6 +904,7 @@ router.get('/report',
 			live,
 			sections: section_rows,
 			students,
+			sources: ['pageviews', 'study_answers', 'quizviews', 'iflevels', 'study_reviews', 'quizsessions'].filter(t => tables.has(t)),
 			generated: new Date().toISOString(),
 		});
 

@@ -8,7 +8,6 @@
 //import initSqlJs from "sql.js";
 //import initSqlJs from 'sql.js';
 import { fill_template } from "./template";
-import { sqljsAssetUrl } from './sqljsPaths';
 
 function quote_string(s_or_i: string | number | null): string {
 	if(s_or_i == null) return 'NULL';
@@ -160,57 +159,18 @@ function return_insert_intos(json: any): string {
 
 
 
-// sql-wasm.js defines window.initSqlJs when it loads.
-declare global {
-	interface Window { initSqlJs?: any; }
-}
-
-// Baked in by webpack's DefinePlugin from node_modules/sql.js (src/server/sqljsInstalled.js).
-declare const __SQLJS_VERSION__: string;
-
-/*
-	Load sql-wasm.js on first use, from its versioned folder (see src/shared/sqljsPaths.ts).
-
-	It used to be a <script> tag in index.html under a fixed name, /static/sql-wasm.js,
-	which had two problems: every page paid for it, and after an sql.js upgrade a
-	browser could pair a cached old sql-wasm.js with the new sql-wasm.wasm.
-*/
-let sqljsScriptPromise: Promise<void> | null = null;
-
-function loadSqljsScript( version: string ): Promise<void> {
-	if( typeof window.initSqlJs === 'function' ) return Promise.resolve();
-
-	if( sqljsScriptPromise === null ) {
-		sqljsScriptPromise = new Promise<void>( (resolve, reject) => {
-			const script = document.createElement('script');
-			script.src = sqljsAssetUrl(version, 'sql-wasm.js');
-			script.async = true;
-			script.onload = () => resolve();
-			script.onerror = () => {
-				sqljsScriptPromise = null; // allow a retry on the next exercise
-				reject(new Error('Could not load ' + script.src));
-			};
-			document.head.appendChild(script);
-		});
-	}
-	return sqljsScriptPromise;
-}
-
 async function getInitSqlJs() {
 	if(typeof window === 'undefined') {
 		// On the server.
 		throw new Error('You can not call getInitSql from the server. Load queryFactory instead of queryFactory_client');
+	} else {
+		const initSqlJs = window.initSqlJs;
+		// If Window is defined, then we are in a browser.
+		// Need to give the location of any files on the server.
+		return await initSqlJs({ 
+			locateFile: file => `/static/${file}`
+		});
 	}
-	if(typeof __SQLJS_VERSION__ === 'undefined') {
-		throw new Error('__SQLJS_VERSION__ is not defined. Check the DefinePlugin in the webpack config.');
-	}
-
-	await loadSqljsScript(__SQLJS_VERSION__);
-
-	// sql-wasm.js asks for sql-wasm.wasm by name; serve it from the same versioned folder.
-	return await window.initSqlJs({
-		locateFile: (file: string) => sqljsAssetUrl(__SQLJS_VERSION__, file)
-	});
 }
 
 

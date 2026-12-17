@@ -104,34 +104,9 @@ cp -p static/favicon.ico build/public/favicon.ico
 cp -p secret.distribution.js build/server/secret.js
 cp -p static/favicon.svg build/public/favicon.svg
 
-# sql.js: copy the browser's two files into a folder named after the installed version,
-# build/public/static/sqljs/<version>/. The bundle asks for exactly that folder: webpack
-# baked the same version in from the same helper (src/shared/sqljsPaths.ts explains why
-# the version is in the URL). Nothing about sql.js is kept in static/ any more.
-#
-# cp without -p: the files in node_modules are executable, and this repo ships 644.
-SQLJS_VERSION=$(node src/server/sqljsInstalled.js)
-SQLJS_OUT="build/public/static/sqljs/$SQLJS_VERSION"
-mkdir -p "$SQLJS_OUT"
-for f in sql-wasm.js sql-wasm.wasm; do
-	if [ ! -s "node_modules/sql.js/dist/$f" ]; then
-		echo "BUILD FAILED: node_modules/sql.js/dist/$f is missing. Run npm ci."
-		rm -rf build
-		exit 1
-	fi
-	cp "node_modules/sql.js/dist/$f" "$SQLJS_OUT/$f"
-	chmod 644 "$SQLJS_OUT/$f"
-done
-
-# The bundle and the copied folder must name the same version. They come from the same
-# helper in the same run, so this only fails if node_modules changed mid-build -- but a
-# mismatch would break every SQL exercise, so check rather than assume.
-if ! grep -qF "\"$SQLJS_VERSION\"" build/public/main.*.js; then
-	echo "BUILD FAILED: the webpack bundle does not contain sql.js version $SQLJS_VERSION."
-	rm -rf build
-	exit 1
-fi
-echo "sql.js $SQLJS_VERSION -> /static/sqljs/$SQLJS_VERSION/"
+# sql.js runs only on the server (src/shared/queryFactory.ts, from node_modules), so
+# nothing about it is copied into build/public. Its version is pinned exactly in
+# package.json; see "Updating sql.js" in README.md.
 
 # Used to detect if a stale cache is present.
 node build_metajson.js
