@@ -42,7 +42,7 @@
     "mysql2": "^3.23.0",
     "nodemailer": "^10.2.1",
     "seedrandom": "^3.0.5",
-    "sql.js": "^1.14.1"
+    "sql.js": "1.17.0"
   },
   "comment_devDependencies": "BUILD TIME ONLY. Webpack bundles the client into build/public and Babel transpiles the server, so React, the editor, linting and typing tooling are never needed on the VPS.",
   "devDependencies": {

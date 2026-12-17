@@ -3,6 +3,10 @@ const webpack = require('webpack');
 
 const TerserPlugin = require('terser-webpack-plugin');
 
+// Installed sql.js version, baked into the bundle so the browser loads the matching
+// /static/sqljs/<version>/ files (see src/shared/sqljsPaths.ts).
+const { sqljsVersion } = require('./src/server/sqljsInstalled.js');
+
 // Local build timestamp, YYYYMMDD-HHMMSS. Embedded in the bundle filename so a
 // deployed build can be dated at a glance without opening meta.json.
 const BUILD_DT = (() => {
@@ -70,7 +74,8 @@ module.exports = {
 		}),
 		
 		new webpack.DefinePlugin({
-			'process.env.NODE_ENV': JSON.stringify('production')
+			'process.env.NODE_ENV': JSON.stringify('production'),
+			'__SQLJS_VERSION__': JSON.stringify(sqljsVersion())
 		})
 	],
 	

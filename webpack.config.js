@@ -1,4 +1,8 @@
 const HTMLWebpackPlugin = require('html-webpack-plugin');
+const webpack = require('webpack');
+
+// Installed sql.js version, baked into the bundle (see src/shared/sqljsPaths.ts).
+const { sqljsVersion } = require('./src/server/sqljsInstalled.js');
 
 const HTMLWebpackPluginConfig = new HTMLWebpackPlugin({
 	template: __dirname + '/src/app/index.html',
@@ -15,7 +19,12 @@ module.exports = {
 		publicPath: '/',
 		path: __dirname + '/build/public'
 	},
-	plugins: [HTMLWebpackPluginConfig],
+	plugins: [
+		HTMLWebpackPluginConfig,
+		new webpack.DefinePlugin({
+			'__SQLJS_VERSION__': JSON.stringify(sqljsVersion())
+		})
+	],
 	devtool: 'source-map',
 	devServer: {
 		port: 8080,

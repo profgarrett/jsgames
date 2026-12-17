@@ -35,6 +35,8 @@ export default tseslint.config(
       globals: {
         ...globals.browser,
         ...globals.node,
+        // Defined by webpack's DefinePlugin (see src/shared/sqljsPaths.ts).
+        __SQLJS_VERSION__: 'readonly',
       },
     },
     rules: {
