@@ -1,5 +1,5 @@
 // Tests for src/shared/chapterTutorials.ts: every chapter it names exists,
-// and every tutorial code is a real Excel.fun level.
+// and every tutorial code is a level.
 
 const { test, describe } = require('node:test');
 const assert = require('node:assert');

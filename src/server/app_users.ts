@@ -163,17 +163,16 @@ router.post('/passwordresetrequest',
 		const code = crypto.randomBytes(12).toString('hex');
 		const message = `Hello ${username};
 
-You have requested a password reset on Excel.fun.
+You have requested a password reset on books.profgarrett.com
 Please use the link below to reset your password.
 
 https://excel.fun/password/?passwordreset=${code}
 
 
-Thank you for using the Excel.fun website! If you have any questions, feel free to email me.
+Thank you for using my website! If you have any questions, feel free to email me.
 
-Nathan Garrett, 
+Nathan Garrett, PhD CPA
 profgarrett@gmail.com
-Excel.fun Administrator
 `;
 
 		// See if there is a valid email username in the system.
@@ -193,7 +192,7 @@ Excel.fun Administrator
 		const values = [ created, username, iduser, code, 0 ];
 		const insert_results = await run_mysql_query(insert_sql, values);
 
-		send_email( username, 'Reset Password for Excel.fun', message);
+		send_email( username, 'Reset Password for books.profgarrett.com', message);
 
 		res.json({ success: true });
 	} catch (e) {

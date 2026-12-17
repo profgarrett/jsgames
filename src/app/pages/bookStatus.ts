@@ -146,7 +146,7 @@ export const extractHubExams = (markdown: string, course: string): { slug: strin
 export const shortExamTitle = (title: string): string => (title ?? '').replace(/\s+review\s*$/i, '').trim() || title;
 
 /*
-	Tutorial progress for a chapter's Excel.fun tutorials.
+	Tutorial progress for a chapter's tutorials.
 
 	grades is one row of /api/reports/grades (highest score per level code,
 	plus the username); uncompleted is /api/levels/levels/byCompleted/false.

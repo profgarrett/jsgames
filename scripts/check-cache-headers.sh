@@ -1,7 +1,7 @@
 #!/bin/bash
 # Verify production caching and compression headers after a deploy.
 #
-# Why: the Cache-Control tiers live in dreamhost_config/nginx/excel.fun/settings.conf,
+# Why: the Cache-Control tiers live in dreamhost_config/nginx/books.profgarrett.com/settings.conf,
 # but that file only takes effect once nginx is restarted on the server. A deploy that
 # skips the restart looks completely normal -- the site works, assets load, nothing
 # errors -- it just silently serves everything uncached. This script is the check that
@@ -11,12 +11,12 @@
 # argument, so it always tests the hash that is really in production.
 #
 # Usage:
-#   ./scripts/check-cache-headers.sh                # check https://excel.fun
+#   ./scripts/check-cache-headers.sh                # check https://books.profgarrett.com
 #   ./scripts/check-cache-headers.sh http://localhost:9000
 
 set -u
 
-HOST="${1:-https://excel.fun}"
+HOST="${1:-https://books.profgarrett.com}"
 
 pass=0
 fail=0

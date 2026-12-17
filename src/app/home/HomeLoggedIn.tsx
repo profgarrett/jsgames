@@ -125,7 +125,7 @@ export default function HomeLoggedIn(): ReactElement {
 			<div className='card' style={{ backgroundColor: '#f5f5f5', marginBottom: 40 }}>
 				<div className='card-body'>
 					<div className='card-text'>
-						<div className='h5'>Excel.fun</div>
+						<div className='h5'>Nathan Garrett's Books</div>
 						<NextLesson
 							levels={ [...excel_levels, ...sql_levels] }
 							onClickNewCode={ insertGame } />

@@ -1,5 +1,5 @@
 /*
-	Which Excel.fun tutorials (the /ifgame levels) go with which book chapter.
+	Which tutorials (the /ifgame levels) go with which book chapter.
 
 	Tutorials are reached from their chapter page: the chapter's study bar
 	shows a Tutorials button next to Definitions and Problems (see

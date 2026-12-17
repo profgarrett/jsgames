@@ -2,7 +2,7 @@
 # Build and deploy ONLY the course pages under static/pages.
 #
 # Use this after editing a notebook in static/pages/**/index.ipynb. It is the fast
-# path: notebook -> markdown, copy into build/, scp to excel.fun. Nothing else moves.
+# path: notebook -> markdown, copy into build/, scp to the site. Nothing else moves.
 #
 # What it deliberately does NOT do:
 #   - rebuild the webpack bundle or the server-side JS

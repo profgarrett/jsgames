@@ -69,7 +69,7 @@ export function friendly_message(code: ApiErrorCode, action = 'finish that'): st
 	switch(code) {
 
 		case 'NETWORK':
-			return 'We can\'t reach Excel.fun right now, so we can\'t ' + action + '. '
+			return 'We can\'t reach the website right now, so we can\'t ' + action + '. '
 				+ 'Check your internet connection and try again in a few minutes.';
 
 		case 'DB_UNAVAILABLE':

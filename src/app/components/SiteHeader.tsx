@@ -108,7 +108,7 @@ export default function SiteHeader(): ReactElement {
 
 					{hub && hub.title
 						? <Link to={`/pages/${hub.rootSlug}`} className='book-header-brand'>{hub.title}</Link>
-						: <Link to='/' className='book-header-brand'>Excel.fun</Link>}
+						: <Link to='/' className='book-header-brand'>Nathan Garrett's Books</Link>}
 
 					</div>
 
@@ -130,7 +130,7 @@ export default function SiteHeader(): ReactElement {
 			<Row><Col>
 		<Navbar bg='dark' variant='dark'>
 			<Container fluid>
-				<Navbar.Brand href='/'>Excel.fun</Navbar.Brand>
+				<Navbar.Brand href='/'>Nathan Garrett's Books</Navbar.Brand>
 				<Nav>
 					<Nav.Link as={Link} to='/live'>Live</Nav.Link>
 				{isAdmin

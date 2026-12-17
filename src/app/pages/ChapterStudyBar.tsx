@@ -11,7 +11,7 @@ import './book_home.css';
 /*
 	The study tools at the top of a chapter, under its title: Definitions and
 	Problems (the chapter's two tracked levels, src/app/study/) and the
-	chapter's Excel.fun tutorials, if it has any (src/shared/chapterTutorials.ts).
+	chapter's tutorials, if it has any (src/shared/chapterTutorials.ts).
 	Each shows the student's status. Flashcards are not here: they sit under
 	the chapter's Key Terms list (PageView.tsx).
 

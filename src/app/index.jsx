@@ -28,6 +28,7 @@ import PageViewContainer from './pages/PageViewContainer.tsx';
 import LiveQuizJoin from './pages/LiveQuizJoin.tsx';
 import AdminContainer from './admin/AdminContainer.tsx';
 import AdminTrafficContainer from './admin/AdminTrafficContainer.tsx';
+import AdminSemesterContainer from './admin/AdminSemesterContainer.tsx';
 import AdminNicknamesContainer from './admin/AdminNicknamesContainer.tsx';
 import AdminBulkEnrollContainer from './admin/AdminBulkEnrollContainer.tsx';
 import StudySessionContainer from './study/StudySessionContainer.tsx';
@@ -75,6 +76,7 @@ function renderApp() {
 
 						<Route path="/admin" element={<AdminContainer />} />
 						<Route path="/admin/traffic" element={<AdminTrafficContainer />} />
+						<Route path="/admin/semester" element={<AdminSemesterContainer />} />
 						<Route path="/admin/nicknames" element={<AdminNicknamesContainer />} />
 						<Route path="/admin/bulkenroll" element={<AdminBulkEnrollContainer />} />
 						<Route path="/admin/study" element={<StudyAdminContainer />} />

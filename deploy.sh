@@ -1,8 +1,11 @@
 #!/bin/bash
-# Deploy to excel.fun
+# Deploy to books.profgarrett.com (see deploy_config.sh)
 # Must be done through bash/zsh to have access to scp
 
 set -e  # Exit on any error
+
+# SSH_HOST, SITE_DIR, SITE_URL, NGINX_SITE
+source "$(dirname "$0")/deploy_config.sh"
 
 # Turn execution tracing ON
 # set -x 
@@ -66,7 +69,7 @@ done
 
 if [ "$PAGES_ONLY" = true ]; then
 	LOCAL_PAGES="build/public/static/pages"
-	REMOTE_STATIC="excel.fun/jsgames/build/public/static"
+	REMOTE_STATIC="$SITE_DIR/jsgames/build/public/static"
 
 	if [ ! -d "$LOCAL_PAGES" ]; then
 		echo "ERROR: $LOCAL_PAGES does not exist."
@@ -80,23 +83,23 @@ if [ "$PAGES_ONLY" = true ]; then
 	# site that serves course pages and nothing else.
 	#
 	# Written as an `if` because a false `[ -d ]` returns non-zero and would trip set -e.
-	if ! ssh profgarrett@excel.fun "[ -d $REMOTE_STATIC ]"; then
-		echo "ERROR: $REMOTE_STATIC does not exist on excel.fun."
+	if ! ssh $SSH_HOST "[ -d $REMOTE_STATIC ]"; then
+		echo "ERROR: $REMOTE_STATIC does not exist on $SSH_HOST."
 		echo "The server has no full build yet. Run ./build.sh && ./deploy.sh once first."
 		exit 1
 	fi
 
 	# Replace rather than merge, for the same reason as the local mirror in build.sh:
 	# scp only adds and overwrites, so a page deleted or renamed locally would keep
-	# being served from excel.fun under its old slug indefinitely.
-	ssh profgarrett@excel.fun "rm -rf $REMOTE_STATIC/pages"
-	scp -r -C -q "$LOCAL_PAGES" profgarrett@excel.fun:"$REMOTE_STATIC/"
+	# being served from the site under its old slug indefinitely.
+	ssh $SSH_HOST "rm -rf $REMOTE_STATIC/pages"
+	scp -r -C -q "$LOCAL_PAGES" $SSH_HOST:"$REMOTE_STATIC/"
 
 	echo ""
-	echo "Pages deployed to excel.fun. No server restart needed -- markdown is read"
+	echo "Pages deployed to $SITE_URL. No server restart needed -- markdown is read"
 	echo "per request, so the new content is already live."
 	echo "  Local pages:  $(find "$LOCAL_PAGES" -name '*.md' | wc -l | tr -d ' ') markdown file(s)"
-	echo "  Server pages: $(ssh profgarrett@excel.fun "find $REMOTE_STATIC/pages -name '*.md' | wc -l" | tr -d ' ') markdown file(s)"
+	echo "  Server pages: $(ssh $SSH_HOST "find $REMOTE_STATIC/pages -name '*.md' | wc -l" | tr -d ' ') markdown file(s)"
 	exit 0
 fi
 
@@ -104,18 +107,18 @@ fi
 # Full deploy starts here.
 # ---------------------------------------------------------------------------------
 RELEASE_ID=$(date +%Y%m%d-%H%M%S)
-RELEASES_DIR="excel.fun/jsgames-releases"
-SHARED_DIR="excel.fun/jsgames-shared"
+RELEASES_DIR="$SITE_DIR/jsgames-releases"
+SHARED_DIR="$SITE_DIR/jsgames-shared"
 RELEASE_PATH="$RELEASES_DIR/$RELEASE_ID"
 
 echo "Deploying release $RELEASE_ID"
 
-ssh profgarrett@excel.fun "mkdir -p $RELEASE_PATH/sql $RELEASE_PATH/build $SHARED_DIR"
+ssh $SSH_HOST "mkdir -p $RELEASE_PATH/sql $RELEASE_PATH/build $SHARED_DIR"
 
 # Copy build files into the new release. The OLD release -- and the pm2 process still
 # reading from it -- is untouched by any of this.
-scp -r -C -q sql profgarrett@excel.fun:"$RELEASE_PATH/"
-scp -r -C -q build profgarrett@excel.fun:"$RELEASE_PATH/"
+scp -r -C -q sql $SSH_HOST:"$RELEASE_PATH/"
+scp -r -C -q build $SSH_HOST:"$RELEASE_PATH/"
 
 # Dreamhost setup for Nginx
 #
@@ -127,24 +130,27 @@ scp -r -C -q build profgarrett@excel.fun:"$RELEASE_PATH/"
 # sha256sum on the Linux server, shasum -a 256 locally (macOS has no sha256sum).
 # `|| true` because a missing remote file is normal on a first deploy and a non-zero
 # exit here would trip `set -e`.
-NGINX_LOCAL="dreamhost_config/nginx/excel.fun/settings.conf"
-NGINX_HASH_BEFORE=$(ssh profgarrett@excel.fun "sha256sum ~/nginx/excel.fun/settings.conf 2>/dev/null | cut -c1-64" || true)
+NGINX_LOCAL="dreamhost_config/nginx/$NGINX_SITE/settings.conf"
+NGINX_HASH_BEFORE=$(ssh $SSH_HOST "sha256sum ~/nginx/$NGINX_SITE/settings.conf 2>/dev/null | cut -c1-64" || true)
 NGINX_HASH_AFTER=$(shasum -a 256 "$NGINX_LOCAL" | cut -c1-64)
 
-ssh profgarrett@excel.fun "rm -rf ~/nginx/excel.fun; rm -rf ~/nginx/; mkdir ~/nginx; mkdir ~/nginx/excel.fun"
-scp -r -C -q "$NGINX_LOCAL" profgarrett@excel.fun:~/nginx/excel.fun/
+# Replace ONLY this site's folder. ~/nginx/ also holds ~/nginx/$OLD_DOMAIN (the redirect
+# installed by deploy_redirect.sh); wiping all of ~/nginx/ here, as this script once did,
+# would silently delete that redirect on every deploy.
+ssh $SSH_HOST "rm -rf ~/nginx/$NGINX_SITE && mkdir -p ~/nginx/$NGINX_SITE"
+scp -r -C -q "$NGINX_LOCAL" $SSH_HOST:~/nginx/$NGINX_SITE/
 
 # Copy pm2 watchdog script to server. ~/cronlogs is where its crontab lines log to --
 # NOT ~/logs, which DreamHost owns and this user cannot write (see pm2-check.sh).
-scp -C -q dreamhost_config/cron/pm2-check.sh profgarrett@excel.fun:~/pm2-check.sh
-ssh profgarrett@excel.fun "chmod +x ~/pm2-check.sh && mkdir -p ~/cronlogs"
+scp -C -q dreamhost_config/cron/pm2-check.sh $SSH_HOST:~/pm2-check.sh
+ssh $SSH_HOST "chmod +x ~/pm2-check.sh && mkdir -p ~/cronlogs"
 
 # Copy package files into the release. Needed both to (maybe) run npm ci and to hash
 # the lockfile below. The lockfile MUST ship with package.json -- without it the server
 # would re-resolve every dependency on its own and drift from the tree tested locally,
 # which is what produced the ERESOLVE eslint conflict, back when both lived at
 # excel.fun/ instead of inside a release.
-scp -C -q package.json package-lock.json profgarrett@excel.fun:"$RELEASE_PATH/"
+scp -C -q package.json package-lock.json $SSH_HOST:"$RELEASE_PATH/"
 
 # ---------------------------------------------------------------------------------
 # node_modules: skip npm ci when the lockfile hasn't changed since a previous deploy.
@@ -168,19 +174,19 @@ echo "Lockfile hash: $LOCK_HASH"
 
 # Written as an `if`, not `[ -d ... ] || ssh ...`: a false `[ -d ]` over ssh returns
 # non-zero and would trip `set -e` as the last statement of a chain.
-if ssh profgarrett@excel.fun "[ -d $NM_DIR ]"; then
+if ssh $SSH_HOST "[ -d $NM_DIR ]"; then
 	echo "  Dependencies unchanged since a previous deploy -- reusing $NM_DIR, skipping npm ci."
-	ssh profgarrett@excel.fun "cd $RELEASE_PATH && ln -sfn $NM_LINK node_modules"
+	ssh $SSH_HOST "cd $RELEASE_PATH && ln -sfn $NM_LINK node_modules"
 else
 	echo "  New or first-seen dependency set -- running npm ci (normally the slowest step here)."
 	# npm ci wipes node_modules and installs exactly what the lockfile pins, so a
 	# stale tree can never accumulate. --omit=dev skips eslint/webpack/React, which
 	# the running server never loads.
-	ssh profgarrett@excel.fun "cd $RELEASE_PATH && npm ci --omit=dev"
+	ssh $SSH_HOST "cd $RELEASE_PATH && npm ci --omit=dev"
 	# Relocate the freshly-installed tree into the shared, hash-named location and
 	# symlink it back in. This is what lets the *next* deploy skip npm ci, if its
 	# lockfile hashes the same as this one's.
-	ssh profgarrett@excel.fun "mkdir -p $DEPS_DIR && mv $RELEASE_PATH/node_modules $NM_DIR && cd $RELEASE_PATH && ln -sfn $NM_LINK node_modules"
+	ssh $SSH_HOST "mkdir -p $DEPS_DIR && mv $RELEASE_PATH/node_modules $NM_DIR && cd $RELEASE_PATH && ln -sfn $NM_LINK node_modules"
 fi
 
 # One-time migration: deploys before this release scheme left `jsgames` as a real
@@ -190,7 +196,7 @@ fi
 # old scheme -- clear it right here, immediately before the swap, so `public`/`app.js`
 # are dangling for a couple of shell commands on this one migration deploy rather than
 # for the whole copy + npm ci window above. Skipped once `jsgames` is already a symlink.
-ssh profgarrett@excel.fun '[ -L excel.fun/jsgames ] || [ ! -e excel.fun/jsgames ] || rm -rf excel.fun/jsgames'
+ssh $SSH_HOST "[ -L $SITE_DIR/jsgames ] || [ ! -e $SITE_DIR/jsgames ] || rm -rf $SITE_DIR/jsgames"
 
 # ---------------------------------------------------------------------------------
 # Atomic swap. GNU coreutils' `ln -sfn` creates the new symlink under a temp name and
@@ -198,19 +204,44 @@ ssh profgarrett@excel.fun '[ -L excel.fun/jsgames ] || [ ! -e excel.fun/jsgames 
 # nothing. `public` and `app.js` are unchanged -- they still point through
 # jsgames/build/..., so repointing `jsgames` itself IS the swap.
 # ---------------------------------------------------------------------------------
-ssh profgarrett@excel.fun "cd excel.fun; ln -sfn jsgames-releases/$RELEASE_ID jsgames"
-ssh profgarrett@excel.fun "cd excel.fun; rm -f public; ln -s jsgames/build/public/ public"
-ssh profgarrett@excel.fun "cd excel.fun; rm -f app.js; ln -s jsgames/build/server/app.js app.js"
+ssh $SSH_HOST "cd $SITE_DIR; ln -sfn jsgames-releases/$RELEASE_ID jsgames"
+# A newly added DreamHost site may have a real (empty) public/ directory, which
+# `rm -f` cannot remove and `ln -s` would nest a link inside. Remove it if empty; stop
+# if it holds anything, rather than delete files nobody has looked at.
+if ! ssh $SSH_HOST "cd $SITE_DIR; if [ -d public ] && [ ! -L public ]; then rmdir public; fi"; then
+	echo "ERROR: ~/$SITE_DIR/public on the server is a real directory with files in it."
+	echo "Look at it, move it aside, and run ./deploy.sh again."
+	exit 1
+fi
+ssh $SSH_HOST "cd $SITE_DIR; rm -f public; ln -s jsgames/build/public/ public"
+ssh $SSH_HOST "cd $SITE_DIR; rm -f app.js; ln -s jsgames/build/server/app.js app.js"
 
 # Clean logs
-ssh profgarrett@excel.fun "cd excel.fun; rm -f log.txt"
+ssh $SSH_HOST "cd $SITE_DIR; rm -f log.txt"
 
 # Reload pm2 so the new build is the code that is actually running.
 #
-# `reload` restarts in place (zero downtime, no 502 window); the `||` covers the first
-# deploy, when there is no jsgames process to reload yet.
-ssh profgarrett@excel.fun "pm2 reload jsgames --update-env || pm2 start excel.fun/app.js --name jsgames"
-ssh profgarrett@excel.fun "pm2 save"
+# `reload` restarts in place (zero downtime, no 502 window). But pm2 remembers the
+# script path it was STARTED with, and reload keeps it: after the move from excel.fun,
+# a plain reload would keep running ~/excel.fun/app.js -- the old release -- while every
+# check below still passed. So if the running process points anywhere other than this
+# site's app.js, delete it and start it from the right path. That costs a few seconds
+# of downtime, once. With no jsgames process at all (first deploy), just start it.
+ssh $SSH_HOST bash -s -- "$SITE_DIR" <<'REMOTE_EOF'
+set -e
+want="$HOME/$1/app.js"
+if ! pm2 describe jsgames > /dev/null 2>&1; then
+	echo "  pm2: no jsgames process yet, starting $want"
+	pm2 start "$want" --name jsgames
+elif pm2 describe jsgames | grep -qF "$want"; then
+	pm2 reload jsgames --update-env
+else
+	echo "  pm2: jsgames was running a different app.js; restarting it from $want"
+	pm2 delete jsgames
+	pm2 start "$want" --name jsgames
+fi
+pm2 save
+REMOTE_EOF
 
 
 # Verify that the process now answering requests is the one we just deployed.
@@ -225,12 +256,12 @@ echo ""
 echo "Verifying deploy..."
 sleep 3
 
-if ssh profgarrett@excel.fun "curl -sS -m 10 -f http://127.0.0.1:9000/api/health > /dev/null"; then
+if ssh $SSH_HOST "curl -sS -m 10 -f http://127.0.0.1:9000/api/health > /dev/null"; then
 	echo "  OK: /api/health returned 200 (new server is up, database is reachable)."
 else
 	echo "  WARNING: /api/health did not return 200."
 	echo "  The old process may still be running, or mysql is down. Check with:"
-	echo "    ssh profgarrett@excel.fun 'pm2 list; pm2 logs jsgames --lines 50'"
+	echo "    ssh $SSH_HOST 'pm2 list; pm2 logs jsgames --lines 50'"
 	echo "  jsgames still points at release $RELEASE_ID. To go back to the previous one:"
 	echo "    ./rollback.sh"
 fi
@@ -239,7 +270,7 @@ fi
 # process boot" marker: if it does not match the bundle in build/public, the running
 # process is older than the files on disk and the reload above did not take.
 echo "  Server reports:"
-ssh profgarrett@excel.fun "curl -sS -m 10 http://127.0.0.1:9000/api/version; echo"
+ssh $SSH_HOST "curl -sS -m 10 http://127.0.0.1:9000/api/version; echo"
 echo "  Local build:  $(ls build/public/ | grep -E '^main\..*\.js$' | head -1)"
 
 # ---------------------------------------------------------------------------------
@@ -256,7 +287,7 @@ echo "  Local build:  $(ls build/public/ | grep -E '^main\..*\.js$' | head -1)"
 echo ""
 echo "Verifying pm2 watchdog..."
 
-if ssh profgarrett@excel.fun bash -s <<'REMOTE_EOF'
+if ssh $SSH_HOST bash -s <<'REMOTE_EOF'
 problems=0
 warn() { echo "  WARNING: $*"; problems=1; }
 
@@ -318,10 +349,10 @@ fi
 # ---------------------------------------------------------------------------------
 echo ""
 echo "Pruning old releases (keeping last $KEEP_RELEASES)..."
-ssh profgarrett@excel.fun "cd $RELEASES_DIR && ls -1t | tail -n +$((KEEP_RELEASES + 1)) | xargs -r rm -rf"
+ssh $SSH_HOST "cd $RELEASES_DIR && ls -1t | tail -n +$((KEEP_RELEASES + 1)) | xargs -r rm -rf"
 
 echo "Pruning unreferenced node_modules caches..."
-ssh profgarrett@excel.fun bash -s -- "$RELEASES_DIR" "$SHARED_DIR" <<'REMOTE_EOF'
+ssh $SSH_HOST bash -s -- "$RELEASES_DIR" "$SHARED_DIR" <<'REMOTE_EOF'
 set -e
 releases_dir="$1"
 shared_dir="$2"
@@ -394,7 +425,7 @@ while [ "$(date +%s)" -lt "$DEADLINE" ]; do
 	# Written as an `if` rather than `[ ... ] && break`: as the last statement in the
 	# loop body, a failed `&&` returns non-zero and `set -e` would kill the script on
 	# the very first miss.
-	LIVE_CONF=$(curl -sS -m 10 -I https://excel.fun/index.html 2>/dev/null \
+	LIVE_CONF=$(curl -sS -m 10 -I "$SITE_URL/index.html" 2>/dev/null \
 		| tr -d '\r' | awk -F': ' 'tolower($1)=="x-conf-version"{print $2}' || true)
 
 	if [ "$LIVE_CONF" = "$WANT_CONF" ]; then
@@ -419,12 +450,12 @@ echo "  OK: nginx reloaded, serving config $WANT_CONF"
 # $scheme is 'http' for every request and block 0 becomes an infinite redirect loop.
 # curl does not follow redirects without -L, so a loop shows up here as a plain 301
 # rather than hanging.
-REDIRECT_CODE=$(curl -sS -m 10 -o /dev/null -w '%{http_code}' http://excel.fun/ || true)
+REDIRECT_CODE=$(curl -sS -m 10 -o /dev/null -w '%{http_code}' "http://${SITE_URL#https://}/" || true)
 
 if [ "$REDIRECT_CODE" = "301" ]; then
-	echo "  OK: http://excel.fun/ redirects to https (301)"
+	echo "  OK: http://${SITE_URL#https://}/ redirects to https (301)"
 else
-	echo "  WARNING: http://excel.fun/ returned '${REDIRECT_CODE:-no response}', expected 301."
+	echo "  WARNING: http://${SITE_URL#https://}/ returned '${REDIRECT_CODE:-no response}', expected 301."
 	echo "  See block 0 of $NGINX_LOCAL. If \$scheme is not truthful on this host,"
 	echo "  change the condition to: if (\$http_x_forwarded_proto = http)"
 fi

@@ -223,6 +223,10 @@ export default function AdminContainer(): ReactElement {
 						<Button variant='outline-info'>Traffic</Button>
 					</Link>
 					{' '}
+					<Link to='/admin/semester'>
+						<Button variant='outline-info'>Semester report</Button>
+					</Link>
+					{' '}
 					<Link to='/admin/nicknames'>
 						<Button variant='outline-info'>Nicknames</Button>
 					</Link>

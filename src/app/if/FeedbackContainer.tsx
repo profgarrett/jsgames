@@ -226,7 +226,7 @@ export default function FeedbackContainer() {
 			<Container fluid>
 				<Navbar bg='dark' variant='dark'>
 					<Container fluid>
-						<Navbar.Brand href='/'>Excel.fun</Navbar.Brand>
+						<Navbar.Brand href='/'>Nathan Garrett's Books</Navbar.Brand>
 					</Container>
 				</Navbar>
 				<Breadcrumb>

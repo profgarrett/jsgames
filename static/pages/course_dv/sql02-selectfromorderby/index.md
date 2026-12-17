@@ -102,9 +102,9 @@ There are many online resources that can help you learn SQL.
 
 - [YouTube: How to filter with WHERE](https://www.youtube.com/watch?v=4Uv0o8IBqw0)
 
-## Excel.fun
+## This site
 
-Go to [Excel.fun](https://excel.fun)
+Go to [books.profgarrett.com](https://books.profgarrett.com)
 
 Complete the following tutorials:
 

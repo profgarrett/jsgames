@@ -157,6 +157,7 @@ async function run_mysql_query(sql: string, values?: Array<any>): Promise<Array<
 			user: MYSQL_USER,
 			password: MYSQL_PASSWORD,
 			database: MYSQL_DATABASE,
+			allowPublicKeyRetrieval: true 
 		});
 
 		if(MYSQL_DEBUG_QUERIES) {

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Deploy to excel.fun
+# Build for deploy.sh (see deploy_config.sh for where it goes)
 # Must be done through bash/zsh to have access to scp
 
 set -e  # Exit on any error
@@ -95,39 +95,6 @@ if [ "$PAGES_ONLY" = true ]; then
 	exit 0
 fi
 
-# Copy the wasm for sql into the local static folder, but ONLY when it differs.
-# This keeps the static version in sync with the build version.
-#
-# Why the comparison: an unconditional cp rewrote static/sql-wasm.js and
-# static/sql-wasm.wasm on every single build for no reason -- the contents are the same
-# vendored bytes on all but the rare build that follows an sql.js upgrade.
-#
-# It was not free, either. `cp -p` carries the SOURCE file's mode through, and the copy
-# in node_modules is executable, so every build re-stamped that mode onto two files
-# fix-static-permissions.sh (which runs just above) had already normalised to 644. Hence
-# the standing `mode change 100755 => 100644` on a vendored binary in git status -- a
-# diff nobody made, on a file nobody edited, sitting in front of every real diff.
-#
-# cmp -s is quiet and also returns non-zero when the destination is missing, so a first
-# build still copies. Written as `if !` rather than `cmp ... || cp ...` because a
-# trailing failed test would trip set -e.
-for wasm_src in node_modules/sql.js/dist/sql-wasm.*; do
-	wasm_dest="static/$(basename "$wasm_src")"
-
-	if cmp -s "$wasm_src" "$wasm_dest"; then
-		continue
-	fi
-
-	cp -p "$wasm_src" "$wasm_dest"
-
-	# Undo the mode that came along with -p. fix-static-permissions.sh has already run
-	# by this point, so without this the freshly copied file ships with whatever mode
-	# sql.js chose rather than the 644 this repo standardises on -- and the phantom diff
-	# above comes straight back.
-	chmod 644 "$wasm_dest"
-	echo "Updated $wasm_dest from sql.js"
-done
-
 # Copy static files into build folder.
 #
 # -p preserves mtimes. 
@@ -135,8 +102,36 @@ mkdir build/public/static
 cp -rp static/* build/public/static/
 cp -p static/favicon.ico build/public/favicon.ico
 cp -p secret.distribution.js build/server/secret.js
-cp -p node_modules/sql.js/dist/sql-wasm.* build/public/static/
 cp -p static/favicon.svg build/public/favicon.svg
+
+# sql.js: copy the browser's two files into a folder named after the installed version,
+# build/public/static/sqljs/<version>/. The bundle asks for exactly that folder: webpack
+# baked the same version in from the same helper (src/shared/sqljsPaths.ts explains why
+# the version is in the URL). Nothing about sql.js is kept in static/ any more.
+#
+# cp without -p: the files in node_modules are executable, and this repo ships 644.
+SQLJS_VERSION=$(node src/server/sqljsInstalled.js)
+SQLJS_OUT="build/public/static/sqljs/$SQLJS_VERSION"
+mkdir -p "$SQLJS_OUT"
+for f in sql-wasm.js sql-wasm.wasm; do
+	if [ ! -s "node_modules/sql.js/dist/$f" ]; then
+		echo "BUILD FAILED: node_modules/sql.js/dist/$f is missing. Run npm ci."
+		rm -rf build
+		exit 1
+	fi
+	cp "node_modules/sql.js/dist/$f" "$SQLJS_OUT/$f"
+	chmod 644 "$SQLJS_OUT/$f"
+done
+
+# The bundle and the copied folder must name the same version. They come from the same
+# helper in the same run, so this only fails if node_modules changed mid-build -- but a
+# mismatch would break every SQL exercise, so check rather than assume.
+if ! grep -qF "\"$SQLJS_VERSION\"" build/public/main.*.js; then
+	echo "BUILD FAILED: the webpack bundle does not contain sql.js version $SQLJS_VERSION."
+	rm -rf build
+	exit 1
+fi
+echo "sql.js $SQLJS_VERSION -> /static/sqljs/$SQLJS_VERSION/"
 
 # Used to detect if a stale cache is present.
 node build_metajson.js

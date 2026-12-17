@@ -21,13 +21,16 @@ import { nocache, log_error, session_refresh, session_initialize, build_api_erro
 
 
 import type { Request, Response, NextFunction } from 'express';
+import { SQLJS_URL_ROOT, SQLJS_FILES } from '../shared/sqljsPaths';
+// @ts-ignore -- plain CommonJS, shared with the webpack configs and build.sh
+import { sqljsDistDir, sqljsVersion } from './sqljsInstalled';
 // import type { Connection } from 'mysql';
 
 const app = express();
 
 // Trust the proxy. Required both in development and on DreamHost, where nginx sits in
 // front of this daemon and forwards the real scheme and client IP in X-Forwarded-*
-// headers. See the /api/ location block in dreamhost_config/nginx/excel.fun/settings.conf.
+// headers. See the /api/ location block in dreamhost_config/nginx/books.profgarrett.com/settings.conf.
 app.set('trust proxy', 1)
 
 /*
@@ -43,7 +46,7 @@ app.set('trust proxy', 1)
 	calls, and 301'ing an XHR POST is actively harmful: fetch follows the redirect but
 	rewrites the method to GET, so the body is silently dropped.
 
-	Enforcement now lives in block 0 of dreamhost_config/nginx/excel.fun/settings.conf,
+	Enforcement now lives in block 0 of dreamhost_config/nginx/books.profgarrett.com/settings.conf,
 	at server level, so it runs before location matching and covers every path. HSTS is
 	set there too, so after the first visit the browser never tries http again.
 */
@@ -130,6 +133,10 @@ app.use('/api/admin', app_admin);
 // pageviews rather than managing users and sections.
 import { app_traffic } from './app_traffic';
 app.use('/api/admin/traffic', app_traffic);
+
+// End-of-semester usage report (admin only). See app_semester.ts.
+import { app_semester } from './app_semester';
+app.use('/api/admin/semester', app_semester);
 
 // Also mounted under /api/admin as its own router. app_admin has no /nicknames
 // route, so express falls through to this one.
@@ -377,6 +384,16 @@ const staticRoots = (DEBUG
 		path.resolve(__dirname, '../../static'),
 	]
 ).filter((candidate) => fs.existsSync(candidate));
+
+// sql.js, at its versioned URL (src/shared/sqljsPaths.ts), straight from node_modules.
+// In production nginx serves /static/ off disk and this never runs; build.sh copies
+// the same two files to build/public/static/sqljs/<version>/. In development this is
+// what makes the URL work without a build, and it can never serve a stale copy.
+app.use(SQLJS_URL_ROOT + '/' + sqljsVersion(), (req: Request, res: Response, next: NextFunction) => {
+	const file = req.path.replace(/^\//, '');
+	if (!SQLJS_FILES.includes(file)) return next();
+	res.sendFile(path.join(sqljsDistDir(), file));
+});
 
 for (const staticRoot of staticRoots) {
 	app.use('/static', express.static(staticRoot));

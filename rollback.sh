@@ -1,5 +1,5 @@
 #!/bin/bash
-# Roll back excel.fun to a previously deployed release.
+# Roll back the site (see deploy_config.sh) to a previously deployed release.
 #
 # Full deploys (./deploy.sh) keep the last few builds under jsgames-releases/, each
 # with its node_modules already installed or symlinked to a shared install matching its
@@ -12,12 +12,15 @@
 
 set -e
 
+# SSH_HOST, SITE_DIR
+source "$(dirname "$0")/deploy_config.sh"
+
 if [ -z "$1" ]; then
 	echo "Current release:"
-	ssh profgarrett@excel.fun "readlink excel.fun/jsgames"
+	ssh $SSH_HOST "readlink $SITE_DIR/jsgames"
 	echo ""
 	echo "Available releases (newest first):"
-	ssh profgarrett@excel.fun "cd excel.fun/jsgames-releases && ls -1t"
+	ssh $SSH_HOST "cd $SITE_DIR/jsgames-releases && ls -1t"
 	echo ""
 	echo "Usage: $0 <release-id>"
 	exit 0
@@ -27,26 +30,26 @@ RELEASE_ID="$1"
 
 # Written as an `if`, not `[ -d ... ] || ...`: a false `[ -d ]` over ssh returns
 # non-zero and would trip `set -e` as the last statement of a chain.
-if ! ssh profgarrett@excel.fun "[ -d excel.fun/jsgames-releases/$RELEASE_ID ]"; then
-	echo "ERROR: excel.fun/jsgames-releases/$RELEASE_ID does not exist on the server."
+if ! ssh $SSH_HOST "[ -d $SITE_DIR/jsgames-releases/$RELEASE_ID ]"; then
+	echo "ERROR: $SITE_DIR/jsgames-releases/$RELEASE_ID does not exist on the server."
 	echo "Run ./rollback.sh with no arguments to list what's available."
 	exit 1
 fi
 
 echo "Rolling back to $RELEASE_ID..."
-ssh profgarrett@excel.fun "cd excel.fun; ln -sfn jsgames-releases/$RELEASE_ID jsgames"
-ssh profgarrett@excel.fun "pm2 reload jsgames --update-env"
-ssh profgarrett@excel.fun "pm2 save"
+ssh $SSH_HOST "cd $SITE_DIR; ln -sfn jsgames-releases/$RELEASE_ID jsgames"
+ssh $SSH_HOST "pm2 reload jsgames --update-env"
+ssh $SSH_HOST "pm2 save"
 
 echo ""
 echo "Verifying..."
 sleep 3
 
-if ssh profgarrett@excel.fun "curl -sS -m 10 -f http://127.0.0.1:9000/api/health > /dev/null"; then
+if ssh $SSH_HOST "curl -sS -m 10 -f http://127.0.0.1:9000/api/health > /dev/null"; then
 	echo "  OK: /api/health returned 200 (release $RELEASE_ID is up, database is reachable)."
 else
 	echo "  WARNING: /api/health did not return 200. Check:"
-	echo "    ssh profgarrett@excel.fun 'pm2 list; pm2 logs jsgames --lines 50'"
+	echo "    ssh $SSH_HOST 'pm2 list; pm2 logs jsgames --lines 50'"
 fi
 
 echo ""

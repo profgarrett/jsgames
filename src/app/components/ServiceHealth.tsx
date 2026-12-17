@@ -58,7 +58,7 @@ export default function ServiceHealthBanner({ action = 'sign in' }: { action?: s
 	if(health.state === 'unreachable') {
 		return (
 			<Alert variant='warning'>
-				<strong>We can&apos;t reach Excel.fun right now.</strong>{' '}
+				<strong>We can&apos;t reach the site right now.</strong>{' '}
 				Check your internet connection. If you are online, the site may be restarting &mdash;
 				please try again in a few minutes.
 			</Alert>

@@ -78,7 +78,7 @@ export default function ProfileContainer() {
             <Container fluid>
 				<Navbar bg='dark' variant='dark'>
 					<Container fluid>
-						<Navbar.Brand href='/'>Excel.fun</Navbar.Brand>
+						<Navbar.Brand href='/'>Nathan Garrett's Books</Navbar.Brand>
 					</Container>
 				</Navbar>
                 <ForceLogin />

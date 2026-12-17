@@ -1,6 +1,6 @@
 /*
 	The signed-in student's study data for the book pages: their marks and
-	reading time per chapter (GET /api/study/dashboard), and their Excel.fun
+	reading time per chapter (GET /api/study/dashboard), and their
 	tutorial progress (grades plus attempts in progress).
 
 	Both hooks do nothing for visitors and fail silently: the book stays
