@@ -1,6 +1,6 @@
 import React, { ReactElement, useEffect, useState } from 'react';
 import { Container, Breadcrumb, Row, Col } from 'react-bootstrap';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 import { Message, Loading } from '../components/Misc';
 import ForceLogin from '../components/ForceLogin';

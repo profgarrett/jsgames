@@ -9,7 +9,7 @@ import { IfLevelPagelessSchema } from '../../shared/IfLevelSchema';
 
 import { DEMO_MODE } from '../configuration';
 
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 type PropsType = {
 	levels: Array<IfLevelPagelessSchema>

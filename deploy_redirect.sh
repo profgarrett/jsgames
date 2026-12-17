@@ -79,12 +79,27 @@ for u in "http://$OLD_DOMAIN/" "http://www.$OLD_DOMAIN/" "https://www.$OLD_DOMAI
 	echo "  $u -> $code"
 done
 
-# Let's Encrypt renewal path must NOT redirect, or the excel.fun certificate stops
-# renewing and https://excel.fun breaks in ~90 days.
-ACME=$(curl -sS -m 10 -o /dev/null -w '%{http_code}' "http://$OLD_DOMAIN/.well-known/acme-challenge/deploy-check" || true)
-if [ "$ACME" = "404" ]; then
-	echo "  OK: /.well-known/acme-challenge/ is not redirected (404), so certificate renewal still works"
-else
-	echo "  WARNING: /.well-known/acme-challenge/ returned $ACME, expected 404."
-	echo "  The excel.fun certificate may fail to renew."
-fi
+# Let's Encrypt renewal path must NOT go to books.profgarrett.com, or the excel.fun
+# certificate stops renewing and https://excel.fun breaks in ~90 days. Over plain http
+# DreamHost's own HTTPS setting answers 301 to the same path on https://excel.fun;
+# Let's Encrypt follows that, so it is fine. What matters is where it ends up.
+ACME_PATH="/.well-known/acme-challenge/deploy-check"
+ACME_HTTP=$(curl -sS -m 10 -o /dev/null -w '%{http_code} %{redirect_url}' "http://$OLD_DOMAIN$ACME_PATH" 2>/dev/null || echo "no response")
+ACME_HTTPS=$(curl -sS -m 10 -o /dev/null -w '%{http_code} %{redirect_url}' "https://$OLD_DOMAIN$ACME_PATH" 2>/dev/null || echo "no response")
+echo "  http  $ACME_PATH -> $ACME_HTTP"
+echo "  https $ACME_PATH -> $ACME_HTTPS"
+
+case "$ACME_HTTP $ACME_HTTPS" in
+	*"${SITE_URL#https://}"*)
+		echo "  WARNING: the Let's Encrypt path is redirected to ${SITE_URL#https://}."
+		echo "  The excel.fun certificate will fail to renew. Check the .well-known exception in"
+		echo "  dreamhost_config/nginx/$OLD_DOMAIN/settings.conf."
+		;;
+	*)
+		if [ "${ACME_HTTPS%% *}" = "404" ]; then
+			echo "  OK: the Let's Encrypt path stays on $OLD_DOMAIN, so certificate renewal still works"
+		else
+			echo "  WARNING: https $ACME_PATH returned '${ACME_HTTPS}', expected 404. Check it by hand."
+		fi
+		;;
+esac

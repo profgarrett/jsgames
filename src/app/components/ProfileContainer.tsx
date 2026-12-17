@@ -3,7 +3,7 @@ import Container from 'react-bootstrap/Container';
 import { Alert, Row, Col, Navbar } from 'react-bootstrap';
 import { ProfileChange } from './ProfileChange';
 import { Loading } from './Misc';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import ForceLogin from './ForceLogin';
 
 //import 'url-search-params-polyfill';

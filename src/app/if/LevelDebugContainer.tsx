@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Container, Card, Row, Col, Breadcrumb, Button  } from 'react-bootstrap';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router';
 import LevelDebug from './LevelDebug';
 import ForceLogin from '../components/ForceLogin';
 import { Message, Loading } from '../components/Misc';

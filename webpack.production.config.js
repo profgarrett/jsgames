@@ -3,6 +3,16 @@ const webpack = require('webpack');
 
 const TerserPlugin = require('terser-webpack-plugin');
 
+// BugSnag's browser key, from the same file build.sh ships as the server's secret.js.
+// Missing file or key = no browser error reporting (see src/app/bugsnag.ts).
+const BUGSNAG_REACT_API_KEY = (() => {
+	try {
+		return require('./secret.distribution.js').BUGSNAG_REACT_API_KEY || '';
+	} catch {
+		return '';
+	}
+})();
+
 // Local build timestamp, YYYYMMDD-HHMMSS. Embedded in the bundle filename so a
 // deployed build can be dated at a glance without opening meta.json.
 const BUILD_DT = (() => {
@@ -70,7 +80,9 @@ module.exports = {
 		}),
 		
 		new webpack.DefinePlugin({
-			'process.env.NODE_ENV': JSON.stringify('production')
+			'process.env.NODE_ENV': JSON.stringify('production'),
+			'__BUGSNAG_REACT_API_KEY__': JSON.stringify(BUGSNAG_REACT_API_KEY),
+			'__BUILD_DT__': JSON.stringify(BUILD_DT)
 		})
 	],
 	

@@ -166,7 +166,7 @@ router.post('/passwordresetrequest',
 You have requested a password reset on books.profgarrett.com
 Please use the link below to reset your password.
 
-https://excel.fun/password/?passwordreset=${code}
+https://books.profgarrett.com/password/?passwordreset=${code}
 
 
 Thank you for using my website! If you have any questions, feel free to email me.

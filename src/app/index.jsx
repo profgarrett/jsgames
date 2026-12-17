@@ -1,14 +1,17 @@
+// First: starts BugSnag (production builds only) before anything else runs.
+import { BugsnagErrorBoundary } from './bugsnag';
+
 import React from 'react';
 import { useEffect } from 'react';
 import ReactDOM from 'react-dom/client';
-import { BrowserRouter, Navigate, Route, Routes, useRouteError } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useRouteError } from 'react-router';
 
 // Import app components.
 import LoginContainer from './components/LoginContainer.tsx';
 import ProfileContainer from './components/ProfileContainer.tsx';
 import Logout from './components/Logout';
 import PasswordContainer from './components/PasswordContainer.tsx';
-import ErrorBoundary from './components/ErrorBoundary.jsx';
+import ErrorBoundary, { ErrorFallback } from './components/ErrorBoundary.jsx';
 import LevelDebugContainer from './if/LevelDebugContainer.tsx';
 import LevelListContainer from './if/LevelListContainer.tsx';
 import LevelPlayContainer from './if/LevelPlayContainer';
@@ -61,9 +64,14 @@ document.addEventListener('DOMContentLoaded', function() {
     loadGtag();
 });
 
+// A crash anywhere in the app shows the "Something went wrong" screen instead of a blank
+// page. In production BugSnag's boundary also reports it; elsewhere the plain one logs it.
+const RootErrorBoundary = BugsnagErrorBoundary || ErrorBoundary;
+
 function renderApp() {
 	ReactDOM.createRoot(document.getElementById("root")).render(
 		<React.StrictMode>
+			<RootErrorBoundary FallbackComponent={ErrorFallback}>
 				<BrowserRouter>
 					<PageviewTracker />
 					<SiteHeader />
@@ -112,6 +120,7 @@ function renderApp() {
 						<Route path="/ifgame/feedback/create/:_code" element={<FeedbackRouter />} />
 					</Routes>
 				</BrowserRouter>
+			</RootErrorBoundary>
 		</React.StrictMode>
 	  );
 }

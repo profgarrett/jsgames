@@ -8,7 +8,7 @@ import RecentAnswerTable from './RecentAnswerTable';
 import { Message, Loading, IStringIndexJsonObject } from '../components/Misc';
 import Filter from './Filter';
 
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 import { IfLevelSchema } from '../../shared/IfLevelSchema';
 import ForceLogin from '../components/ForceLogin';

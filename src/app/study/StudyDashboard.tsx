@@ -1,5 +1,5 @@
 import React, { ReactElement, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { Button, Col, Form, Row, Table } from 'react-bootstrap';
 
 import { getJson, postJson } from '../components/Api';

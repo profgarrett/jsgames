@@ -1,7 +1,12 @@
 // Babel require-hook so `node --test` can load the project's .ts / .tsx / .js
 // sources directly, reusing the existing .babelrc (preset-typescript etc.).
 // Referenced via `node --require ./test/register.cjs` in the npm test script.
-require('@babel/register')({
+// Babel 8 ships @babel/register as an ES module, so require() returns
+// { default: register } rather than the function itself (Babel 7).
+const babelRegisterModule = require('@babel/register');
+const babelRegister = babelRegisterModule.default ?? babelRegisterModule;
+
+babelRegister({
 	extensions: ['.js', '.jsx', '.ts', '.tsx'],
 	// Only transpile our own source; leave node_modules alone.
 	ignore: [/node_modules/],

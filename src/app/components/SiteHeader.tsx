@@ -1,6 +1,6 @@
 import React, { ReactElement, useEffect, useState } from 'react';
 import { Container, Nav, Navbar, Row, Col } from 'react-bootstrap';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router';
 
 import { getUserFromBrowser } from './Authentication';
 import useBookHub from '../pages/useBookHub';

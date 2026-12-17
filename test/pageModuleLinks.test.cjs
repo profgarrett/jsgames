@@ -96,7 +96,7 @@ describe('resolvePageLinkSlug', () => {
 
 describe('extractModuleLinks', () => {
 	const COURSE_AIS_INDEX = [
-		'# Accounting Information Systems Textbook',
+		'# AIS Course Notes',
 		'',
 		'## Module 1: Excel Core Skills',
 		'',

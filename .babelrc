@@ -1,16 +1,24 @@
 {
 	"presets": [
 		"@babel/preset-env",
-		"@babel/preset-typescript",
-		"@babel/preset-react"
-	],
-	"plugins": [
-		/* REMOVE
-		"@babel/plugin-proposal-object-rest-spread",
-		"@babel/plugin-transform-flow-strip-types",
-		"@babel/plugin-proposal-class-properties",
-		"@babel/plugin-proposal-optional-chaining",
-		"@emotion"
+		/*
+			Babel 8 changed onlyRemoveTypeImports to true: an import is dropped only when
+			written as `import type`. This code base relies on Babel 7's behaviour of also
+			dropping imports used only as types (eg `import CSS from 'csstype'`, a package
+			with no JavaScript in it, and interface imports between our own files).
 		*/
+		[ "@babel/preset-typescript", { "onlyRemoveTypeImports": false } ]
+	],
+	"overrides": [
+		{
+			/*
+				Babel 8: preset-react turns on JSX parsing for every file it covers, and
+				preset-typescript no longer switches it off for .ts files. A generic arrow
+				in a .ts file, <T>(x: T) => x, then parses as a JSX tag. So JSX applies only
+				to the files that can contain it (.js, .jsx, .tsx).
+			*/
+			"exclude": "**/*.ts",
+			"presets": [ "@babel/preset-react" ]
+		}
 	]
 }

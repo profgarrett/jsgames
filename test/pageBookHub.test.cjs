@@ -59,7 +59,7 @@ See [dv40](dv40-colors/index) again before starting.
 - [ColorBrewer](https://colorbrewer2.org/)
 `;
 
-const AIS_HUB = `# Accounting Information Systems Textbook
+const AIS_HUB = `# AIS Course Notes
 
 ## Module 1: Excel Core Skills
 

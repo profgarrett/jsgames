@@ -87,7 +87,7 @@ describe('loginUrl', () => {
 
 describe('extractHubIntro', () => {
 	test('byline and description, stopping at the first module', () => {
-		const md = '# Accounting Information Systems Textbook\n\n**Nathan Garrett, PhD CPA**\n\n*Department of Accounting and Information Systems*\n\n*West Virginia University*\n\n\n\nThis course introduces students to AIS. We start by covering key Excel skills,\nand then move into AIS topics.\n\n\n## Module 1: Excel Core Skills\n\nNot this.';
+		const md = '# AIS Course Notes\n\n**Nathan Garrett, PhD CPA**\n\n*Department of Accounting and Information Systems*\n\n*West Virginia University*\n\n\n\nThis course introduces students to AIS. We start by covering key Excel skills,\nand then move into AIS topics.\n\n\n## Module 1: Excel Core Skills\n\nNot this.';
 		assert.deepStrictEqual(extractHubIntro(md), {
 			byline: ['Nathan Garrett, PhD CPA', 'Department of Accounting and Information Systems', 'West Virginia University'],
 			paragraphs: ['This course introduces students to AIS. We start by covering key Excel skills, and then move into AIS topics.'],

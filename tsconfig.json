@@ -2,28 +2,21 @@
 	"$schema": "https://json.schemastore.org/tsconfig",
 	"display": "Excelfun React Application",
 
-	/* ts-node (used by `npm run startnode` via nodemon) must run the server as
-	   CommonJS. The top-level "module": "preserve" below is for type-checking
-	   the webpack-bundled client; if ts-node uses it, it treats src/server/*.ts
-	   as ESM, which breaks extensionless imports and .ts loading. */
-	"ts-node": {
-		"transpileOnly": true,
-		"compilerOptions": {
-			"module": "commonjs",
-			"moduleResolution": "node"
-		}
-	},
+	/* This file is for type checking only: npm run typecheck, editors and
+	   typescript-eslint. Nothing here affects the build (Babel and webpack compile
+	   the code) or the dev server (npm run startnode runs src/server/app.ts through
+	   tsx, which strips types with esbuild and ignores these module settings). */
 
 	"compilerOptions": {
 	  "lib": ["dom", "dom.iterable", "esnext"],
 	  "module": "preserve",
 	  "target": "es2015",
-	  "rootDir": "./src",
-  
-	  // Pin to node10 approach. 
-	   "ignoreDeprecations": "6.0",
-	   "moduleResolution": "node10",
-	   
+
+	  /* "bundler" matches how the code is actually resolved: webpack for the
+	     client, Babel + Node's CommonJS require for the server, both with
+	     extensionless imports. TypeScript 7 removed "node10"/"node". */
+	  "moduleResolution": "bundler",
+
 	  "allowJs": true,
 	  "allowSyntheticDefaultImports": true,
 	  "esModuleInterop": true,
@@ -36,6 +29,10 @@
 	  "skipLibCheck": true,
 	  "strict": true,
 	  "noImplicitAny": false
+	},
 
-	}
-  }
+	/* Type-check src/ (plus the sql/ migrations it imports). There is no rootDir:
+	   nothing is emitted, and with rootDir set to src/ every run stopped on TS6059
+	   for those sql/ imports. */
+	"include": ["src"]
+}

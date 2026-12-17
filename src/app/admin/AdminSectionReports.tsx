@@ -1,6 +1,6 @@
 import React, { ReactElement } from 'react';
 import { Card, Table } from 'react-bootstrap';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 import { iAdminSection } from './iAdmin';
 

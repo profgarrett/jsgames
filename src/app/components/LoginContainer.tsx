@@ -6,7 +6,7 @@ import { loadUserFromServer } from './Authentication';
 import { postJson } from './Api';
 import ServiceHealthBanner from './ServiceHealth';
 import { Loading } from './Misc';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router';
 
 // TODO: Fix Cache buster .s
 //import { CacheBuster } from './CacheBuster';

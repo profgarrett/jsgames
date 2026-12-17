@@ -1,5 +1,5 @@
 import React, { CSSProperties, ReactElement, ReactNode, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 import { IBookHub, currentWeekDate, sameSlug } from './PageBookHub';
 import { studyDay } from '../../shared/studySchedule';

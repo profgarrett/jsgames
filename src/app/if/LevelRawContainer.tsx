@@ -1,7 +1,7 @@
 import React, { ReactElement, useEffect, useState } from 'react';
 
 import Container from 'react-bootstrap/Container';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 import { Row, Col, Breadcrumb, Button  } from 'react-bootstrap';
 import { Message, Loading } from '../components/Misc';

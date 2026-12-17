@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="excel.fun" width="32" height="32"><rect width="32" height="32" rx="6" fill="#217346"/><path d="M222 836H60L72 905L241 944L264 1066Q301 1264 408.0 1353.0Q515 1442 693 1442Q784 1442 852 1421L813 1199H749L737 1311Q716 1332 681 1332Q628 1332 595.0 1278.5Q562 1225 538 1098L509 940H715L697 836H491L269 -436H0Z" fill="#FFFFFF" transform="translate(5.5806,21.8924) scale(0.011715,-0.011715) translate(0.00,0)"/><path d="M439 374 274 236Q238 205 218.5 183.5Q199 162 190.5 145.5Q182 129 182 104Q182 74 224 65L212 0H-9Q-25 13 -25 43Q-25 78 7.5 119.5Q40 161 112 221L396 460L194 850L108 875L119 940H418L583 615L685 700Q734 740 758.5 772.5Q783 805 783 836Q783 865 728 875L740 940H953Q974 924 974 897Q974 822 836 707L628 533L856 86L942 65L931 0H629Z" fill="#FFFFFF" transform="translate(5.5806,21.8924) scale(0.011715,-0.011715) translate(804.88,0)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" shape-rendering="crispEdges">
+  <title>Professor Garrett open book</title>
+  <rect width="64" height="64" fill="#032440"/>
+  <g id="book">
+    <g id="left">
+      <path fill="#F8EBD3" d="M8 11h4V8h8v3h5v2h4v3h2v10h-3v-2h-3v-3h-5v-2h-6v-3H8Z"/>
+      <path fill="#FFCC00" d="M7 19h3v1h3v2h5v2h5v2h4v3h3v27h-4v-2h-4v-2h-4v-2h-4v-2h-4v-2H7Z"/>
+    </g>
+    <use href="#left" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#left" transform="translate(64 0) scale(-1 1)"/>
+  </g>
+</svg>

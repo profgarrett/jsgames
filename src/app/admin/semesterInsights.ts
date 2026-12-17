@@ -138,7 +138,8 @@ export function build_insights( r: any ): iInsight[] {
 				text: `Activity peaked the week of ${fmt_date(peak.week)} with ${fmt_int(peak.users)} active students (${(peak.users / med).toFixed(1)}× a typical week).`,
 			});
 		}
-		const inner = weekly.slice(1, -1);
+		// Between the first week and the last busy week, so finals and the post-term tail don't count as breaks.
+		const inner = weekly.slice(1).filter(w => !r.active_end || w.week <= r.active_end);
 		const dips = inner.filter(w => med > 0 && w.users < med * 0.4);
 		if( dips.length > 0 ) {
 			out.push({

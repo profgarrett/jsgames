@@ -12,7 +12,7 @@ const {
 	parse_date, parse_id_list, add_days, days_between, shift_year, week_start,
 	tz_offset_minutes, local_midnight_utc, sql_utc, make_window,
 	offset_segments, local_sql, population_sql, median,
-	summarize_users, headline, series, engagement, effective_end, parse_username_list, PAGE_COURSE,
+	summarize_users, headline, series, engagement, effective_end, parse_username_list, PAGE_COURSE, S,
 } = require('../src/server/app_semester.ts');
 
 const { build_insights, fmt_change, fmt_hour } = require('../src/app/admin/semesterInsights.ts');
@@ -75,10 +75,21 @@ describe('time zone', () => {
 	});
 });
 
+describe('collation', () => {
+	test('S() pins a column to one collation', () => {
+		assert.strictEqual(S('u.username'), '(CONVERT(u.username USING utf8mb4) COLLATE utf8mb4_unicode_ci)');
+	});
+	test('population predicates compare usernames under the same collation', () => {
+		const p = population_sql('e.username', { idsections: [1], include_staff: false, exclude: [] });
+		assert.match(p.sql, /COLLATE utf8mb4_unicode_ci\) NOT IN/);
+		assert.match(p.sql, /xu\.username USING utf8mb4\) COLLATE utf8mb4_unicode_ci\) = \(CONVERT\(e\.username/);
+	});
+});
+
 describe('population_sql', () => {
 	test('always excludes some usernames, staff by default', () => {
 		const p = population_sql('e.username', { idsections: [], include_staff: false });
-		assert.match(p.sql, /e\.username NOT IN \(\?\)/);
+		assert.match(p.sql, /CONVERT\(e\.username USING utf8mb4\) COLLATE utf8mb4_unicode_ci\) NOT IN \(\?\)/);
 		assert.match(p.sql, /role <> 'student'/);
 		assert.ok(Array.isArray(p.values[0]) && p.values[0].length >= 1);
 	});

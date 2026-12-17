@@ -7,7 +7,7 @@ import ServiceHealthBanner from './ServiceHealth';
 
 import PasswordChange from './PasswordChange';
 import PasswordRequest from './PasswordRequest';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 //import 'url-search-params-polyfill';
 

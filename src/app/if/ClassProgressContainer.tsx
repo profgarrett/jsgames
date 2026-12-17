@@ -1,7 +1,7 @@
 import React, { ReactElement, useEffect, useState } from 'react';
 
 import { Container, Row, Col, Tabs, Tab, Breadcrumb, Navbar, DropdownButton, Dropdown, ButtonToolbar } from 'react-bootstrap';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 
 import { ClassProgressChart } from './ClassProgressChart';
 import  ClassProgressGrades, { iStudentNickname } from './ClassProgressGrades';

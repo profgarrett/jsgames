@@ -3,7 +3,7 @@
 #
 # Why: scp copies the source file's mode bits to the server. Any local file that
 # is mode 600 (common for files saved out of Preview, Zoom, downloads, or copied
-# from another machine) arrives on excel.fun as 600. Nginx runs as a different
+# from another machine) arrives on the host as 600. Nginx runs as a different
 # user than profgarrett, cannot read the file, and returns 403 Forbidden. This
 # is why *some* PNGs and JPGs fail while others in the same folder work.
 #

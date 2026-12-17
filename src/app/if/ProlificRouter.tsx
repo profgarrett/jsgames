@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { Container, Row, Col } from 'react-bootstrap';
 
 import { Message, Loading } from '../components/Misc';
@@ -12,7 +12,7 @@ import { postJson, getJson } from '../components/Api';
 	creation. This is /prolific.
 
 	The researcher gives Prolific a study URL of this shape:
-		https://excel.fun/prolific?level=testprolificstudy&section=STUDY1
+		https://pages.profgarrett.com/prolific?level=testprolificstudy&section=STUDY1
 	and Prolific appends its own participant-identifying parameters when a worker clicks
 	through:
 		&PROLIFIC_PID={{%PROLIFIC_PID%}}&STUDY_ID={{%STUDY_ID%}}&SESSION_ID={{%SESSION_ID%}}

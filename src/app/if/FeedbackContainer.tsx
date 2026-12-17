@@ -137,7 +137,7 @@ export default function FeedbackContainer() {
 		}, REFRESH_TIME_IN_MS);
 	};
 		 
-	const response_url = 'https://excel.fun/ifgame/feedback/create/' + encodeURIComponent(feedbackType);
+	const response_url = 'https://books.profgarrett.com/ifgame/feedback/create/' + encodeURIComponent(feedbackType);
 
 	const qr = feedbackType == '' 
 		? null 

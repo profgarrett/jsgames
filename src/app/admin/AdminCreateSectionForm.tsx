@@ -87,7 +87,7 @@ export default function AdminCreateSectionForm(props: AdminCreateSectionFormProp
 									type='text'
 									value={section.title}
 									maxLength={115}
-									placeholder='Accounting Information Systems'
+									placeholder='AIS Course Notes'
 									onChange={e => set_field('title', e.target.value)}
 									required
 								/>

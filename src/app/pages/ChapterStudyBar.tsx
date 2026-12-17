@@ -1,5 +1,5 @@
 import React, { ReactElement } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 import MarkIcon from '../study/MarkIcon';
 import { elementStatus, sessionUrl } from '../study/studyFormat';

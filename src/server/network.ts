@@ -7,6 +7,7 @@ import bcrypt from 'bcryptjs';
 import fs from 'fs';
 
 import cookieSession from 'cookie-session';
+import { report_error } from './bugsnag';
 
 interface IStringIndexJsonObject {
 	[key: string]: any
@@ -348,8 +349,11 @@ function serialize_error_for_log(arg: any): string {
 	return typeof maybe === 'string' ? maybe : String(arg);
 }
 
-// If we're not debugging, throw all errors to log file.
+// If we're not debugging, throw all errors to log file, and send real errors to BugSnag
+// (a no-op in development; see bugsnag.ts).
 const log_error = function (arg?: any) {
+	report_error(arg);
+
 	if(DEBUG) {
 		console.log(arg);
 	} else {

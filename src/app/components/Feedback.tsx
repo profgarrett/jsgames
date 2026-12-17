@@ -42,10 +42,10 @@ export default class Feedback extends React.Component<PropsType, StateType> {
 		const message = 'Feedback \n\n' +
 			'User: ' + this.props.username + '\n' +
 			this.state.message + '\n' +
-			'https://excel.fun/ifgame/level/' + code + '/play\n' +
-			'https://excel.fun/ifgame/level/' + code + '/score\n' +
-			'https://excel.fun/ifgame/level/' + code + '/debug\n' +
-			'https://excel.fun/ifgame/level/' + code + '/raw\n';
+			'https://books.profgarrett.com/ifgame/level/' + code + '/play\n' +
+			'https://books.profgarrett.com/ifgame/level/' + code + '/score\n' +
+			'https://books.profgarrett.com/ifgame/level/' + code + '/debug\n' +
+			'https://books.profgarrett.com/ifgame/level/' + code + '/raw\n';
 
 		// Fire AJAX.
 		fetch('/api/users/feedback/', {

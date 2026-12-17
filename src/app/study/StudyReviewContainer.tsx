@@ -1,5 +1,5 @@
 import React, { ReactElement, useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router';
 import { Alert, Button, ButtonGroup, Col, Container, Form, Row, Table } from 'react-bootstrap';
 
 import ForceLogin from '../components/ForceLogin';

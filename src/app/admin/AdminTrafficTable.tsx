@@ -115,7 +115,7 @@ const NUMBER_CELL = { textAlign: 'right' as const, whiteSpace: 'nowrap' as const
 // table says what it is sorted by without a legend.
 function SortHeader( props: {
 			label: string, sort: iTrafficSort, active: iTrafficSort,
-			onSort: (s: iTrafficSort) => void, align?: string } ): ReactElement {
+			onSort: (s: iTrafficSort) => void, align?: 'left' | 'right' | 'center' } ): ReactElement {
 
 	const is_active = props.active === props.sort;
 

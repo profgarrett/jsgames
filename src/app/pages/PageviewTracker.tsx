@@ -31,7 +31,7 @@
 	network calls fail silently: tracking must never break the page.
 */
 import { useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 
 import { getUserFromBrowser } from '../components/Authentication';
 import {

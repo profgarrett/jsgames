@@ -248,6 +248,17 @@ export function excluded_usernames(): string[] {
 */
 export type iTables = Set<string>;
 
+/*
+	Tables created at different times can carry different collations (the
+	study tables came later, under a newer server default). UNION and '='
+	across them then fail with "Illegal mix of collations", so every string
+	column the report combines or compares goes through S() to one collation.
+	The tables involved are small enough that losing an index on these
+	comparisons does not matter.
+*/
+export const REPORT_COLLATION = 'utf8mb4_unicode_ci';
+export const S = ( expr: string ): string => `(CONVERT(${expr} USING utf8mb4) COLLATE ${REPORT_COLLATION})`;
+
 async function existing_tables(): Promise<iTables> {
 	const rows = await run_mysql_query(
 		'SELECT table_name AS t FROM information_schema.tables WHERE table_schema = DATABASE()');
@@ -289,17 +300,17 @@ export function parse_username_list( v: any ): string[] {
 
 // Which accounts count, as a predicate on a username column.
 export function population_sql( col: string, pop: iPopulation ): { sql: string, values: any[] } {
-	const clauses = [`${col} NOT IN (?)`];
+	const clauses = [`${S(col)} NOT IN (?)`];
 	const values: any[] = [[...excluded_usernames(), ...(pop.exclude ?? [])]];
 	if( values[0].length === 0 ) values[0] = [''];
 
 	if( !pop.include_staff ) {
 		clauses.push(`NOT EXISTS (SELECT 1 FROM users xu INNER JOIN users_sections xs ON xs.iduser = xu.iduser
-			WHERE xu.username = ${col} AND xs.role <> 'student')`);
+			WHERE ${S('xu.username')} = ${S(col)} AND xs.role <> 'student')`);
 	}
 	if( pop.idsections.length > 0 ) {
 		clauses.push(`EXISTS (SELECT 1 FROM users yu INNER JOIN users_sections ys ON ys.iduser = yu.iduser
-			WHERE yu.username = ${col} AND ys.idsection IN (?))`);
+			WHERE ${S('yu.username')} = ${S(col)} AND ys.idsection IN (?))`);
 		values.push(pop.idsections);
 	}
 	return { sql: clauses.join(' AND '), values };
@@ -311,22 +322,22 @@ export function events_sql( w: iWindow, tables: iTables ): { sql: string, values
 	const values: any[] = [];
 	const add = ( sql: string ): void => { parts.push(sql); values.push(w.from, w.to); };
 
-	add(`SELECT pv.username AS username, pv.start_datetime AS ts, 'view' AS kind,
+	add(`SELECT ${S('pv.username')} AS username, pv.start_datetime AS ts, ${S("'view'")} AS kind,
 				pv.active_seconds AS secs, NULL AS correct, NULL AS first_try
 			FROM pageviews pv
 			WHERE pv.start_datetime >= ? AND pv.start_datetime < ?`);
-	if( tables.has('study_answers') ) add(`SELECT u.username, sa.answer_datetime, 'answer', 0, sa.correct, sa.first_try
+	if( tables.has('study_answers') ) add(`SELECT ${S('u.username')}, sa.answer_datetime, ${S("'answer'")}, 0, sa.correct, sa.first_try
 			FROM study_answers sa INNER JOIN users u ON u.iduser = sa.iduser
 			WHERE sa.answer_datetime >= ? AND sa.answer_datetime < ?`);
-	if( tables.has('quizviews') ) add(`SELECT q.username AS username, q.answer_datetime AS ts, 'answer' AS kind, 0 AS secs, q.correct AS correct, NULL AS first_try
+	if( tables.has('quizviews') ) add(`SELECT ${S('q.username')} AS username, q.answer_datetime AS ts, ${S("'answer'")} AS kind, 0 AS secs, q.correct AS correct, NULL AS first_try
 			FROM quizviews q
 			WHERE q.answer_datetime >= ? AND q.answer_datetime < ?` +
 			(tables.has('study_answers') ? `
 				AND NOT EXISTS (SELECT 1 FROM study_answers s2 WHERE s2.idquizview = q.idquizview)` : ''));
-	add(`SELECT l.username, l.updated, 'level', 0, l.completed, NULL
+	add(`SELECT ${S('l.username')}, l.updated, ${S("'level'")}, 0, l.completed, NULL
 			FROM iflevels l
 			WHERE l.updated >= ? AND l.updated < ?`);
-	if( tables.has('quizsession_participants') ) add(`SELECT p.username, p.joined_datetime, 'live', 0, NULL, NULL
+	if( tables.has('quizsession_participants') ) add(`SELECT ${S('p.username')}, p.joined_datetime, ${S("'live'")}, 0, NULL, NULL
 			FROM quizsession_participants p
 			WHERE p.joined_datetime >= ? AND p.joined_datetime < ?`);
 	return { sql: parts.join('\n\t\tUNION ALL\n\t\t'), values };
@@ -437,15 +448,15 @@ async function query_study( w: iWindow, pop: iPopulation, tables: iTables ): Pro
 	const parts: string[] = [];
 	const values: any[] = [];
 	if( tables.has('study_answers') ) {
-		parts.push(`SELECT u.username AS username, sa.course AS course, sa.chapter AS chapter, sa.setting AS setting,
+		parts.push(`SELECT ${S('u.username')} AS username, ${S('sa.course')} AS course, ${S('sa.chapter')} AS chapter, ${S('sa.setting')} AS setting,
 				sa.correct AS correct, sa.first_try AS first_try
 			FROM study_answers sa INNER JOIN users u ON u.iduser = sa.iduser
 			WHERE sa.answer_datetime >= ? AND sa.answer_datetime < ?`);
 		values.push(w.from, w.to);
 	}
 	if( tables.has('quizviews') ) {
-		parts.push(`SELECT q.username AS username, ${PAGE_COURSE('q.page')} AS course, ${PAGE_CHAPTER('q.page')} AS chapter,
-				'practice' AS setting, q.correct AS correct, NULL AS first_try
+		parts.push(`SELECT ${S('q.username')} AS username, ${S(PAGE_COURSE('q.page'))} AS course, ${S(PAGE_CHAPTER('q.page'))} AS chapter,
+				${S("'practice'")} AS setting, q.correct AS correct, NULL AS first_try
 			FROM quizviews q
 			WHERE q.answer_datetime >= ? AND q.answer_datetime < ?` +
 			(tables.has('study_answers') ? ' AND NOT EXISTS (SELECT 1 FROM study_answers s2 WHERE s2.idquizview = q.idquizview)' : ''));
@@ -526,12 +537,12 @@ async function query_first_seen( usernames: string[], tables: iTables ): Promise
 	for( let i = 0; i < usernames.length; i += 1000 ) {
 		const chunk = usernames.slice(i, i + 1000);
 		const parts = [
-			'SELECT username, MIN(start_datetime) AS ts FROM pageviews WHERE username IN (?) GROUP BY username',
-			'SELECT username, MIN(created) AS ts FROM iflevels WHERE username IN (?) GROUP BY username',
+			`SELECT ${S('username')} AS username, MIN(start_datetime) AS ts FROM pageviews WHERE username IN (?) GROUP BY username`,
+			`SELECT ${S('username')}, MIN(created) AS ts FROM iflevels WHERE username IN (?) GROUP BY username`,
 		];
-		if( tables.has('study_answers') ) parts.push(`SELECT u.username, MIN(sa.answer_datetime) FROM study_answers sa
+		if( tables.has('study_answers') ) parts.push(`SELECT ${S('u.username')}, MIN(sa.answer_datetime) FROM study_answers sa
 			INNER JOIN users u ON u.iduser = sa.iduser WHERE u.username IN (?) GROUP BY u.username`);
-		if( tables.has('quizviews') ) parts.push('SELECT username, MIN(answer_datetime) FROM quizviews WHERE username IN (?) GROUP BY username');
+		if( tables.has('quizviews') ) parts.push(`SELECT ${S('username')}, MIN(answer_datetime) FROM quizviews WHERE username IN (?) GROUP BY username`);
 		const rows = await run_mysql_query(`SELECT f.username AS username, DATE_FORMAT(MIN(f.ts), '%Y-%m-%d %H:%i:%s') AS first_ts
 			FROM ( ${parts.join(' UNION ALL ')} ) f GROUP BY f.username`, parts.map(() => chunk));
 		for( const r of rows ) out[r.username] = r.first_ts;

@@ -31,7 +31,7 @@ const {
 function good_section(overrides) {
 	return Object.assign({
 		code: 'acct301',
-		title: 'Accounting Information Systems',
+		title: 'AIS Course Notes',
 		year: 2026,
 		term: 'Fall',
 		opens: '2026-08-17',

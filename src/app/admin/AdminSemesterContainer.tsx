@@ -668,7 +668,7 @@ export default function AdminSemesterContainer(): ReactElement {
 											{ s.nickname && <div className='text-muted' style={{ fontSize: '80%' }}>{ s.username }</div> }
 											{ s.faded && <Badge bg='warning' text='dark' className='ms-1'>faded</Badge> }
 											{ s.never_active && <Badge bg='secondary' className='ms-1'>never active</Badge> }
-											{ s.new_account && <Badge bg='info' text='dark' className='ms-1'>new</Badge> }
+											{ s.new_account && c.new_users < c.active_users && <Badge bg='info' text='dark' className='ms-1'>new</Badge> }
 										</td>
 										<td style={{ fontSize: '85%' }}>{ s.sections.join(', ') }</td>
 										<td className='text-end'>{ s.active_days }</td>

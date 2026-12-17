@@ -26,7 +26,20 @@ class ErrorBoundary extends React.Component {
 
   render() {
     if (this.state.hasError) {
-      return (
+      return <ErrorFallback error={this.state.error} info={this.state.errorInfo} />;
+    }
+
+    return this.props.children;
+  }
+}
+
+/*
+  The "Something went wrong" screen. Shared by this class and, in production, by
+  BugSnag's error boundary (src/app/bugsnag.ts), which passes { error, info }.
+*/
+export function ErrorFallback({ error, info }) {
+  return (
+
         <div style={{ padding: '2rem', textAlign: 'center' }}>
           <h1>Something went wrong</h1>
           <p>Sorry, an unexpected error has occurred. Please contact profgarrett@gmail.com for help.</p>
@@ -37,12 +50,12 @@ class ErrorBoundary extends React.Component {
               <div style={{ marginTop: '1rem' }}>
                 <h3>Error:</h3>
                 <pre style={{ whiteSpace: 'pre-wrap', fontSize: '0.8rem', color: 'red' }}>
-                  {this.state.error && this.state.error.toString()}
+                  {error && error.toString()}
                 </pre>
                 
                 <h3>Component Stack:</h3>
                 <pre style={{ whiteSpace: 'pre-wrap', fontSize: '0.8rem' }}>
-                  {this.state.errorInfo.componentStack}
+                  {info && info.componentStack}
                 </pre>
               </div>
             </details>
@@ -63,11 +76,7 @@ class ErrorBoundary extends React.Component {
             Reload Page
           </button>
         </div>
-      );
-    }
-
-    return this.props.children;
-  }
+  );
 }
 
 export default ErrorBoundary;

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
-require('@babel/register')({
+// Babel 8 ships @babel/register as an ES module: the function is its default export.
+(require('@babel/register').default ?? require('@babel/register'))({
 	extensions: ['.js', '.jsx', '.ts', '.tsx'],
 	ignore: [/node_modules/],
 });

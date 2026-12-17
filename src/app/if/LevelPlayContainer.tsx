@@ -1,7 +1,7 @@
 import React, { ReactElement, useEffect, useState } from 'react';
 
 import { Container, Breadcrumb, Row, Col, Button } from 'react-bootstrap';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router';
 
 import { IfLevelSchema } from '../../shared/IfLevelSchema';
 import { get_page_schema_as_class } from '../../shared/IfPageSchemas';

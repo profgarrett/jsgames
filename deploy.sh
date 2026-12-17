@@ -274,6 +274,39 @@ ssh $SSH_HOST "curl -sS -m 10 http://127.0.0.1:9000/api/version; echo"
 echo "  Local build:  $(ls build/public/ | grep -E '^main\..*\.js$' | head -1)"
 
 # ---------------------------------------------------------------------------------
+# BugSnag source map for the browser bundle.
+#
+# Without it, browser error reports show minified one-line stack traces. The map is
+# uploaded under the bundle's build stamp, which is also the appVersion the browser
+# (src/app/bugsnag.ts) and the server (src/server/bugsnag.ts) report with, so BugSnag
+# can match every report to the right map. The bundle URL uses a * origin so it matches
+# whichever domain served the page.
+#
+# Warn-only, like the checks above: the release is already live. Skipped when
+# secret.distribution.js has no BUGSNAG_REACT_API_KEY.
+# ---------------------------------------------------------------------------------
+echo ""
+BUGSNAG_KEY=$(node -p "try { require('./secret.distribution.js').BUGSNAG_REACT_API_KEY || '' } catch (e) { '' }")
+MAIN_JS=$(ls build/public/ | grep -E '^main\..*\.js$' | head -1)
+BUILD_STAMP=$(echo "$MAIN_JS" | sed -E 's/^main\.([0-9]{8}-[0-9]{6})\..*/\1/')
+
+if [ -z "$BUGSNAG_KEY" ]; then
+	echo "BugSnag: no BUGSNAG_REACT_API_KEY in secret.distribution.js, skipping source map upload."
+elif [ ! -f "build/public/$MAIN_JS.map" ]; then
+	echo "  WARNING: build/public/$MAIN_JS.map not found; BugSnag browser stack traces will be minified."
+elif npx --no-install bugsnag-source-maps upload-browser \
+		--api-key "$BUGSNAG_KEY" \
+		--app-version "$BUILD_STAMP" \
+		--source-map "build/public/$MAIN_JS.map" \
+		--bundle "build/public/$MAIN_JS" \
+		--bundle-url "*/$MAIN_JS" \
+		--overwrite --quiet; then
+	echo "  OK: BugSnag source map uploaded for version $BUILD_STAMP"
+else
+	echo "  WARNING: BugSnag source map upload failed; browser stack traces for $BUILD_STAMP will be minified."
+fi
+
+# ---------------------------------------------------------------------------------
 # Verify the pm2 watchdog.
 #
 # Nothing else exercises the cron path between reboots: deploys and reloads run pm2

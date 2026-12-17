@@ -23,7 +23,7 @@ export interface IBookInfo {
 export const BOOKS: IBookInfo[] = [
 	{
 		course: 'course_ais',
-		title: 'Accounting Information Systems',
+		title: 'AIS Course Notes',
 		blurb: 'Excel core skills, ERP and business processes, systems development, and the controls that stop fraud.',
 		color: '#002855',
 		accent: '#C9A227',

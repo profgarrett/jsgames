@@ -1,7 +1,7 @@
 import React, { ReactElement, useEffect, useState } from 'react';
 
 import { Container, Breadcrumb, Row, Col, Button, Navbar } from 'react-bootstrap';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router';
 
 import LevelList from './LevelList';
 import { Message, Loading } from '../components/Misc';

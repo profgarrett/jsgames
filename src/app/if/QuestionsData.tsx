@@ -3,7 +3,8 @@ import { IfPageBaseSchema, IfPageFormulaSchema, IfPageChoiceSchema, IfPageNumber
 import { IfLevelSchema } from './../../shared/IfLevelSchema';
 import { formatDate } from './../../shared/misc';
 import { turn_array_into_map } from './../../shared/misc';
-import he from 'he';
+// he 2 is an ES module with named exports only (decode, encode, ...), no default.
+import * as he from 'he';
 
 //const { parseFeedback } = require('./../../shared/parseFeedback');
 const { get_kcs } = require('./../../shared/kcs');

@@ -59,8 +59,23 @@ if [ "$PAGES_ONLY" = false ]; then
 	npm run buildwebpackclientside
 
 	# Build the server-side, stripping out typescript
-	npx babel src --out-dir build --presets @babel/preset-typescript --extensions ".ts"
-	npx babel src --out-dir build --presets @babel/preset-typescript --extensions ".js"
+	#
+	# --plugins @babel/plugin-transform-modules-commonjs is required since Babel 8. The
+	# server runs as CommonJS (package.json has no "type": "module", and our imports have
+	# no file extensions), but Babel 8's preset-env no longer converts import/export for
+	# @babel/cli, so without it build/server/app.js fails to start with ERR_MODULE_NOT_FOUND.
+	# webpack (babel-loader) and the tests (@babel/register) are unaffected: webpack wants
+	# ES modules, and @babel/register still converts on its own.
+	npx babel src --out-dir build --presets @babel/preset-typescript --plugins @babel/plugin-transform-modules-commonjs --extensions ".ts"
+	npx babel src --out-dir build --presets @babel/preset-typescript --plugins @babel/plugin-transform-modules-commonjs --extensions ".js"
+
+	# Fail the build, not the deploy, if that ever regresses.
+	if grep -qE '^(import|export) ' build/server/app.js; then
+		echo "BUILD FAILED: build/server/app.js still has ES module import/export lines."
+		echo "The server must be CommonJS; check the babel commands above."
+		rm -rf build
+		exit 1
+	fi
 fi
 
 # Convert ipython notebooks to markdown pages. This is a separate script because it has 

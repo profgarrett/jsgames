@@ -4,14 +4,13 @@ This is a research project from Nathan Garrett. It provide a set of tutorials fo
 
 ## Installing
 
-Install Node.js, MySql, npm, ts-node, and nodemon globally.
+Install Node.js (22.12 or later) and MySQL. Everything else, including nodemon and tsx for `npm run startnode`, comes from `npm install`.
 
 Load code and install 
 
 ```bash
 git clone http://github.com/profgarrett/jsgames
 npm install
-npm install ts-node nodemon
 ```
 
 Create a secret.js file in the root/src/server folder. Create a secret.distribution.js file in the root folder. It is used by the deploy script (which you'll need to adjust to your own deployment).
@@ -38,9 +37,9 @@ export const MYSQL_HOST = 'localhost';
 export const MYSQL_DATABASE = 'jsgames_dev';
 export const MYSQL_DEBUG_QUERIES = false; // Set to true to log all MySQL queries for debugging purposes
 
-export const EMAIL_ADDRESS = 'nathan@excel.fun';
+export const EMAIL_ADDRESS = 'nathan@hostname.com';
 export const EMAIL_PASSWORD = '';
-export const EMAIL_HOST = 'mail.excel.fun';
+export const EMAIL_HOST = 'mail.hostname.com';
 export const EMAIL_REPLYTO = 'profgarrett@gmail.com';
 export const EMAIL_PORT = 465;
 ```
@@ -200,11 +199,11 @@ Verify which mode you are in:
 
 ```bash
 # Reaches Node, and confirms the proxy preserves the /api prefix
-curl https://excel.fun/api/version
+curl https://hostname.com/api/version
 
 # Should be 404, never 200 HTML
-curl -I https://excel.fun/api/does-not-exist
-curl -I https://excel.fun/static/does-not-exist.png
+curl -I https://hostname.com/api/does-not-exist
+curl -I https://hostname.com/static/does-not-exist.png
 ```
 
 ### Cron
@@ -272,10 +271,10 @@ Load test uses the user profgarrett+test@gmail.com (or whatever you defined in s
 TEST_PASSWORD=... npm run loadtest
 
 # 10 concurrent virtual users for 30 seconds against a chosen host
-TEST_PASSWORD=... npm run loadtest -- --url https://excel.fun --concurrency 10 --duration 30
+TEST_PASSWORD=... npm run loadtest -- --url https://hostname.com --concurrency 10 --duration 30
 
 # Include the SPA shell and its static assets, not just the API
-TEST_PASSWORD=... npm run loadtest -- --url https://excel.fun --concurrency 10 --duration 30 --assets
+TEST_PASSWORD=... npm run loadtest -- --url https://hostname.com --concurrency 10 --duration 30 --assets
 ```
 
 Env: `BASE_URL` (default http://localhost:8080), `TEST_USER`
@@ -303,7 +302,7 @@ whole level and the payload grows by one page each time.
 The runner clears test pages automatically when finished (unless `--no-clean`).
 To remove them manually, hit the api endpoint:
 http://localhost:8080/api/levels/clear_all_profgarrett_test_pages
-https://excel.fun/api/levels/clear_all_profgarrett_test_pages
+https://hostname.com/api/levels/clear_all_profgarrett_test_pages
 You must be logged in as profgarrett+test@gmail.com to run this.
 
 

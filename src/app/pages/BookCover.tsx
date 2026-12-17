@@ -1,5 +1,5 @@
 import React, { ReactElement } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 import { CoverMotif, IBookInfo } from './bookCatalog';
 import './book_home.css';
@@ -63,7 +63,7 @@ export default function BookCover({ book, to, small = false }: IBookCoverProps):
 			<span className='book-cover-spine' />
 			<span className='book-cover-body'>
 				<span>
-					<span className='book-cover-kicker'>Textbook</span>
+					<span className='book-cover-kicker'></span>
 					<span className='book-cover-title'>{ book.title }</span>
 					<span className='book-cover-rule' style={{ background: book.accent }} />
 				</span>

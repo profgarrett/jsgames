@@ -86,7 +86,7 @@ describe('termItemId', () => {
 
 describe('course hubs', () => {
 	const HUB = [
-		'# Accounting Information Systems Textbook',
+		'# AIS Course Notes',
 		'',
 		'## Module 1: Excel Core Skills',
 		'',
@@ -114,7 +114,7 @@ describe('course hubs', () => {
 
 	test('reads weeks with their dates', () => {
 		const hub = parseCourseHub(HUB, 'course_ais');
-		assert.strictEqual(hub.title, 'Accounting Information Systems Textbook');
+		assert.strictEqual(hub.title, 'AIS Course Notes');
 		assert.deepStrictEqual(hub.weeks.map((w) => [w.label, w.date, w.module]), [
 			['Week 1', '2026-08-17', 'Module 1: Excel Core Skills'],
 			['Week 2', '2026-08-24', 'Module 1: Excel Core Skills'],

@@ -17,7 +17,9 @@ import { DEBUG, MYSQL_HOST, MYSQL_DATABASE } from './secret.js';
 const DEBUG_DELAY = DEBUG ? 500 : 0;
 
 import { update_mysql_database_schema, db_ping, is_db_unavailable_error } from './mysql';
-import { nocache, log_error, session_refresh, session_initialize, build_api_error_response } from './network';
+import { nocache, log_error, session_refresh, session_initialize, build_api_error_response,
+	user_require_logged_in, user_require_admin } from './network';
+import { start_bugsnag, report_error } from './bugsnag';
 
 
 import type { Request, Response, NextFunction } from 'express';
@@ -300,6 +302,14 @@ const get_version_info = (): VersionInfo => {
 	return version_info;
 };
 
+// Start error reporting (production only). appVersion is the bundle's build stamp,
+// main.<YYYYMMDD-HHMMSS>.<hash>.js, the same string webpack gives the browser's
+// reports and deploy.sh uses for the uploaded source maps, so a server error and a
+// browser error from the same deploy carry the same version.
+start_bugsnag(
+	(get_version_info().build_file ?? '').match(/^main\.(\d{8}-\d{6})\./)?.[1] ?? null
+);
+
 app.get('/api/version', nocache, (req: Request, res: Response) => {
 	const ip = req.connection.remoteAddress;
 	const ipheader = req.headers['x-forwarded-for'];
@@ -317,17 +327,17 @@ app.get('/api/version', nocache, (req: Request, res: Response) => {
 	});
 });
 
-// Sample endpoint to generate an error.
-app.get('/api/error', nocache, 
-	(req: Request, res: Response, next: NextFunction) => {
+/*
+	Deliberately throws, to test error handling and BugSnag end to end. Admin only:
+	open to anyone, it would let any visitor fill the BugSnag quota and the log.
 
-	try {
-		throw new Error('test');
-	} catch (e) {
-		log_error(e);
-		next(e);
-	}
-});
+	Handed straight to next() so it takes the same path as a real route error: the error
+	middleware below reports it with the request attached, logs it, and answers 500 JSON.
+*/
+app.get('/api/error', nocache, user_require_logged_in, user_require_admin,
+	(req: Request, res: Response, next: NextFunction) => {
+		next(new Error('Test error from /api/error (admin-triggered)'));
+	});
 
 const getRouteParamString = (value: string | string[] | undefined, fallback = ''): string => {
 	if (typeof value === 'undefined') return fallback;
@@ -456,6 +466,8 @@ app.use((err: any, req: Request, res: Response, next: NextFunction) => {
 	// then blew up). Hand back to express, which will close the connection.
 	if(res.headersSent) return next(err);
 
+	// Report with the request attached first; log_error then skips the duplicate.
+	report_error(err, req);
 	log_error(err);
 
 	const { status, headers, body } = build_api_error_response(err, DEBUG);
@@ -472,8 +484,11 @@ app.use((err: any, req: Request, res: Response, next: NextFunction) => {
 
 
 process.on('uncaughtException', function (er: any) {
+  // Give BugSnag up to 3 seconds to deliver before exiting; pm2 restarts the process.
+  const exit = () => process.exit(1);
+  report_error(er, undefined, exit);
   log_error(er);
-  process.exit(1);
+  setTimeout(exit, 3000);
 });
 
 /*

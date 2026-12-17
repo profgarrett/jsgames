@@ -1,5 +1,5 @@
 import React, { ReactElement, useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { Container, Button, Row, Col } from 'react-bootstrap';
 
 import { Message } from '../components/Misc';

@@ -1,5 +1,5 @@
 import React, { ReactElement } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router';
 import { Breadcrumb, Col, Container, Row } from 'react-bootstrap';
 
 import ForceLogin from '../components/ForceLogin';

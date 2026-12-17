@@ -20,7 +20,8 @@
     "lint": "eslint src",
     "buildwebpackclientside": "webpack --config webpack.production.config.js",
     "startreact": "webpack-dev-server --hot --config ./webpack.config.js --static build",
-    "startnode": "nodemon src/server/app.ts --watch src --presets @babel/preset-env --inspect"
+    "startnode": "nodemon --watch src --ext ts,tsx,js,json --exec \"tsx --inspect\" src/server/app.ts",
+    "typecheck": "npx --yes -p typescript@7.0.2 tsc -p tsconfig.json"
   },
   "browserslist": [
     "last 1 version",
@@ -31,6 +32,9 @@
   "license": "ISC",
   "comment_dependencies": "RUNTIME ONLY. These are the modules that build/server and build/shared require at run time on the VPS. The server installs with `npm ci --omit=dev`, so anything needed by the running app must live here. Client-side and build-time packages belong in devDependencies.",
   "dependencies": {
+    "@bugsnag/browser-performance": "^4.0.1",
+    "@bugsnag/js": "^9.1.0",
+    "@bugsnag/plugin-express": "^9.1.0",
     "bcryptjs": "^3.0.3",
     "body-parser": "^2.3.0",
     "compression": "^1.8.1",
@@ -46,12 +50,15 @@
   },
   "comment_devDependencies": "BUILD TIME ONLY. Webpack bundles the client into build/public and Babel transpiles the server, so React, the editor, linting and typing tooling are never needed on the VPS.",
   "devDependencies": {
-    "@babel/cli": "^7.29.7",
-    "@babel/core": "^7.29.7",
-    "@babel/preset-env": "^7.29.7",
-    "@babel/preset-react": "^7.29.7",
-    "@babel/preset-typescript": "^7.29.7",
-    "@babel/register": "^7.29.7",
+    "@babel/cli": "^8.1.8",
+    "@babel/core": "^8.1.8",
+    "@babel/plugin-transform-modules-commonjs": "^8.1.5",
+    "@babel/preset-env": "^8.1.5",
+    "@babel/preset-react": "^8.1.5",
+    "@babel/preset-typescript": "^8.1.8",
+    "@babel/register": "^8.1.8",
+    "@bugsnag/plugin-react": "^9.1.0",
+    "@bugsnag/source-maps": "^2.3.3",
     "@eslint/js": "^10.0.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@fortawesome/react-fontawesome": "^3.4.0",
@@ -73,7 +80,7 @@
     "eslint": "^10.7.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.9.0",
-    "he": "^1.2.0",
+    "he": "^2.0.0",
     "html-webpack-plugin": "^5.6.7",
     "monaco-editor": "^0.57.0",
     "nodemon": "^3.1.10",
@@ -84,8 +91,7 @@
     "react-dom": "^19.2.7",
     "react-markdown": "^10.1.0",
     "react-qr-code": "^2.2.0",
-    "react-router": "^7.18.1",
-    "react-router-dom": "^7.18.1",
+    "react-router": "^8.5.5",
     "react-spinners": "^0.17.0",
     "react-syntax-highlighter": "^16.1.1",
     "rehype-sanitize": "^6.0.0",
@@ -93,9 +99,9 @@
     "sql-formatter": "^15.8.2",
     "style-loader": "^4.0.0",
     "terser-webpack-plugin": "^5.3.0",
-    "ts-node": "^10.9.2",
     "tslib": "^2.8.0",
-    "typescript": "^6.0.3",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3",
     "typescript-eslint": "^8.64.0",
     "webpack": "^5.108.4",
     "webpack-cli": "^7.2.1",
@@ -103,5 +109,9 @@
   },
   "overrides": {
     "dompurify": "^3.5.1"
+  },
+  "allowScripts": {
+    "fsevents": false,
+    "esbuild": false
   }
 }
