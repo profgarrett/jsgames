@@ -1,4 +1,11 @@
 const HTMLWebpackPlugin = require('html-webpack-plugin');
+
+// Babel 8 decides between development and production JSX from Babel's environment,
+// which defaults to "development" when neither BABEL_ENV nor NODE_ENV is set (webpack's
+// mode does not set them for babel-loader). A production bundle built that way calls
+// jsxDEV from react/jsx-dev-runtime, which production React leaves undefined, and the
+// page dies on first render: "(0 , ...jsxDEV) is not a function". Pin it here.
+process.env.BABEL_ENV = 'production';
 const webpack = require('webpack');
 
 const TerserPlugin = require('terser-webpack-plugin');

@@ -66,8 +66,18 @@ if [ "$PAGES_ONLY" = false ]; then
 	# @babel/cli, so without it build/server/app.js fails to start with ERR_MODULE_NOT_FOUND.
 	# webpack (babel-loader) and the tests (@babel/register) are unaffected: webpack wants
 	# ES modules, and @babel/register still converts on its own.
-	npx babel src --out-dir build --presets @babel/preset-typescript --plugins @babel/plugin-transform-modules-commonjs --extensions ".ts"
-	npx babel src --out-dir build --presets @babel/preset-typescript --plugins @babel/plugin-transform-modules-commonjs --extensions ".js"
+	#
+	# No --presets on the command line: .babelrc already applies preset-typescript with
+	# onlyRemoveTypeImports false, and a CLI copy of the preset replaces those options
+	# with Babel 8's defaults. That kept an unused `import { config } from 'webpack'` in
+	# network.js, and the server crashed on the VPS, where webpack is not installed.
+	npx babel src --out-dir build --plugins @babel/plugin-transform-modules-commonjs --extensions ".ts"
+	npx babel src --out-dir build --plugins @babel/plugin-transform-modules-commonjs --extensions ".js"
+
+	# The server only gets package.json "dependencies" (npm ci --omit=dev). Fail here if
+	# the compiled server or shared code requires anything else, rather than finding out
+	# from a 502 after the deploy.
+	node scripts/check-server-requires.cjs
 
 	# Fail the build, not the deploy, if that ever regresses.
 	if grep -qE '^(import|export) ' build/server/app.js; then
@@ -108,6 +118,20 @@ if [ "$PAGES_ONLY" = true ]; then
 	echo "Pages built into build/public/static/pages."
 	echo "Deploy them with: ./deploy.sh --pages-only"
 	exit 0
+fi
+
+# Guard: the client bundle must use React's production JSX runtime. A bundle compiled
+# with development JSX calls jsxDEV, which production React does not provide, so every
+# page fails on first render (see the BABEL_ENV note in webpack.production.config.js).
+# Checked in the source map (which lists every bundled module) rather than the bundle:
+# react-markdown's code mentions "jsxDEV" in an error message, so the bare word is not
+# a reliable signal, but react/jsx-dev-runtime only gets bundled when JSX is compiled
+# for development.
+if grep -q "react/jsx-dev-runtime" build/public/main.*.js.map; then
+	echo "BUILD FAILED: the client bundle was compiled with development JSX (jsxDEV)."
+	echo "Check BABEL_ENV in webpack.production.config.js."
+	rm -rf build
+	exit 1
 fi
 
 # Copy static files into build folder.
