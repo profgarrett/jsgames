@@ -4,7 +4,7 @@
 import express from 'express';
 const router = express.Router();
 
-import { ADMIN_USERNAME, OPENAI_API_KEY } from './secret.js'; 
+import { ADMIN_USERNAME, TEST_USERNAME, OPENAI_API_KEY } from './secret.js'; 
 import { IfLevels, IfLevelSchema } from './../shared/IfLevelSchema';
 import { IfLevelSchemaFactory } from './IfLevelSchemaFactory';
 
@@ -12,7 +12,7 @@ import { from_utc_to_myql, run_mysql_query, is_faculty, to_utc, update_level_in_
 import { user_require_logged_in, nocache, log_error, user_get_username_or_emptystring, return_level_prepared_for_transmit } from './network';
 
 import { return_tagged_level } from './tag';
-import { rate_limit_check } from './rate_limit';
+import { rate_limit_check, client_ip } from './rate_limit';
 import { build_chat_request, get_response_text } from './openai_chat';
 
 import { queryFactory_updateClientResults } from './../shared/queryFactory';
@@ -28,16 +28,6 @@ const getRouteParamString = (value: string | string[] | undefined, fallback = ''
 	return value;
 };
 
-// Pull the client IP from the request (behind a proxy, via x-forwarded-for).
-// Mirrors app_users.ts's private helper of the same name -- not currently shared
-// between route files, so duplicated here rather than adding a cross-file import
-// for one small function (consistent with how e.g. to_string_from_possible_array
-// is already duplicated across app_users.ts / app_reports.ts).
-const get_request_ip = (req: Request): string => {
-	const header = req.headers['x-forwarded-for'];
-	const ip = Array.isArray(header) ? (header[0] || '') : (header || '');
-	return ip.substr(0, 255);
-};
 
 ////////////////////////////////////////////////////////////////////////
 //  If Game
@@ -55,7 +45,7 @@ router.post('/new_level_by_code/:code',
 		// Blunt scripted abuse: cap how many new attempts one IP can start in a
 		// window, regardless of account. Generous enough that no real student or
 		// researcher should ever hit it.
-		const ip = get_request_ip(req);
+		const ip = client_ip(req);
 		if( !rate_limit_check('new_level_by_code:' + ip, 60, 15 * 60 * 1000) ) {
 			return res.status(429).json({ _error: 'RateLimited' });
 		}
@@ -309,7 +299,7 @@ router.get(['/level/:id', '/level/:id/:tagged'],
 		const _id = getRouteParamString(req.params.id);
 		const _tagged = getRouteParamString(req.params.tagged, 'false') === 'tagged';
 
-		if(username === 'profgarrett' ) {
+		if(username === ADMIN_USERNAME ) {
 			// Allow admin access to any item
 			sql = 'SELECT * FROM iflevels WHERE _id = ?' 
 			params = [_id];
@@ -361,14 +351,14 @@ router.get('/clear_all_profgarrett_test_pages/',
 	nocache, user_require_logged_in,
 	async (req: Request, res: Response, next: NextFunction): Promise<any> => {
 	try {
-		const sql = 'DELETE FROM iflevels WHERE username = "test" OR username = "profgarrett+test@gmail.com"'; // AND _id = ?
+		const sql = 'DELETE FROM iflevels WHERE username = "test" OR username = ?';
 		const username = user_get_username_or_emptystring(req, res);
 
-		if(username !== 'profgarrett+test@gmail.com' && username !== 'profgarrett') {
+		if(username !== TEST_USERNAME && username !== ADMIN_USERNAME) {
 			return res.sendStatus(401); // unauthorized.
 		}
 
-		const delete_results = await run_mysql_query(sql); 
+		const delete_results = await run_mysql_query(sql, [TEST_USERNAME]);
 
 		res.json({
 			message: `Deleted ${delete_results.affectedRows} levels for test user.`

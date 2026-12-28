@@ -19,6 +19,8 @@ export interface iAdminUserSection {
 export interface iAdminUser {
 	iduser: number;
 	username: string;
+	// 'password', 'google' or 'prolific'. Only password accounts get a Set password button.
+	auth_provider: string | null;
 	sections: iAdminUserSection[];
 }
 

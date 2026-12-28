@@ -117,8 +117,9 @@ describe('LevelScore with taxstudy', () => {
 				seen.add(condition);
 
 				const html = renderToStaticMarkup(React.createElement(LevelScore, { level }));
-				assert.ok(html.includes('Page 56'));
-				assert.ok(!html.includes('Page 57'));
+				// Every one of the level's 63 pages is listed (see N_PAGES in taxstudy.test.cjs).
+				assert.ok(html.includes('Page 63'));
+				assert.ok(!html.includes('Page 64'));
 				assert.strictEqual((html.match(/answer: <b>/g) || []).length, 3);
 				assert.strictEqual((html.match(/Tab opens|tab opens/g) || []).length, 3);
 			}

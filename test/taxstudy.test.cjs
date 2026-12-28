@@ -16,7 +16,7 @@ const CONDITIONS = ['condition_faq', 'condition_short_ai', 'condition_long_ai'];
 // consent 1 + background 12 + tax intro 1 + knowledge 6 + instructions 1
 // + 3 scenarios x (video+pre estimate 1 + pre 3 + advisor 1 + post 3 + attention check 1) + scenarios done 1
 // + end 8 + debrief 1 + finish 1
-const N_PAGES = 59;
+const N_PAGES = 63;
 const N_PARTICIPANTS = 150;
 
 // Build and fully complete one taxstudy level, auto-answering each page.
@@ -273,7 +273,8 @@ describe('taxstudy level', async () => {
 	test('the pre-estimate page shows the video above the question', () => {
 		const p = levels[0].pages.find( q => q.template_id === 's1_pre_estimate' );
 		assert.strictEqual(p.type, 'IfPageNumberAnswerSchema');
-		const i_video = p.description.indexOf('VIDEO PLACEHOLDER');
+		// The placeholder was replaced by the real embedded video.
+		const i_video = p.description.indexOf('<iframe');
 		const i_question = p.description.indexOf('How much of this $20,000 scholarship is taxable income?');
 		assert.ok(i_video >= 0 && i_question > i_video);
 	});

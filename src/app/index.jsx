@@ -10,7 +10,6 @@ import { BrowserRouter, Navigate, Route, Routes, useRouteError } from 'react-rou
 import LoginContainer from './components/LoginContainer.tsx';
 import ProfileContainer from './components/ProfileContainer.tsx';
 import Logout from './components/Logout';
-import PasswordContainer from './components/PasswordContainer.tsx';
 import ErrorBoundary, { ErrorFallback } from './components/ErrorBoundary.jsx';
 import LevelDebugContainer from './if/LevelDebugContainer.tsx';
 import LevelListContainer from './if/LevelListContainer.tsx';
@@ -80,7 +79,6 @@ function renderApp() {
 						<Route path="/login" element={<LoginContainer />} />
 						<Route path="/logout" element={<Logout />} />
 						<Route path="/profile" element={<ProfileContainer />} />
-						<Route path="/password" element={<PasswordContainer />} />
 
 						<Route path="/admin" element={<AdminContainer />} />
 						<Route path="/admin/traffic" element={<AdminTrafficContainer />} />

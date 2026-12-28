@@ -11,6 +11,7 @@ import AdminCreateUserForm, { iNewUser } from './AdminCreateUserForm';
 import AdminJoinSectionForm from './AdminJoinSectionForm';
 import AdminSectionReports from './AdminSectionReports';
 import AdminUserTable from './AdminUserTable';
+import AdminSetPasswordModal from './AdminSetPasswordModal';
 import { iAdminSection, iAdminUser, iAdminUserSection } from './iAdmin';
 
 
@@ -63,6 +64,9 @@ export default function AdminContainer(): ReactElement {
 	// render, so seed state from it and refresh once on mount. Reading it
 	// directly during render would leave a stale value after a same-page login.
 	const [isAdmin, setIsAdmin] = useState(getUserFromBrowser().isAdmin);
+
+	// The user whose password the Set password dialog is open for, if any.
+	const [passwordUser, setPasswordUser] = useState<iAdminUser | null>(null);
 
 	useEffect(() => {
 		setIsAdmin(getUserFromBrowser().isAdmin);
@@ -186,6 +190,12 @@ export default function AdminContainer(): ReactElement {
 	};
 
 
+	const handleSetPassword = async (user: iAdminUser, password: string): Promise<boolean> => {
+		return submit('/api/admin/users/' + user.iduser + '/password', 'post', { password },
+			'Password set for ' + user.username + '. Give it to them privately.');
+	};
+
+
 	const crumbs = (
 		<Breadcrumb>
 			<Breadcrumb.Item title='home' href='/'>Home</Breadcrumb.Item>
@@ -265,6 +275,12 @@ export default function AdminContainer(): ReactElement {
 				<AdminUserTable
 					users={users}
 					onRemove={handleRemove}
+					onSetPassword={setPasswordUser}
+				/>
+				<AdminSetPasswordModal
+					user={passwordUser}
+					onClose={() => setPasswordUser(null)}
+					onSave={handleSetPassword}
 				/>
 			</Col></Row>
 		</Container>

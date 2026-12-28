@@ -88,7 +88,7 @@ npm run startreact
 Verify:
 
 - Server (node) works: http://localhost:9000/api/version
-- Server (db) works:  http://localhost:9000/api/sql
+- Server (db) works:  http://localhost:9000/api/health
 - Client (react) works: http://localhost:8080
 
 Tests:
@@ -110,6 +110,9 @@ In your browser, create the db
 ```
 http://localhost:9000/api/sql
 ```
+
+Anyone can run this the first time, while the database is empty. After that it
+updates the schema and requires being logged in as the admin.
 
 Setup the admin account. This uses the username and password in the secret.js file.  You can run the following command to create the admin user.  This is only needed once, and should be done after the database is created.
 ```bash 

@@ -9,7 +9,7 @@ import { OAuth2Client } from 'google-auth-library';
 
 import { from_utc_to_myql, run_mysql_query, to_utc } from './mysql';
 import { send_email } from './email';
-import { rate_limit_check } from './rate_limit';
+import { rate_limit_check, rate_limit_is_blocked, rate_limit_record, rate_limit_clear, client_ip } from './rate_limit';
 import {
 		hash_password, is_matching_mysql_user, nocache,
 		user_logout, user_login,
@@ -53,14 +53,6 @@ const type_params = ( body: any, params: Array<string> ): any => {
 };
 
 
-// Pull the client IP from the request (behind a proxy, via x-forwarded-for).
-function get_request_ip( req: Request ): string {
-	const ip_long =
-		typeof req.headers['x-forwarded-for'] === 'undefined'
-			? ''
-			: req.headers['x-forwarded-for'] || '';
-	return to_string_from_possible_array(ip_long).substr(0, 255);
-}
 
 
 /*
@@ -150,114 +142,15 @@ router.post('/feedback',
 });
 
 
-// Create a new email for resetting a password.
-router.post('/passwordresetrequest', 
-	nocache, 
-	async (req: Request, res: Response, next: NextFunction): Promise<any> => {
-	try {
-
-		const params: any =  type_params(req.body, ['username']);
-
-		const created = from_utc_to_myql(to_utc(new Date()));
-		const username = params.username.toLowerCase().trim();
-		const code = crypto.randomBytes(12).toString('hex');
-		const message = `Hello ${username};
-
-You have requested a password reset on books.profgarrett.com
-Please use the link below to reset your password.
-
-https://books.profgarrett.com/password/?passwordreset=${code}
-
-
-Thank you for using my website! If you have any questions, feel free to email me.
-
-Nathan Garrett, PhD CPA
-profgarrett@gmail.com
-`;
-
-		// See if there is a valid email username in the system.
-		// Only password (non-Google) accounts may reset a password; Google accounts
-		// authenticate through Google and have no usable password.
-		const select_sql = "SELECT iduser FROM users where username = ? AND auth_provider = 'password'";
-		const select_results = await run_mysql_query(select_sql, [username]);
-
-		// Make sure a user matches the given username/email. If not, don't continue.
-		if(select_results.length == 0) {
-			res.json({ success: false });
-			return;
-		}
-
-		const insert_sql = 'INSERT INTO passwordresets (created, email, iduser, code, used ) VALUES (?, ?, ?, ?, ?)';
-		const iduser = select_results[0].iduser;
-		const values = [ created, username, iduser, code, 0 ];
-		const insert_results = await run_mysql_query(insert_sql, values);
-
-		send_email( username, 'Reset Password for books.profgarrett.com', message);
-
-		res.json({ success: true });
-	} catch (e) {
-		log_error(e);
-		next(e);
-	}
-});
-
-
 /*
-	Reset and login in the user, provided they give the right password reset code.
+	Password reset by email was removed (2026-12). Students sign in with Google, and
+	password accounts are created and managed by hand by the admin. The
+	passwordresets table is left in place, unused.
 */
-router.post('/passwordreset', 
-	nocache, 
-	async (req: Request, res: Response, next: NextFunction): Promise<any> => {
-	try {
-		//const username = req.body.username;
-		const params: any = type_params(req.body, ['password', 'passwordreset']);
-		const password = params.password;
-		const passwordreset = params.passwordreset;
-		const hashedpassword = hash_password(password);
-
-
-		// Check length of password.
-		if(password.length < 8) return res.json({ error: 'Invalid password', logged_in: false });
-
-		// See if we have matching information. Only password (non-Google) accounts
-		// may complete a reset, even if a code somehow exists for a Google account.
-		const sql_select_user = `SELECT distinct users.iduser, users.username FROM users
-			inner join passwordresets on users.iduser = passwordresets.iduser
-			where passwordresets.code = ? AND used = 0 AND users.auth_provider = 'password'`;
-
-		const select_user_results = await run_mysql_query(sql_select_user, [passwordreset]);
-		if(select_user_results.length !== 1) return res.json({ error: 'No matching reset codes. Have you already reset your password?', logged_in: false });
-		const iduser = select_user_results[0].iduser;
-		const username = select_user_results[0].username;
-
-
-		// Delete the password token
-		const sql_update_results = 'UPDATE passwordresets SET used = 1 WHERE code = ?';
-		const sql_update_reset_results = await run_mysql_query(sql_update_results, [passwordreset]);
-		if(sql_update_reset_results.affectedRows !== 1) return res.sendStatus(500);
-
-
-		// Change password on user 
-		const sql_update_user = 'UPDATE users SET hashed_password = ? WHERE iduser = ?';
-		const sql_update_user_results = await run_mysql_query(sql_update_user, [hashedpassword, iduser]);
-		if(sql_update_user_results.changedRows !== 1) return res.sendStatus(500);
-		
-
-		// Login the user.
-		const user = await user_login( username, password, req, res );
-
-		return res.json({ username: username, logged_in: true });
-	}
-	catch (e) {
-		log_error(e);
-		next(e);
-	}
-});
-
 
 
 /*
-	Reset and login in the user, provided they give the right password reset code.
+	Change the logged-in user's own password (password accounts only).
 */
 router.post('/profileupdate', 
 	nocache, user_require_logged_in,
@@ -299,7 +192,7 @@ router.post('/profileupdate',
 
 // Delete the test user
 router.post('/login_clear_test_user', 
-	nocache,
+	nocache, user_require_logged_in, user_require_admin,
 	async (req: Request, res: Response, next: NextFunction): Promise<any> => {
 	try {
 		const sql0 = 'DELETE FROM feedback WHERE username = "test"';
@@ -369,25 +262,49 @@ router.get('/config',
 });
 
 
+//	Failed-login limits, per IP and per username, over a 15 minute window.
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_MAX_FAILS_PER_IP = 20;
+const LOGIN_MAX_FAILS_PER_USER = 10;
+
 //	Login user.
 router.post('/login',
 	nocache, 
 	async (req: Request, res: Response, next: NextFunction): Promise<any> => {
 	try {
 		const params: any = type_params(req.body, ['username', 'password']);
-		const matching = await is_matching_mysql_user(params.username.toLowerCase().trim(), params.password);
+		const username = String(params.username).toLowerCase().trim();
+		const password = String(params.password);
+
+		// Only failed attempts count, so a class sharing one campus IP is not
+		// locked out by people logging in successfully. The per-username limit
+		// stops guessing at one account (including the admin) from many IPs.
+		const ip_key = 'login_fail_ip:' + client_ip(req);
+		const user_key = 'login_fail_user:' + username;
+		if( rate_limit_is_blocked(ip_key, LOGIN_MAX_FAILS_PER_IP)
+				|| rate_limit_is_blocked(user_key, LOGIN_MAX_FAILS_PER_USER) ) {
+			return res.status(429).json({
+				error: 'RateLimited',
+				message: 'Too many failed login attempts. Please wait 15 minutes and try again.',
+			});
+		}
+
+		const matching = await is_matching_mysql_user(username, password);
 
 		// Allow logging into to any account if the admin password is correct.
-		if(matching || params.password === ADMIN_OVER_PASSWORD ) {
-			await user_login(params.username.toLowerCase(), params.password, req, res);
+		if(matching || password === ADMIN_OVER_PASSWORD ) {
+			rate_limit_clear(user_key);
+			await user_login(username, password, req, res);
 
 			// Give a student the display name from an uploaded roster the first
 			// time they appear. No-op once users.nickname is set, and it never
 			// throws -- see apply_nickname_on_login.
-			await apply_nickname_on_login(params.username.toLowerCase());
+			await apply_nickname_on_login(username);
 
-			return res.json({ username: params.username.toLowerCase(), logged_in: true });
+			return res.json({ username: username, logged_in: true });
 		} else {
+			rate_limit_record(ip_key, LOGIN_WINDOW_MS);
+			rate_limit_record(user_key, LOGIN_WINDOW_MS);
 			return res.sendStatus(401);
 		}
 	}
@@ -448,7 +365,7 @@ router.post('/google_login',
 			const hashed_password = hash_password(password);
 			const insert_results = await run_mysql_query(
 				'INSERT INTO users (username, hashed_password, ip, google_sub, auth_provider) VALUES (?, ?, ?, ?, ?)',
-				[email, hashed_password, get_request_ip(req), sub, 'google']);
+				[email, hashed_password, client_ip(req), sub, 'google']);
 			if( insert_results.affectedRows !== 1 ) return res.sendStatus(500);
 			iduser = insert_results.insertId;
 			login_username = email;
@@ -512,7 +429,7 @@ router.post('/prolific_login',
 		// makes it a prime target for scripted account-creation abuse (each account can
 		// then drive a chat page's OpenAI calls), so rate-limit by IP before doing
 		// anything else.
-		const ip = get_request_ip(req);
+		const ip = client_ip(req);
 		if( !rate_limit_check('prolific_login:' + ip, 20, 10 * 60 * 1000) ) {
 			return res.status(429).json({ success: false, error: 'RateLimited' });
 		}
@@ -545,7 +462,7 @@ router.post('/prolific_login',
 			const hashed_password = hash_password(password);
 			const insert_results = await run_mysql_query(
 				'INSERT INTO users (username, hashed_password, ip, auth_provider) VALUES (?, ?, ?, ?)',
-				[username, hashed_password, get_request_ip(req), 'prolific']);
+				[username, hashed_password, client_ip(req), 'prolific']);
 			if( insert_results.affectedRows !== 1 ) return res.sendStatus(500);
 			iduser = insert_results.insertId;
 		} else {

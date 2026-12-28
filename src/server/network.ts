@@ -348,6 +348,37 @@ function serialize_error_for_log(arg: any): string {
 	return typeof maybe === 'string' ? maybe : String(arg);
 }
 
+/*
+	Append one entry to log.txt.
+
+	This used to call fs.createWriteStream() on every error and never close it, so
+	each logged error leaked a file descriptor until the process hit its limit
+	(EMFILE) and could no longer open files or sockets. fs.appendFile opens, writes
+	and closes.
+
+	The file is also capped: once it passes LOG_MAX_BYTES it is renamed to
+	log.txt.1 (replacing the previous one) and a new log.txt starts, so at most
+	about 2 x LOG_MAX_BYTES is kept.
+*/
+const LOG_FILE = 'log.txt';
+const LOG_MAX_BYTES = 10 * 1024 * 1024;
+
+function append_to_log_file(entry: string): void {
+	const write = (): void => {
+		fs.appendFile(LOG_FILE, entry, (err) => {
+			if(err) console.error('Could not write to ' + LOG_FILE + ': ' + err.message);
+		});
+	};
+
+	fs.stat(LOG_FILE, (err, stats) => {
+		if(!err && stats.size > LOG_MAX_BYTES) {
+			fs.rename(LOG_FILE, LOG_FILE + '.1', () => write());
+		} else {
+			write();
+		}
+	});
+}
+
 // If we're not debugging, throw all errors to log file, and send real errors to BugSnag
 // (a no-op in development; see bugsnag.ts).
 const log_error = function (arg?: any) {
@@ -356,10 +387,7 @@ const log_error = function (arg?: any) {
 	if(DEBUG) {
 		console.log(arg);
 	} else {
-		const logFile = fs.createWriteStream('log.txt', { flags: 'a' });
-		const s = (new Date()).toISOString() + ' ' + serialize_error_for_log(arg) + '\n\n';
-		logFile.write(s );
-		//ogStdout.write(util.format.apply(null, arguments) + '\n');
+		append_to_log_file((new Date()).toISOString() + ' ' + serialize_error_for_log(arg) + '\n\n');
 	}
 };
 

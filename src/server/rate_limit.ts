@@ -45,6 +45,46 @@ function rate_limit_check(key: string, max: number, window_ms: number): boolean 
 	return true;
 }
 
+/*
+	Peek without counting. For limits that only count failures (eg logins), check
+	this before doing the work, then call rate_limit_record() when an attempt fails.
+*/
+function rate_limit_is_blocked(key: string, max: number): boolean {
+	const existing = buckets.get(key);
+	if (typeof existing === 'undefined' || existing.resetAt <= Date.now()) return false;
+	return existing.count >= max;
+}
+
+// Count one event against a key, starting a new window if needed.
+function rate_limit_record(key: string, window_ms: number): void {
+	const now = Date.now();
+	const existing = buckets.get(key);
+	if (typeof existing === 'undefined' || existing.resetAt <= now) {
+		buckets.set(key, { count: 1, resetAt: now + window_ms });
+	} else {
+		existing.count += 1;
+	}
+}
+
+// Forget a key, eg after a successful login.
+function rate_limit_clear(key: string): void {
+	buckets.delete(key);
+}
+
+/*
+	The client's IP, for rate-limit keys and the users.ip column.
+
+	Do NOT read X-Forwarded-For directly. nginx sets it with
+	$proxy_add_x_forwarded_for, which APPENDS the real address to whatever the client
+	sent, so the leftmost entry is whatever an attacker typed. Keying a limit on it
+	gave every forged header a fresh bucket. Express's req.ip, with app.set('trust
+	proxy', 1) in app.ts, takes the rightmost entry: the address nginx itself saw.
+*/
+function client_ip(req: { ip?: string, socket?: { remoteAddress?: string } }): string {
+	const ip = req.ip || (req.socket && req.socket.remoteAddress) || '';
+	return ip.substring(0, 255);
+}
+
 // Occasionally drop expired buckets so this doesn't grow forever under
 // sustained traffic. Cheap and approximate is fine -- this is a safety valve,
 // not a precise accounting system.
@@ -55,4 +95,4 @@ setInterval(() => {
 	});
 }, 10 * 60 * 1000).unref();
 
-export { rate_limit_check };
+export { rate_limit_check, rate_limit_is_blocked, rate_limit_record, rate_limit_clear, client_ip };

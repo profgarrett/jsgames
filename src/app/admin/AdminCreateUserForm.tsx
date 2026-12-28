@@ -29,8 +29,8 @@ function blank_user(): iNewUser {
 	Create a user, optionally enrolling them in a section at the same time.
 
 	The admin types a password on the user's behalf and has to pass it along
-	out of band; there is no admin password-reset route, so afterwards users go
-	through the normal /api/users/passwordresetrequest flow. The field has a
+	out of band. There is no self-service password reset (removed 2026-12: students
+	sign in with Google). If they forget it, use Set password in the user table. The field has a
 	show/hide toggle because the admin needs to read back what they typed.
 */
 export default function AdminCreateUserForm(props: AdminCreateUserFormPropsType): ReactElement {

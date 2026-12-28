@@ -15,11 +15,26 @@ describe('study index from static/pages', () => {
 		assert.deepStrictEqual(index.problems, []);
 	});
 
+	/*
+		Chapters the AIS hub links to whose pages have not been written yet. Students
+		who click these get a missing page. When a chapter is written, remove it from
+		this list (the second assertion below fails as a reminder).
+	*/
+	const AIS_PENDING = ['ais05-dataanalysis', 'ais06-datacleaning', 'ais18-ledger'];
+
 	test('every AIS theory chapter has terms and coded questions', () => {
 		const ais = index.courses.get('course_ais');
 		const theory = ais.chapters.filter((c) => /^ais\d+/.test(c.folder));
-		assert.strictEqual(theory.length, 14);
-		for (const c of theory) {
+		assert.strictEqual(theory.length, 17);
+
+		const pending = theory.filter((c) => AIS_PENDING.includes(c.folder));
+		assert.deepStrictEqual(pending.map((c) => c.folder).sort(), AIS_PENDING);
+		for (const c of pending) {
+			assert.ok(!fs.existsSync(path.join(__dirname, '..', 'static', 'pages', 'course_ais', c.folder, 'index.md')),
+				`${c.folder} now has a page: remove it from AIS_PENDING`);
+		}
+
+		for (const c of theory.filter((c) => !AIS_PENDING.includes(c.folder))) {
 			assert.ok(c.termIds.length > 0, `${c.folder} has terms`);
 			assert.ok(c.questionIds.length > 0, `${c.folder} has questions`);
 			assert.ok(c.questionIds.every((id) => id.startsWith(`${c.folder}-q`)), `${c.folder} codes use its prefix`);
@@ -28,8 +43,8 @@ describe('study index from static/pages', () => {
 
 	test('chapters carry their week from the hub', () => {
 		const ais09 = index.courses.get('course_ais').chapters.find((c) => c.folder === 'ais09-fraud-techniques');
-		assert.strictEqual(ais09.week, 'Week 10');
-		assert.strictEqual(ais09.weekDate, '2026-10-19');
+		assert.strictEqual(ais09.week, 'Week 11');
+		assert.strictEqual(ais09.weekDate, '2027-03-22');
 		assert.strictEqual(ais09.module, 'Module 3: Controls and Fraud');
 	});
 

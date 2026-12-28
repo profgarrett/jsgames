@@ -1,6 +1,5 @@
 import React from 'react';
 import { Form, Button } from 'react-bootstrap';
-import { Link } from 'react-router';
 
 
 interface PropsType {
@@ -81,7 +80,6 @@ export default class LoginCurrentUser extends React.Component<PropsType, StateTy
 					/>
 				</Form.Group>
 					<Button type='submit' variant='primary' disabled={this.props.disabled}>Login</Button>
-					<span style={{ marginLeft: 10}}><Link to='/password'>reset</Link></span>
 			</Form>
 			</div>
 		);

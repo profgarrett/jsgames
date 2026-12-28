@@ -15,6 +15,7 @@ const {
 	validate_section_input,
 	validate_enrollment_input,
 	validate_user_input,
+	validate_set_password_input,
 	validate_bulk_enrollment_input,
 	bulk_candidates,
 	plan_bulk_enrollment,
@@ -276,7 +277,38 @@ describe('validate_user_input', () => {
 });
 
 
+describe('validate_set_password_input', () => {
+	test('accepts a password of the minimum length, untrimmed', () => {
+		const r = validate_set_password_input({ password: ' abcdefg' });
+		assert.strictEqual(r.error, null);
+		assert.strictEqual(r.value.password, ' abcdefg');
+	});
+
+	test('rejects a missing body, a missing password and a short one', () => {
+		assert.match(validate_set_password_input(null).error, /body/);
+		assert.match(validate_set_password_input({}).error, /required/);
+		assert.match(validate_set_password_input({ password: 12345678 }).error, /required/);
+		assert.match(validate_set_password_input({ password: 'short' }).error, /at least 8/);
+	});
+
+	test('rejects a password longer than bcrypt can use (72 bytes)', () => {
+		assert.strictEqual(validate_set_password_input({ password: 'a'.repeat(72) }).error, null);
+		assert.match(validate_set_password_input({ password: 'a'.repeat(73) }).error, /72 bytes/);
+		// Multi-byte characters count by bytes, not characters.
+		assert.match(validate_set_password_input({ password: 'é'.repeat(37) }).error, /72 bytes/);
+	});
+});
+
 describe('shape_users_rows', () => {
+	test('carries auth_provider, so the page knows who can have a password set', () => {
+		const shaped = shape_users_rows([
+			{ iduser: 1, username: 'a@b.com', auth_provider: 'password', idsection: null },
+			{ iduser: 2, username: 'b@b.com', auth_provider: 'google', idsection: null },
+			{ iduser: 3, username: 'c@b.com', idsection: null },
+		]);
+		assert.deepStrictEqual(shaped.map(u => u.auth_provider), ['password', 'google', null]);
+	});
+
 	test('folds several rows into one user with several sections', () => {
 		const shaped = shape_users_rows([
 			{ iduser: 1, username: 'a@b.com', idsection: 5, code: 'acct301', title: 'AIS', year: 2026, term: 'Fall', role: 'student' },

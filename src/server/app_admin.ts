@@ -312,6 +312,31 @@ function validate_user_input( body: any ): IValidationResult {
 
 
 /**
+	Validate the body of POST /users/:iduser/password.
+
+	Same length rule as creating a user. Not trimmed: leading/trailing spaces are
+	legitimate in a password. The upper bound is bcrypt's: it ignores everything
+	after 72 bytes, so a longer password would silently match a shorter one.
+*/
+const MAX_PASSWORD_BYTES = 72;
+
+function validate_set_password_input( body: any ): IValidationResult {
+	const fail = (error: string): IValidationResult => ({ error, value: null });
+
+	if( typeof body !== 'object' || body === null ) return fail('Missing request body');
+
+	const password = typeof body.password === 'string' ? body.password : '';
+	if( password === '' ) return fail('Password is required');
+	if( password.length < MIN_PASSWORD_LENGTH )
+		return fail('Password must be at least ' + MIN_PASSWORD_LENGTH + ' characters');
+	if( Buffer.byteLength(password, 'utf8') > MAX_PASSWORD_BYTES )
+		return fail('Password must be ' + MAX_PASSWORD_BYTES + ' bytes or fewer');
+
+	return { error: null, value: { password } };
+}
+
+
+/**
 	Fold the flat rows of the users+enrollments join into one object per user.
 
 	The LEFT OUTER JOIN gives a user with no sections a single row with null
@@ -326,6 +351,9 @@ function shape_users_rows( rows: Array<any> ): Array<any> {
 			by_id.set(row.iduser, {
 				iduser: row.iduser,
 				username: row.username,
+				// 'password', 'google' or 'prolific'. Only password accounts can have
+				// their password set from the admin page.
+				auth_provider: row.auth_provider ?? null,
 				sections: [],
 			});
 		}
@@ -372,7 +400,7 @@ router.get('/users',
 	try {
 		// Explicit column list: hashed_password, google_sub, and ip must never
 		// leave the server.
-		const sql = `SELECT users.iduser, users.username,
+		const sql = `SELECT users.iduser, users.username, users.auth_provider,
 					sections.idsection, sections.code, sections.title,
 					sections.year, sections.term, users_sections.role
 				FROM users
@@ -434,6 +462,46 @@ router.post('/users',
 	} catch (e: any) {
 		if( e && e.code === 'ER_DUP_ENTRY' )
 			return res.status(409).json({ error: 'That username already exists' });
+		log_error(e);
+		next(e);
+	}
+});
+
+
+/*
+	Set a password account's password.
+
+	Replaces the self-service email reset, which was removed (2026-12). The admin
+	picks or generates a password and gives it to the user privately. Google and
+	Prolific accounts sign in without a password, so they are refused: a password
+	on one of them would open a second way into the account.
+*/
+router.post('/users/:iduser/password',
+	nocache, user_require_logged_in, user_require_admin,
+	async (req: Request, res: Response, next: NextFunction): Promise<any> => {
+	try {
+		const iduser = as_id(req.params.iduser);
+		if( iduser === null ) return res.status(400).json({ error: 'A valid user id is required' });
+
+		const { error, value } = validate_set_password_input(req.body);
+		if( error !== null ) return res.status(400).json({ error });
+
+		const rows = await run_mysql_query(
+			'SELECT iduser, username, auth_provider FROM users WHERE iduser = ? LIMIT 1', [iduser]);
+		if( rows.length === 0 ) return res.status(404).json({ error: 'That user does not exist' });
+		if( rows[0].auth_provider !== 'password' ) {
+			return res.status(400).json({
+				error: rows[0].username + ' signs in with ' + rows[0].auth_provider + ', not a password' });
+		}
+
+		await run_mysql_query(
+			'UPDATE users SET hashed_password = ? WHERE iduser = ?',
+			[hash_password(value.password), iduser]);
+
+		// Never echo the password or its hash.
+		res.json({ iduser: iduser, username: rows[0].username });
+
+	} catch (e) {
 		log_error(e);
 		next(e);
 	}
@@ -637,6 +705,7 @@ export {
 	validate_section_input,
 	validate_enrollment_input,
 	validate_user_input,
+	validate_set_password_input,
 	validate_bulk_enrollment_input,
 	bulk_candidates,
 	plan_bulk_enrollment,

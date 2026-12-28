@@ -6,7 +6,7 @@ import { loadUserFromServer } from './Authentication';
 import { postJson } from './Api';
 import ServiceHealthBanner from './ServiceHealth';
 import { Loading } from './Misc';
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 
 // TODO: Fix Cache buster .s
 //import { CacheBuster } from './CacheBuster';
@@ -161,8 +161,8 @@ export default function LoginContainer() {
 	let messageAlert;
 
 	if( message === 'ExistingUser' ) {
-		messageAlert = <Alert variant={messageStyle} >This user already exists. Do you want 
-			to <Link to='/password'>reset your password</Link>?</Alert>;
+		messageAlert = <Alert variant={messageStyle} >This user already exists. If you have
+			forgotten your password, please email profgarrett@gmail.com.</Alert>;
 	} else if(message === 'BadUsername' ) {
 		messageAlert = <Alert variant={messageStyle} >Sorry, but your email is not valid. Please check it and try again.</Alert>;
 	} else if(message === 'InvalidCode' ) {

@@ -25,6 +25,7 @@ export type ApiErrorCode =
 	| 'UNAUTHORIZED'   // 401 / 403
 	| 'NOT_FOUND'      // 404
 	| 'SERVER_ERROR'   // 500, or any other non-ok status
+	| 'RATE_LIMITED'   // 429: too many attempts (eg failed logins)
 	| 'BAD_RESPONSE'   // 200, but the body was not JSON
 	| 'APP';           // server said 200 with { error: ... } / { _error: ... }
 
@@ -80,6 +81,9 @@ export function friendly_message(code: ApiErrorCode, action = 'finish that'): st
 
 		case 'UNAUTHORIZED':
 			return 'Invalid username or password.';
+
+		case 'RATE_LIMITED':
+			return 'Too many attempts. Please wait a few minutes and try again.';
 
 		case 'NOT_FOUND':
 			return 'That page is no longer available. If you followed a link from the site, '
@@ -148,6 +152,11 @@ async function request_json<T>(method: string, url: string, body: any, options: 
 	if(res.status === 503 || (json && json.error_code === 'DB_UNAVAILABLE')) {
 		throw api_error('DB_UNAVAILABLE', res.status,
 			options.db_message || friendly_message('DB_UNAVAILABLE', action));
+	}
+
+	if(res.status === 429) {
+		throw api_error('RATE_LIMITED', res.status,
+			(json && typeof json.message === 'string') ? json.message : friendly_message('RATE_LIMITED', action));
 	}
 
 	if(res.status === 404) {

@@ -16,9 +16,9 @@ import { DEBUG, MYSQL_HOST, MYSQL_DATABASE } from './secret.js';
 // Add a more realistic delay when in debug, useful for making that loading status screens work properly.
 const DEBUG_DELAY = DEBUG ? 500 : 0;
 
-import { update_mysql_database_schema, db_ping, is_db_unavailable_error } from './mysql';
+import { update_mysql_database_schema, db_ping, is_db_unavailable_error, get_schema_version } from './mysql';
 import { nocache, log_error, session_refresh, session_initialize, build_api_error_response,
-	user_require_logged_in, user_require_admin } from './network';
+	user_require_logged_in, user_require_admin, user_get_isadmin } from './network';
 import { start_bugsnag, report_error } from './bugsnag';
 
 
@@ -167,10 +167,22 @@ app.use('/api/study', app_study);
 
 
 // Update SQL schema to latest.  Safe to re-run.
-app.get('/api/sql/', 
+/*
+	Admin only: it runs DDL against the production database.
+
+	One exception: a brand-new database (no schema_version table yet) has no users
+	table, so nobody can be logged in. Anyone may run the first install, exactly
+	once; after that the schema exists and this needs the admin.
+*/
+app.get('/api/sql/', nocache,
 	async (req: Request, res: Response, next: NextFunction): Promise<any> => {
 	
 	try {
+		if(!user_get_isadmin(req)) {
+			const current = await get_schema_version();
+			if(current > 0) return res.sendStatus(401);
+		}
+
 		const v = await update_mysql_database_schema();
 		// sql30 added chapter marks: fill them from the answer log once.
 		if (v.old_version < 30) v.study_marks = await rebuild_study_marks();

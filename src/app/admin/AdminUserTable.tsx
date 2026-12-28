@@ -7,6 +7,7 @@ import { iAdminUser, iAdminUserSection } from './iAdmin';
 interface AdminUserTablePropsType {
 	users: iAdminUser[];
 	onRemove: (user: iAdminUser, section: iAdminUserSection) => void;
+	onSetPassword: (user: iAdminUser) => void;
 }
 
 
@@ -57,6 +58,21 @@ export default function AdminUserTable(props: AdminUserTablePropsType): ReactEle
 		);
 	};
 
+	// Google and Prolific accounts have no password to set; say how they sign in instead.
+	const render_password_cell = (user: iAdminUser): ReactElement => {
+		if (user.auth_provider !== 'password') {
+			return <span style={{ color: 'gray' }}>{user.auth_provider || 'unknown'}</span>;
+		}
+		return (
+			<Button
+				variant='outline-secondary'
+				size='sm'
+				title={'Set a new password for ' + user.username}
+				onClick={() => props.onSetPassword(user)}
+			>Set password</Button>
+		);
+	};
+
 	const columns = [
 		{
 			id: 'username',
@@ -81,6 +97,12 @@ export default function AdminUserTable(props: AdminUserTablePropsType): ReactEle
 			Header: 'Remove from',
 			width: 180,
 			accessor: (row: iAdminUser) => render_remove_buttons(row),
+		},
+		{
+			id: 'password',
+			Header: 'Password',
+			width: 130,
+			accessor: (row: iAdminUser) => render_password_cell(row),
 		},
 		{
 			id: 'iduser',

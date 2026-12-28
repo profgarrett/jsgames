@@ -137,37 +137,69 @@ async function db_ping(): Promise<boolean> {
 }
 
 
+/*
+	Connection pool, shared by every query.
+
+	This used to open a brand-new TCP connection (plus MySQL handshake and auth) to
+	MYSQL_HOST for every single query and close it afterwards. A page load can run
+	several queries, so a class logging in at once meant hundreds of handshakes to
+	DreamHost's MySQL, and could hit its per-user connection limit (ER_CON_COUNT_ERROR).
+
+	The pool keeps up to POOL_CONNECTION_LIMIT connections open and queues the rest.
+	Idle connections are closed after POOL_IDLE_MS, well under MySQL's wait_timeout,
+	so the pool never hands out a connection the server has already dropped. mysql2
+	discards a connection that errors, so a dead one is not reused.
+
+	Created lazily, so tests and scripts that never touch the database don't open one.
+*/
+const POOL_CONNECTION_LIMIT = 10;
+const POOL_IDLE_MS = 30 * 1000;
+
+let pool: mysql.Pool | null = null;
+
+function get_pool(): mysql.Pool {
+	if(pool === null) {
+		pool = mysql.createPool({
+			host: MYSQL_HOST,
+			user: MYSQL_USER,
+			password: MYSQL_PASSWORD,
+			database: MYSQL_DATABASE,
+			allowPublicKeyRetrieval: true,
+			waitForConnections: true,
+			connectionLimit: POOL_CONNECTION_LIMIT,
+			maxIdle: 2,
+			idleTimeout: POOL_IDLE_MS,
+			queueLimit: 0,
+			enableKeepAlive: true,
+			connectTimeout: 10 * 1000,
+		});
+	}
+	return pool;
+}
+
+
 /**
- * Execute a MYSQL query synchronously.
+ * Execute a MYSQL query.
  * 
  * @param sql Query
  * @param values Array of values to insert into the query for each ? placeholder.
  * @returns Either an array of results, an empty array, or insertId if an insert, affectedRows if not a select.
  */
 async function run_mysql_query(sql: string, values?: Array<any>): Promise<Array<any>| any> {
-	let connection: mysql.Connection | null = null;
-	let queryResults: Array<any> = [];
 	if(!sql || sql.length === 0) {
 		throw new Error('SQL query is empty');
 	}
 
 	try {
-		connection = await mysql.createConnection({
-			host: MYSQL_HOST,
-			user: MYSQL_USER,
-			password: MYSQL_PASSWORD,
-			database: MYSQL_DATABASE,
-			allowPublicKeyRetrieval: true 
-		});
-
 		if(MYSQL_DEBUG_QUERIES) {
 			console.log('Running query: ' + sql);
 			if(values) console.log('With values: ' + JSON.stringify(values));
 		}
 
-		const [results, fields] = await connection.query(sql, values);
-		queryResults = results as Array<any>;
-		
+		// pool.query checks out a connection, runs the query and releases it, even on error.
+		const [results] = await get_pool().query(sql, values);
+		return results as Array<any>;
+
 	} catch (error: any) {
 		if(DEBUG) {
 			console.error('Error in run_mysql_query: ' + error.code + ' ' + error.sqlMessage);
@@ -179,14 +211,7 @@ async function run_mysql_query(sql: string, values?: Array<any>): Promise<Array<
 		if(is_db_unavailable_error(error)) throw make_db_unavailable_error(error);
 
 		throw error;
-	} finally {
-		// If we have a connection, close it.
-		if(connection && connection.end) {
-			await connection.end();
-		}
 	}
-
-	return queryResults;
 }
 
 
@@ -315,6 +340,9 @@ async function is_faculty(username: string): Promise<any> {
 	What is the current version of the DB?
 	Looks at schema_version table.
 */
+// Current schema version, or 0 on a fresh database with no tables yet.
+const get_schema_version = (): Promise<number> => _update_get_version();
+
 async function _update_get_version(): Promise<any> {
 	const sql = 'select max(idversion) as idversion from schema_version';
 
@@ -440,6 +468,7 @@ async function _update_fix_bad_page_data6(): Promise<any> {
 
 
 export {
+	get_schema_version,
 	to_utc, from_mysql_to_utc, from_utc_to_myql,
 	is_faculty,
 	run_mysql_query,

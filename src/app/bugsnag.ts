@@ -33,7 +33,8 @@ const REDACTED_KEYS: (string | RegExp)[] = [
 	/pass/i, /token/i, /secret/i, /cookie/i, /authorization/i, /api_?key/i, 'username', 'email',
 ];
 
-// /password/?passwordreset=<code> carries a live reset code in the URL.
+// /password/?passwordreset=<code> carried a live reset code in the URL. The reset
+// flow is gone (2026-12), but old emailed links may still be opened, so keep redacting.
 const scrub_url = (s: string): string =>
 	s.replace(/([?&])(passwordreset)=[^&#\s"']*/gi, '$1$2=[REDACTED]');
 

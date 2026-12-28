@@ -302,5 +302,7 @@ async function queryFactory_getClientResults(json: any): Promise<{ rows: any[], 
 
 export { 
 		queryFactory_getClientResults,
-		proto_queryFactory_getSolutionResults, proto_queryFactory_getClientResults 
+		proto_queryFactory_getSolutionResults, proto_queryFactory_getClientResults,
+		// Used by queryFactory.ts to run student SQL in a worker thread.
+		return_create_tables, return_insert_intos, apply_default_sort_if_no_order_by_clause,
 	};
