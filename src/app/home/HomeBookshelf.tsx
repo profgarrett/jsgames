@@ -66,10 +66,9 @@ export default function HomeBookshelf(): ReactElement {
 			<h1 className='shelf-title'>Free data analysis books</h1>
 			<div className='shelf-rule' />
 			<p className='shelf-lead'>
-				These are free books for my classes at WVU.
+				These are free books and notes for my classes at WVU.
 				Sign in with Google to get access to flashcards, problem sets, and tutorials.
 			</p>
-
 			<section className='shelf' aria-label='Books'>
 				<div className='shelf-row'>
 					{ BOOKS.map((book) => (
@@ -83,6 +82,9 @@ export default function HomeBookshelf(): ReactElement {
 							<h2><Link to={`/pages/${hubSlug(book.course)}`}>{ book.title }</Link></h2>
 							<p>{ book.blurb }</p>
 							<div className='shelf-meta'>{ bookMeta(hubs[book.course]) }</div>
+							{ book.restricted
+								? <div className='shelf-restricted'>Contact Dr. Garrett to be addeded to the class.</div>
+								: null }
 							<Link className='shelf-open' to={`/pages/${hubSlug(book.course)}`}>Open book &rarr;</Link>
 						</div>
 					)) }

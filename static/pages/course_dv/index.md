@@ -20,11 +20,22 @@ https://nrennie.rbind.io/blog/year-in-data-viz-2025/
 - 	- https://www.visualcapitalist.com/cp/life-expectancy-vs-healthcare-spending-1970-2023/
 	- https://github.com/zhu-xlab/GlobalBuildingAtlas?tab=readme-ov-file
 
+
+demographics:
+
+map of the US: https://www.natesilver.net/p/the-18-regions-of-the-united-states
+
+
+Income as people: https://www.nytimes.com/interactive/2026/12/21/opinion/america-income-inequality.html?unlocked_article_code=1.Z1E.V68r.f0QEPwbzYSxz&smid=url-share
+
+LA City:  La city cc dataset fraud
+
+
 ---->
 
 
 
-This course introduces students to data analysis through visualization. Students will learn how to clean, understanding, and visualize data using Tableau and PowerBI. They will also learn foundational SQL concepts, as well as be exposed to Python.
+This course introduces students to data analysis through visualization. Students will learn how to clean, understand, and visualize data using Tableau and PowerBI. They will also learn foundational SQL concepts, as well as be exposed to Python.
 
 ## Module 1: SQL
 

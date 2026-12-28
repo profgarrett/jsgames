@@ -108,7 +108,7 @@ export default function SiteHeader(): ReactElement {
 
 					{hub && hub.title
 						? <Link to={`/pages/${hub.rootSlug}`} className='book-header-brand'>{hub.title}</Link>
-						: <Link to='/' className='book-header-brand'>Nathan Garrett's Books</Link>}
+						: <Link to='/' className='book-header-brand'>books.profgarrett.com</Link>}
 
 					</div>
 

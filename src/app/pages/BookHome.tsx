@@ -286,24 +286,35 @@ export default function BookHome({ page }: IBookHomeProps): ReactElement {
 			</li>
 		);
 	};
+/* Breadcrumb navigation for the book's home page 
+ 					<nav className='bookhome-crumb' aria-label='Breadcrumb'>
+						<Link to='/'>Library</Link> &rsaquo; { title }
+					</nav>
+
+							<h1 className='bookhome-title'>{ title }</h1>
+
+					*/
 
 	return (
 		<div className='bookhome'>
 			<section className='bookhome-band'>
 				<div className='bookhome-band-inner'>
-					<nav className='bookhome-crumb' aria-label='Breadcrumb'>
-						<Link to='/'>Library</Link> &rsaquo; { title }
-					</nav>
+
 					<div className='bookhome-head'>
 						{ book ? <BookCover book={book} small /> : null }
 						<div className='bookhome-text'>
-							<h1 className='bookhome-title'>{ title }</h1>
-							{ intro.byline.length > 0 ? <div className='bookhome-byline'>{ intro.byline.join(' · ') }</div> : null }
 							<div className='bookhome-about'>
 								{ intro.paragraphs.map((paragraph, i) => (
-									<ReactMarkdown key={i} remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSanitize]}>{ paragraph }</ReactMarkdown>
+									<ReactMarkdown key={i} 
+										remarkPlugins={[remarkGfm]} 
+										rehypePlugins={[rehypeSanitize]}
+										components={{
+											p: ({ node, ...props }) => <p className='m-0 p-0' {...props} />
+										}}
+										>{ paragraph }</ReactMarkdown>
 								)) }
 							</div>
+							{ intro.byline.length > 0 ? <div className='bookhome-byline'>{ intro.byline.join(' · ') }</div> : null }
 							<div className='bookhome-actions'>
 								{ reviewAction }
 								{ flashcardsAction }

@@ -73,3 +73,31 @@ export function useTutorialProgress(codes: string[]): ITutorialProgress[] | null
 
 	return enabled && loaded && loaded.key === key ? loaded.tutorials : null;
 }
+
+/*
+	The courses the signed-in user's sections link to (GET /api/study/courses),
+	used to decide who may open a restricted book. Visitors get [] at once.
+	null while loading. On an error, [] -- the user then sees the "contact
+	your professor" message, which is the safe side for this check.
+*/
+let _linkedCache: string[] | null = null;
+
+export function useLinkedCourses(): string[] | null {
+	const signedIn = isSignedIn();
+	const [linked, setLinked] = useState<string[] | null>(signedIn ? _linkedCache : []);
+
+	useEffect(() => {
+		if (!signedIn) { setLinked([]); return; }
+		let ignore = false;
+		getJsonQuietly<{ linked?: unknown }>('/api/study/courses')
+			.then((json) => {
+				const list = Array.isArray(json.linked) ? json.linked.filter((c): c is string => typeof c === 'string') : [];
+				_linkedCache = list;
+				if (!ignore) setLinked(list);
+			})
+			.catch(() => { if (!ignore) setLinked([]); });
+		return () => { ignore = true; };
+	}, [signedIn]);
+
+	return linked;
+}

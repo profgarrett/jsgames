@@ -10,8 +10,6 @@
 
 This course introduces students to data analysis and modeling using Python programming language. Students will learn how to clean, analyze, visualize, and model data using popular Python libraries such as Pandas, NumPy, Matplotlib, Seaborn, and Scikit-learn. The course covers essential concepts in data science, including exploratory data analysis, statistical inference, regression analysis, and machine learning techniques.
 
-Each week covers Python and Machine Learning concepts.  Most modules have a deliverable that is due Monday night at 11:59pm. 
-
 ## Module 1: Python Core Skills
 
 ### Week 1 - August 17, 2026

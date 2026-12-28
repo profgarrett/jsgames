@@ -5,7 +5,10 @@ import { Message, Loading } from '../components/Misc';
 import iPage from './iPage';
 import PageView from './PageView';
 import BookHome from './BookHome';
-import { isCourseHubSlug } from './bookCatalog';
+import BookRestricted from './BookRestricted';
+import { isCourseHubSlug, bookForCourse, courseOfSlug, canOpenBook } from './bookCatalog';
+import { useLinkedCourses } from './useStudyData';
+import { getUserFromBrowser } from '../components/Authentication';
 
 export const requestPage = async (slug: string): Promise<iPage> => {
 	const encodedSlug = slug.split('/').map(encodeURIComponent).join('/');
@@ -59,6 +62,15 @@ export default function PageViewContainer(): ReactElement {
 	const params = useParams();
 	const slug = params['*'] ? params['*'] : '';
 
+	// Restricted books (bookCatalog.ts): everyone sees them on the shelf, but
+	// only enrolled students and admins get the pages. Interface only.
+	const book = bookForCourse(courseOfSlug(slug));
+	const linked = useLinkedCourses();
+	const user = getUserFromBrowser();
+	const gated = !!book?.restricted && !user.isAdmin;
+	const waitingForAccess = gated && linked === null;
+	const blocked = gated && linked !== null && !canOpenBook(book, user, linked);
+
 	useEffect(() => {
 		let ignore = false;
 
@@ -104,6 +116,22 @@ export default function PageViewContainer(): ReactElement {
 			ignore = true;
 		};
 	}, [slug]);
+
+	if (blocked && book) {
+		return (
+			<div className='book-page'>
+				<BookRestricted book={book} signedIn={user.username !== ''} target={`/pages/${slug}`} />
+			</div>
+		);
+	}
+
+	if (waitingForAccess) {
+		return (
+			<div className='book-page'>
+				<Loading loading={true} />
+			</div>
+		);
+	}
 
 	return (
 		<div className='book-page'>

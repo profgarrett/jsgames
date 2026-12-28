@@ -1031,3 +1031,24 @@ body.book-theme-body .book-main a.study-item {
 .book-contents-status .mark-icon {
 	margin-right: 0 !important;
 }
+
+/* Restricted books (bookCatalog.ts `restricted`): the note on the shelf, and the
+   message shown in place of the book's pages. */
+.shelf-restricted {
+	margin-top: 6px;
+	font-size: 0.8125rem;
+	font-style: italic;
+	color: var(--book-muted);
+}
+
+.book-restricted {
+	max-width: 36rem;
+	margin: 64px auto;
+	padding: 32px;
+	text-align: center;
+}
+
+.book-restricted h1 {
+	font-size: 1.5rem;
+	margin-bottom: 16px;
+}
