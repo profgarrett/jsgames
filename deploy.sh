@@ -256,11 +256,18 @@ echo ""
 echo "Verifying deploy..."
 sleep 3
 
-if ssh $SSH_HOST "curl -sS -m 10 -f http://127.0.0.1:9000/api/health > /dev/null"; then
-	echo "  OK: /api/health returned 200 (new server is up, database is reachable)."
+HEALTH_BODY=$(ssh $SSH_HOST "curl -sS -m 10 http://127.0.0.1:9000/api/health" 2>&1 || true)
+if echo "$HEALTH_BODY" | grep -q '"db":"up"'; then
+	echo "  OK: /api/health says the new server is up and the database has its tables."
 else
-	echo "  WARNING: /api/health did not return 200."
-	echo "  The old process may still be running, or mysql is down. Check with:"
+	echo "  WARNING: /api/health did not report the database as up."
+	echo "  Response: $HEALTH_BODY"
+	if echo "$HEALTH_BODY" | grep -q 'DB_NOT_INSTALLED'; then
+		echo "  DB_NOT_INSTALLED: connected to MySQL, but the tables are missing. Check"
+		echo "  MYSQL_DATABASE in secret.distribution.js. For a new database, import a dump or"
+		echo "  visit /api/sql once to create the tables. Logins fail until then."
+	fi
+	echo "  Otherwise the old process may still be running, or mysql is down. Check with:"
 	echo "    ssh $SSH_HOST 'pm2 list; pm2 logs jsgames --lines 50'"
 	echo "  jsgames still points at release $RELEASE_ID. To go back to the previous one:"
 	echo "    ./rollback.sh"

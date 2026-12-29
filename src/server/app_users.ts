@@ -19,6 +19,7 @@ import {
 
 import { ADMIN_OVER_PASSWORD, GOOGLE_CLIENT_ID } from './secret';
 import { apply_nickname_on_login } from './app_nicknames';
+import { add_new_account_to_unassigned, remove_from_unassigned } from './unassigned';
 
 // Client used to verify Google ID tokens sent from the browser.
 const google_client = new OAuth2Client(GOOGLE_CLIENT_ID);
@@ -358,6 +359,7 @@ router.post('/google_login',
 
 		let iduser: number;
 		let login_username: string;
+		let is_new_account = false;
 
 		if( rows.length === 0 ) {
 			// 4a. New user: create it with an unusable random password (no section yet).
@@ -369,6 +371,7 @@ router.post('/google_login',
 			if( insert_results.affectedRows !== 1 ) return res.sendStatus(500);
 			iduser = insert_results.insertId;
 			login_username = email;
+			is_new_account = true;
 
 		} else {
 			iduser = rows[0].iduser;
@@ -384,10 +387,15 @@ router.post('/google_login',
 			}
 		}
 
-		// 5. If a valid join code was supplied, add them to that section (idempotent).
-		//    Works for brand-new and returning users alike.
+		// 5. If a valid join code was supplied, add them to that section (idempotent)
+		//    and take them out of the unassigned section. Works for brand-new and
+		//    returning users alike. A brand-new account with no code goes into the
+		//    unassigned section (see unassigned.ts).
 		if( section.idsection != null ) {
 			await ensure_section_membership(iduser, section.idsection);
+			await remove_from_unassigned(iduser, section.idsection);
+		} else if( is_new_account ) {
+			await add_new_account_to_unassigned(iduser);
 		}
 
 		// 6. Log in exactly like the password path.
@@ -457,6 +465,7 @@ router.post('/prolific_login',
 		const rows = await run_mysql_query('SELECT iduser FROM users WHERE username = ? LIMIT 1', [username]);
 
 		let iduser: number;
+		let is_new_account = false;
 		if( rows.length === 0 ) {
 			const password = 'r' + crypto.randomBytes(24).toString('hex'); // unusable, never given to the participant
 			const hashed_password = hash_password(password);
@@ -465,12 +474,18 @@ router.post('/prolific_login',
 				[username, hashed_password, client_ip(req), 'prolific']);
 			if( insert_results.affectedRows !== 1 ) return res.sendStatus(500);
 			iduser = insert_results.insertId;
+			is_new_account = true;
 		} else {
 			iduser = rows[0].iduser;
 		}
 
+		// Same rule as google_login: a code moves them out of the unassigned section,
+		// and a new account without one goes into it.
 		if( section.idsection != null ) {
 			await ensure_section_membership(iduser, section.idsection);
+			await remove_from_unassigned(iduser, section.idsection);
+		} else if( is_new_account ) {
+			await add_new_account_to_unassigned(iduser);
 		}
 
 		await user_login(username, '', req, res);

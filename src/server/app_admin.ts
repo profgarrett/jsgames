@@ -39,6 +39,7 @@ import {
 	nocache, log_error, hash_password,
 	user_require_logged_in, user_require_admin } from './network';
 import { nickname_to_email } from './app_nicknames';
+import { add_new_account_to_unassigned, remove_from_unassigned } from './unassigned';
 import { STUDENT_EMAIL_DOMAIN } from './secret';
 
 import type { Request, Response, NextFunction } from 'express';
@@ -454,6 +455,9 @@ router.post('/users',
 			await run_mysql_query(
 				'INSERT INTO users_sections (iduser, idsection, role) VALUES (?, ?, ?)',
 				[iduser, value.idsection, value.role]);
+		} else {
+			// No section: the unassigned section holds it (see unassigned.ts).
+			await add_new_account_to_unassigned(iduser);
 		}
 
 		// Never echo the password or its hash.
@@ -583,6 +587,9 @@ router.post('/enrollments',
 			'INSERT INTO users_sections (iduser, idsection, role) VALUES (?, ?, ?)',
 			[value.iduser, value.idsection, value.role]);
 
+		// Joined a real section, so no longer unassigned (no-op if this IS that section).
+		await remove_from_unassigned(value.iduser, value.idsection);
+
 		res.json({ idusers_sections: insert.insertId, ...value });
 
 	} catch (e: any) {
@@ -642,6 +649,8 @@ router.post('/enrollments/bulk',
 			await run_mysql_query(
 				'INSERT IGNORE INTO users_sections (iduser, idsection, role) VALUES ?',
 				[to_add.map( r => [r.iduser, value.idsection, BULK_ROLE] )]);
+
+			await remove_from_unassigned(to_add.map( r => r.iduser ), value.idsection);
 		}
 
 		const count = (status: string): number => results.filter( r => r.status === status ).length;

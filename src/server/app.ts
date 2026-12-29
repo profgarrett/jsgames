@@ -16,7 +16,7 @@ import { DEBUG, MYSQL_HOST, MYSQL_DATABASE } from './secret.js';
 // Add a more realistic delay when in debug, useful for making that loading status screens work properly.
 const DEBUG_DELAY = DEBUG ? 500 : 0;
 
-import { update_mysql_database_schema, db_ping, is_db_unavailable_error, get_schema_version } from './mysql';
+import { update_mysql_database_schema, db_ping, db_health_error_code, get_schema_version } from './mysql';
 import { nocache, log_error, session_refresh, session_initialize, build_api_error_response,
 	user_require_logged_in, user_require_admin, user_get_isadmin } from './network';
 import { start_bugsnag, report_error } from './bugsnag';
@@ -200,7 +200,8 @@ app.get('/api/sql/', nocache,
 /*
 	Health check.
 
-	Answers 200 {db:'up'} or 503 {db:'down'}. Three uses:
+	Answers 200 {db:'up'} or 503 {db:'down'}. 'up' means the database answers AND
+	its tables exist (see db_ping); error_code says which part failed. Three uses:
 		1. the client shows a banner before a student types anything (Api.ts / ServiceHealth.tsx),
 		2. something to curl during a deploy,
 		3. a URL for uptime monitoring that actually exercises the database rather than
@@ -221,7 +222,7 @@ app.get('/api/health', nocache,
 		return res.status(503).set('Retry-After', '60').json({
 			status: 'degraded',
 			db: 'down',
-			error_code: is_db_unavailable_error(e) ? 'DB_UNAVAILABLE' : 'SERVER_ERROR',
+			error_code: db_health_error_code(e),
 			ms: Date.now() - started,
 		});
 	}
@@ -527,6 +528,14 @@ app.listen(PORT, async function(){
 		await db_ping();
 		console.log('database connection ok (' + MYSQL_HOST + '/' + MYSQL_DATABASE + ')');
 	} catch(e: any) {
+		if(db_health_error_code(e) === 'DB_NOT_INSTALLED') {
+			console.error(
+				'DATABASE IS EMPTY at startup: connected to ' + MYSQL_HOST + '/' + MYSQL_DATABASE +
+				' but its tables do not exist. Logins and saves will all fail. Either MYSQL_DATABASE ' +
+				'in secret.js names the wrong database, or this is a new database: import a dump, ' +
+				'or visit /api/sql once to create the tables.');
+			return;
+		}
 		console.error(
 			'DATABASE UNREACHABLE at startup: ' + (e && e.code ? e.code : e) + '. ' +
 			'Logins, saves and reports will all fail until this is fixed. Check that mysqld ' +

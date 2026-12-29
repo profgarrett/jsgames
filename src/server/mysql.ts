@@ -1,4 +1,5 @@
-import { MYSQL_HOST, MYSQL_USER, MYSQL_PASSWORD, MYSQL_DATABASE, MYSQL_DEBUG_QUERIES, DEBUG } from './secret.js'; 
+import { MYSQL_HOST, MYSQL_USER, MYSQL_PASSWORD, MYSQL_DATABASE, MYSQL_DEBUG_QUERIES, DEBUG,
+	ADMIN_USERNAME, ADMIN_OVER_PASSWORD } from './secret.js'; 
 import { IfLevelSchema, LEVEL_DERIVED_PROPS_VERSION } from './../shared/IfLevelSchema';
 //import mysql from 'promise-mysql';
 
@@ -32,6 +33,11 @@ import { sql27 } from './../../sql/sql27.js';
 import { sql28 } from './../../sql/sql28.js';
 import { sql29 } from './../../sql/sql29.js';
 import { sql30 } from './../../sql/sql30.js';
+// @ts-ignore -- plain CommonJS
+import { sql31, SQL31_VERSION, UNASSIGNED_SECTION_CODE } from './../../sql/sql31.js';
+// @ts-ignore
+import bcrypt from 'bcryptjs';
+import crypto from 'crypto';
 
 
 /**
@@ -128,12 +134,32 @@ function is_db_unavailable_error(e: any): boolean {
 }
 
 /*
-	Cheapest possible round trip to the database. Used by /api/health and by the
-	startup check in app.ts. Throws (a DatabaseUnavailableError) when the DB is down.
+	Cheap round trip that also proves the schema is installed. Used by /api/health
+	and by the startup check in app.ts. Throws (a DatabaseUnavailableError) when the
+	DB is down or empty.
+
+	This used to be `SELECT 1`, which succeeds against an empty database. On
+	2026-12-28 production was pointed at a new, empty database: /api/health said
+	"up" and deploy.sh said OK while every login failed. Reading one row of users
+	(by primary key, so it costs nothing) catches that.
 */
 async function db_ping(): Promise<boolean> {
-	await run_mysql_query('SELECT 1');
+	await run_mysql_query('SELECT iduser FROM users LIMIT 1');
 	return true;
+}
+
+/*
+	The error_code /api/health reports for a failed db_ping.
+
+	DB_NOT_INSTALLED   connected, but the tables are missing: wrong database name in
+	                   secret.js, or a new database that needs /api/sql (or an import).
+	DB_UNAVAILABLE     could not reach or log in to MySQL.
+	SERVER_ERROR       anything else.
+*/
+function db_health_error_code(e: any): 'DB_NOT_INSTALLED' | 'DB_UNAVAILABLE' | 'SERVER_ERROR' {
+	if(is_no_such_table_error(e)) return 'DB_NOT_INSTALLED';
+	if(is_db_unavailable_error(e)) return 'DB_UNAVAILABLE';
+	return 'SERVER_ERROR';
 }
 
 
@@ -297,10 +323,64 @@ async function update_mysql_database_schema(): Promise<any> {
 	if(old_version < 28 ) await _update_update_version( sql28 );
 	if(old_version < 29 ) await _update_update_version( sql29 );
 	if(old_version < 30 ) await _update_update_version( sql30 );
+	if(old_version < 31 ) {
+		// The unassigned section, then the admin account (needs a hash made at run
+		// time), and only then the version row. See sql/sql31.js.
+		await _update_update_version( sql31 );
+		await _update_create_admin31();
+		await _update_update_version( SQL31_VERSION );
+	}
 
 	await _update_all_levels_to_latest_props();
 	
 	return { 'old_version': old_version, 'up_to_date': true };
+}
+
+
+/*
+	Version 31: make sure the admin account from secret.js exists.
+
+	ADMIN_USERNAME, with ADMIN_OVER_PASSWORD as its password, the same as
+	scripts/createadmin.cjs. If the account already exists (an imported database),
+	its password is left alone. If ADMIN_OVER_PASSWORD is blank, the account gets an
+	unusable random password and you sign in with Google instead, which links to it
+	by email.
+
+	The admin is also made faculty of the unassigned section, so its students show
+	up in the faculty reports (class progress, answers, grades).
+
+	`query` and `config` are injectable for tests.
+*/
+async function _update_create_admin31(
+		query: (sql: string, values?: any[]) => Promise<any> = run_mysql_query,
+		config: { ADMIN_USERNAME?: string, ADMIN_OVER_PASSWORD?: string } = { ADMIN_USERNAME, ADMIN_OVER_PASSWORD }
+	): Promise<{ username: string, created: boolean }> {
+
+	const username = String(config.ADMIN_USERNAME || '').toLowerCase().trim();
+	if(username === '') throw new Error('sql31: ADMIN_USERNAME is empty in secret.js, so the admin account cannot be created');
+
+	let rows = await query('SELECT iduser FROM users WHERE username = ? LIMIT 1', [username]);
+	let created = false;
+
+	if(rows.length === 0) {
+		const password = config.ADMIN_OVER_PASSWORD
+			? String(config.ADMIN_OVER_PASSWORD)
+			: 'a' + crypto.randomBytes(24).toString('hex');
+		await query(
+			`INSERT INTO users (username, hashed_password, ip, auth_provider) VALUES (?, ?, '', 'password')`,
+			[username, bcrypt.hashSync(password, 8)]);
+		rows = await query('SELECT iduser FROM users WHERE username = ? LIMIT 1', [username]);
+		created = true;
+	}
+
+	const section = await query('SELECT idsection FROM sections WHERE code = ? LIMIT 1', [UNASSIGNED_SECTION_CODE]);
+	if(section.length > 0 && rows.length > 0) {
+		await query(
+			'INSERT IGNORE INTO users_sections (iduser, idsection, role) VALUES (?, ?, ?)',
+			[rows[0].iduser, section[0].idsection, 'faculty']);
+	}
+
+	return { username, created };
 }
 
 
@@ -340,6 +420,20 @@ async function is_faculty(username: string): Promise<any> {
 	What is the current version of the DB?
 	Looks at schema_version table.
 */
+/*
+	True for MySQL's "table doesn't exist", whether raw or wrapped.
+
+	run_mysql_query wraps ER_NO_SUCH_TABLE in a DB_UNAVAILABLE error (see
+	DB_UNAVAILABLE_CODES) and the original code moves to .cause. Checking only e.code
+	missed the wrapped form, so on an empty database _update_get_version threw instead
+	of returning 0, and the first install through /api/sql always failed with a 500.
+*/
+function is_no_such_table_error(e: any): boolean {
+	if(!e) return false;
+	if(e.code === 'ER_NO_SUCH_TABLE') return true;
+	return !!(e.cause && e.cause.code === 'ER_NO_SUCH_TABLE');
+}
+
 // Current schema version, or 0 on a fresh database with no tables yet.
 const get_schema_version = (): Promise<number> => _update_get_version();
 
@@ -352,12 +446,14 @@ async function _update_get_version(): Promise<any> {
 	}
 	catch( e: any ) {
 		// if version table isn't created, assume 0 version.
-		if(e.code === 'ER_NO_SUCH_TABLE'){ 
+		if(is_no_such_table_error(e)){ 
 			console.log('No table found, assuming need to install');
 			return 0;
 		}
-		console.error('Error in _update_get_version: ' + e.code + ' ' + e.sqlMessage);
-		throw new Error(e.code);
+		// Rethrow as is: the old `throw new Error(e.code)` threw an empty message for
+		// wrapped errors and lost the cause.
+		console.error('Error in _update_get_version: ' + (e.code || e.message));
+		throw e;
 	}
 }
 
@@ -468,6 +564,9 @@ async function _update_fix_bad_page_data6(): Promise<any> {
 
 
 export {
+	_update_create_admin31,
+	db_health_error_code,
+	is_no_such_table_error,
 	get_schema_version,
 	to_utc, from_mysql_to_utc, from_utc_to_myql,
 	is_faculty,

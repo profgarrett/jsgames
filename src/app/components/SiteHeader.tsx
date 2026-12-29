@@ -37,12 +37,12 @@ const getBookSlug = (pathname: string): string => {
 	wrap it in ForceLogin, or the landing page will bounce to /login.
 */
 export default function SiteHeader(): ReactElement {
-	// getUserFromBrowser() reads a module-level cache, not state. index.jsx
-	// populates it before the first render, but a login later in the same page
-	// load would not re-render this component -- hence state plus a mount
-	// effect, so the Admin link is not missing after logging in.
-	const [isAdmin, setIsAdmin] = useState(getUserFromBrowser().isAdmin);
-	const [username, setUsername] = useState(getUserFromBrowser().username);
+	// getUserFromBrowser() reads a module-level cache. index.jsx fills it before
+	// the first render, and LoginContainer refreshes it before navigating away
+	// after a login. Read it on every render (not into state): this header stays
+	// mounted across routes, and the post-login navigate() re-renders it via
+	// useLocation(), so it picks up the new user without a page reload.
+	const { isAdmin, username } = getUserFromBrowser();
 
 	// Deploy date/time, pulled from the same /meta.json that CacheBuster polls
 	// for the build hash. Admin-only, purely informational.
@@ -60,11 +60,6 @@ export default function SiteHeader(): ReactElement {
 	const location = useLocation();
 	const isBookRoute = location.pathname === '/' || location.pathname === '/pages' || location.pathname.startsWith('/pages/');
 	const hub = useBookHub(isBookRoute ? getBookSlug(location.pathname) : '');
-
-	useEffect(() => {
-		setIsAdmin(getUserFromBrowser().isAdmin);
-		setUsername(getUserFromBrowser().username);
-	}, []);
 
 	useEffect(() => {
 		if (!isAdmin || isLocalhost) return;
