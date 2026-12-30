@@ -1033,49 +1033,33 @@ a.book-button {
 	}
 }
 
-/* Comic panels (the Hart Outdoors story in course_dv). Each panel is its own image in a
-   page's comic/ folder, and the panels sit together in one paragraph. They flow
-   three across in the reading column, two across on tablets, and one across on
-   phones, so the lettering stays readable. Captions are hidden (the alt text is
-   still read aloud, and the page carries a full transcript), so comic panels don't
-   take figure numbers. */
-body.book-theme-body .book-main p:has(> .markdown-figure img[src*="/comic/"]) {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px;
-	margin: 1.75rem 0;
+/* Hart Outdoors panels are 3:2. Keep the whole panel in view on short screens
+   and leave room beside it in the reading column. Text only mode uses the alt text. */
+body.book-theme-body .book-main .story-illustrated {
+	max-width: min(630px, 105vh);
+	margin: 1.5rem auto 1.75rem;
 }
 
-body.book-theme-body .book-main .markdown-figure:has(img[src*="/comic/"]),
-body.book-theme-body .book-main .markdown-figure:has(img[src*="/comic/"]):hover,
-body.book-theme-body .book-main .markdown-figure:has(img[src*="/comic/"]):focus-within {
-	flex: 0 0 calc((100% - 20px) / 3);
-	max-width: none;
-	margin: 0;
+body.book-theme-body .book-main .story-illustrated .markdown-figure,
+body.book-theme-body .book-main .story-illustrated .markdown-figure:hover,
+body.book-theme-body .book-main .story-illustrated .markdown-figure:focus-within {
+	display: block;
+	max-width: 100%;
+	margin: 0 0 1rem;
 }
 
-body.book-theme-body .book-main .markdown-figure:has(img[src*="/comic/"]) .markdown-image-trigger,
-body.book-theme-body .book-main .markdown-figure:has(img[src*="/comic/"]) img {
+body.book-theme-body .book-main .story-illustrated .markdown-image-trigger,
+body.book-theme-body .book-main .story-illustrated img {
 	display: block;
 	width: 100%;
 	max-width: 100%;
+	height: auto;
 	padding: 0;
 	border: 0;
+	border-radius: 6px;
 	background: transparent;
 }
 
-body.book-theme-body .book-main .markdown-figure:has(img[src*="/comic/"]) .markdown-figure-caption {
+body.book-theme-body .book-main .story-illustrated .markdown-figure-caption {
 	display: none;
-}
-
-@media (max-width: 900px) {
-	body.book-theme-body .book-main .markdown-figure:has(img[src*="/comic/"]) {
-		flex-basis: calc((100% - 10px) / 2);
-	}
-}
-
-@media (max-width: 560px) {
-	body.book-theme-body .book-main .markdown-figure:has(img[src*="/comic/"]) {
-		flex-basis: 100%;
-	}
 }

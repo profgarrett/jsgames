@@ -11,17 +11,29 @@
 
 ## Chapter 5: Three Days of Copy-Paste
 
+<!-- This chapter is written as scenes. Each scene's narrative is plain text and always shows. A scene with art is followed by an illustrated block (a fenced block tagged illustrated) holding its images (alt text in the brackets); readers see those blocks in Illustrated mode. In Text only mode, they see the alt text as a regular paragraph. The image generation needs to add speech balloons, as the conversation is not shown in text when the user is looking at the images. At the end of each block, the (parenthesis) should hold the path to the image that will be shown if the user is looking at the illustrated version -->
+
+<!-- Scene 1: Huh -->
+
 The staffing slide had made Donna laugh because Jed had ten people reporting to him: nine rental associates at the Wharf and Ray the mechanic. Donna had seven. For a year Dale had been telling her she was stretched too thin. The busiest manager in the company turned out to be their own son, and nobody had worried about him at all.
 
-The referral slide was the one that made Dale say "Huh."
+```illustrated
+![The referral slide was the one that made Dale say "Huh."](img/01_dale_says_huh.jpg)
+```
 
 One customer, Walt Pruitt, had referred seventeen people. Nobody else had referred more than three. Walt was a retired chemistry teacher who rode a rental bike from Westover to Star City and back three mornings a week, every week the trail was dry. He apparently talked about it to everyone he met. Customers who had come in through *any* referral had spent more than $77,000 with Hart Outdoors in 2023. Keisha had been right, and Dale mailed Walt a Hart Outdoors hat and a free season pass with a handwritten note that said only *Thanks for the help. —D.*
 
-The Opekiska decision took a weekend. On Monday morning Dale drove out to the outpost himself and told Hank Moyers that it would not reopen in the spring. The canoes would go to Cheat Lake. Hank could come with them, if he wanted. The seasonal crew would not be coming back. Dale was gone four hours, and when he came back he went straight into his office and closed the door, and nobody knocked.
+```illustrated
+![The Opekiska decision took a weekend. On Monday morning Dale drove out to the outpost himself and told Hank Moyers that it would not reopen in the spring. The canoes would go to Cheat Lake. Hank could come with them, if he wanted. The seasonal crew would not be coming back. Dale was gone four hours, and when he came back he went straight into his office and closed the door, and nobody knocked.](img/02_dale_tells_hank.jpg)
+```
 
 ---
 
-That afternoon, Jess sat next to Donna and watched her make the monthly report.
+<!-- Scene 2: Donna's monthly report -->
+
+```illustrated
+![That afternoon, Jess sat next to Donna and watched her make the monthly report.](img/03_watching_donna_work.jpg)
+```
 
 It started with Coastline. The POS company charged a fee for every data export, so years ago Donna had started pulling one file per quarter and slicing it into months herself. Each export was a CSV. Donna opened the first one in Excel.
 
@@ -29,35 +41,55 @@ The first three lines weren't data. One said *Hart Outdoors - POS Rental Detail 
 
 Donna deleted the top three rows. She scrolled to the bottom and deleted the TOTAL row. She copied everything else and pasted it into the master workbook beneath last quarter's data. Then she wrote a `VLOOKUP` to turn the location codes (`WHF`, `STC`, `WSV`) into names, filled it down four thousand rows, and copied and pasted the result as values "so it doesn't break."
 
-"Now Q2," she said, opening the next file. "This one's always a problem."
+```illustrated
+!["Now Q2," she said, opening the next file. "This one's always a problem."](img/04_now_q2.jpg)
+```
 
 The second-quarter export called its revenue column `Amt` instead of `Amount`. Coastline had changed something in their export format in April and quietly changed it back in July. If Donna forgot to fix the header before pasting, her PivotTable treated `Amt` as a brand-new field. Three months of revenue would vanish from the totals without a single error message.
 
-"And Q3 I exported twice," Donna said, "because the website crashed halfway through. I think there are a few rows in there two times. I usually find them."
+```illustrated
+!["And Q3 I exported twice," Donna said, "because the website crashed halfway through. I think there are a few rows in there two times. I usually find them."](img/05_q3_exported_twice.jpg)
+```
 
 *Usually*, Jess thought. Like *probably*. Words that cost money.
 
 Donna did this every month, building each new month on the quarters before it. It took her two and a half to three days, depending on how many times the phone rang. She was very fast and almost never wrong. But the process lived entirely in her head and her hands.
 
-"What happens when you're on vacation?" Jess asked.
+```illustrated
+!["What happens when you're on vacation?" Jess asked.](img/06_what_about_vacation.jpg)
+```
 
-Donna looked at her over her glasses. "I haven't been on vacation since 2019."
+```illustrated
+![Donna looked at her over her glasses. "I haven't been on vacation since 2019."](img/07_no_vacation_since_2019.jpg)
+```
 
 ---
+
+<!-- Scene 3: The photo -->
 
 Jess had taken a photo of the export screen on the Wharf's counter tablet, so Donna could see which button Coastline charged for. She handed Donna her phone to show her.
 
-Donna looked at the export screen. Then her thumb slipped, or didn't, and the phone swiped one photo further back, to Sunday.
+```illustrated
+![Donna looked at the export screen. Then her thumb slipped, or didn't, and the phone swiped one photo further back, to Sunday.](img/08_donnas_thumb_slips.jpg)
+```
 
-The river was flat and silver under a white winter sky. Two people in bright red drysuits sat in kayaks side by side, the old railroad bridge behind them. Jed was holding her phone at arm's length. Jess was laughing at something just out of the frame, her hair escaping from a wool hat, looking happier than she had looked in any photo since graduation.
+```illustrated
+![The river was flat and silver under a white winter sky. Two people in bright red drysuits sat in kayaks side by side, the old railroad bridge behind them. Jed was holding her phone at arm's length. Jess was laughing at something just out of the frame, her hair escaping from a wool hat, looking happier than she had looked in any photo since graduation.](img/09_the_river_photo.jpg)
+```
 
 It had been a good morning. Jed had paddled her from the Wharf up past Star City and back, pointing out every eddy and every rental spot along the way. He showed her where the Westover kayakers always got stuck, and where the current pushed beginners into the bank. He knew which regulars fished off which rocks. She had learned more about the business in two hours than in three weeks at a desk. She had not yet decided what else she'd learned.
 
-Donna looked at the photo for exactly one second. Then she swiped back to the export screen, handed over the phone, and said, "So that's the button."
+```illustrated
+![Donna looked at the photo for exactly one second. Then she swiped back to the export screen, handed over the phone, and said, "So that's the button."](img/10_so_thats_the_button.jpg)
+```
 
-She did not say anything else about it, then or later. But Jess noticed that the hazelnut creamer had moved to the front of the office fridge, with a sticky note on it that said *Jess OK*.
+```illustrated
+![She did not say anything else about it, then or later. But Jess noticed that the hazelnut creamer had moved to the front of the office fridge, with a sticky note on it that said *Jess OK*.](img/11_the_hazelnut_creamer.jpg)
+```
 
 ---
+
+<!-- Scene 4: Power Query -->
 
 Then Jess opened Power BI Desktop and connected to the first CSV.
 
@@ -65,13 +97,17 @@ The trick, she explained to Donna, was that Power Query doesn't *do* the cleanup
 
 She showed her. Remove the top three rows. Use the first row as headers. Remove the bottom row, the TOTAL line. Set each column's data type: whole number, date and time, fixed decimal. Each click added a line to the Applied Steps pane.
 
-"So it's a macro," Donna said.
+```illustrated
+!["So it's a macro," Donna said.](img/12_so_its_a_macro.jpg)
+```
 
 "Kind of. But you can read it. And it doesn't care whether there are four thousand rows or forty thousand."
 
 Jess built the first quarter, then duplicated the query three times and pointed each copy at the next file. In the Q2 query she added one more step and renamed `Amt` to `Amount`.
 
-"Why does that matter?" Donna asked, though Jess suspected she knew.
+```illustrated
+!["Why does that matter?" Donna asked, though Jess suspected she knew.](img/13_why_does_that_matter.jpg)
+```
 
 "Because when I stack the four quarters together, Power Query lines up columns by name. If Q2 says `Amt`, it gets its own column, and the `Amount` column is blank for every Q2 rental. The total drops by three months and nothing turns red."
 
@@ -79,13 +115,21 @@ Donna nodded slowly. That was exactly the error she had spent years catching by 
 
 Jess used **Append** to stack the four quarter queries into one table and named it `Rentals2023`. Then she selected every column and removed duplicate rows. Q3's crashed export had left a handful of rows in twice, and they were gone with one click, no scrolling. Last, she used **Merge** to join the table to the little `locations.csv` lookup on the location code. That was Donna's `VLOOKUP`, except it would never need to be filled down again.
 
-She clicked **Close & Apply**. The data loaded. She dropped a card on the canvas showing total revenue and a bar chart of revenue by location. The whole thing had taken her about ninety minutes, most of it explaining.
+```illustrated
+![She clicked **Close & Apply**. The data loaded. She dropped a card on the canvas showing total revenue and a bar chart of revenue by location. The whole thing had taken her about ninety minutes, most of it explaining.](img/14_close_and_apply.jpg)
+```
 
-Donna studied the Applied Steps pane the way she studied a bank statement, line by line.
+```illustrated
+![Donna studied the Applied Steps pane the way she studied a bank statement, line by line.](img/15_donna_reads_the_steps.jpg)
+```
 
-"Okay," she said. "So what happens when Coastline sends me a corrected file? Because they will. Hank and Jed always post a few December rentals in January, and I have to re-export the fourth quarter."
+```illustrated
+!["Okay," she said. "So what happens when Coastline sends me a corrected file? Because they will. Hank and Jed always post a few December rentals in January, and I have to re-export the fourth quarter."](img/16_a_corrected_file.jpg)
+```
 
-"Let's find out," Jess said. "Do you have one?"
+```illustrated
+!["Let's find out," Jess said. "Do you have one?"](img/17_lets_find_out.jpg)
+```
 
 Donna did. She'd re-exported Q4 that morning, as a matter of fact, because twelve late December rentals had finally been posted.
 
@@ -95,11 +139,13 @@ The progress spinner went around for about four seconds.
 
 The total revenue card changed. The row count in the table view went up. Jess opened her week 3 memo and compared the new total to the corrected 2023 number she had worked out by hand in SQL.
 
-They matched to the penny.
+```illustrated
+![They matched to the penny.](img/18_matched_to_the_penny.jpg)
+```
 
-Donna was quiet for a long moment. Then she pushed her chair back from the desk.
-
-"Do that again," she said. "Slower. I'm writing it down."
+```illustrated
+![Donna was quiet for a long moment. Then she pushed her chair back from the desk. "Do that again," she said. "Slower. I'm writing it down."](img/19_do_that_again.jpg)
+```
 
 
 ## Application Problem: Three Days of Copy-Paste

@@ -25,7 +25,8 @@ import PageBookContents from './PageBookContents';
 import { requestPage } from './PageViewContainer';
 import PageQuizResults from './PageQuizResults';
 import PagePractice from './PagePractice';
-import { CustomPre, CustomCode } from './PageCodeBlock';
+import { CustomPre, CustomCode, PageMarkdownComponents, StoryModeSwitch } from './PageCodeBlock';
+import { hasIllustratedBlocks } from './pageStoryMode';
 import LiveQuizInstructor from './LiveQuizInstructor';
 import LiveQuizHistory from './LiveQuizHistory';
 import { getUserFromBrowser } from './../components/Authentication';
@@ -898,13 +899,18 @@ function PageView({ page }: IPageViewProps): ReactElement {
 					</header>
 
 					<div className='book-body'>
-						<ReactMarkdown
-							remarkPlugins={[remarkGfm]}
-							rehypePlugins={[rehypeSanitize]}
-							components={components}
-						>
-							{ reading_with_key_terms }
-						</ReactMarkdown>
+						{/* Pages written as illustrated scenes get one Illustrated / Text only switch (pageStoryMode.ts). */}
+						{hasIllustratedBlocks(reading_with_key_terms) ? <StoryModeSwitch /> : null}
+						{/* Shared with ```illustrated blocks, so their images render like the rest of the page. */}
+						<PageMarkdownComponents.Provider value={components}>
+							<ReactMarkdown
+								remarkPlugins={[remarkGfm]}
+								rehypePlugins={[rehypeSanitize]}
+								components={components}
+							>
+								{ reading_with_key_terms }
+							</ReactMarkdown>
+						</PageMarkdownComponents.Provider>
 					</div>
 
 					{/* The Key Terms list closes every reading that has terms; its flashcards go right under it. */}

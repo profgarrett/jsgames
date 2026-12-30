@@ -10,45 +10,71 @@
 
 ## Chapter 6: What Is Summer?
 
+<!-- This chapter is written as scenes. Each scene's narrative is plain text and always shows. A scene with art is followed by an illustrated block (a fenced block tagged illustrated) holding its images (alt text in the brackets); readers see those blocks in Illustrated mode. In Text only mode, they see the alt text as a regular paragraph. The image generation needs to add speech balloons, as the conversation is not shown in text when the user is looking at the images. At the end of each block, the (parenthesis) should hold the path to the image that will be shown if the user is looking at the illustrated version -->
+
+<!-- Scene 1: Myrtle Beach -->
+
 Donna wrote it down. Then she made Jess do it again while she followed her own notes, without Jess touching the mouse. Then she did it alone while Jess went to get coffee.
 
-When Jess came back, the report had refreshed, the totals were right, and Donna was on a travel website looking at condos in Myrtle Beach.
+```illustrated
+![When Jess came back, the report had refreshed, the totals were right, and Donna was on a travel website looking at condos in Myrtle Beach.](img/01_donna_looks_at_condos.jpg)
+```
 
-"First week of June," Donna said without turning around. "Don't tell Dale until I've paid the deposit."
+```illustrated
+!["First week of June," Donna said without turning around. "Don't tell Dale until I've paid the deposit."](img/02_first_week_of_june.jpg)
+```
 
 ---
 
-The question came on Tuesday, from Dale, the way most questions at Hart Outdoors came: shouted up the stairs.
+<!-- Scene 2: What is summer? -->
 
-"Jess! How much did we make last summer?"
+```illustrated
+![The question came on Tuesday, from Dale, the way most questions at Hart Outdoors came: shouted up the stairs. "Jess! How much did we make last summer?"](img/03_dale_shouts_up_the_stairs.jpg)
+```
 
 It seemed like a simple question. Jess opened her mouth to answer it and realized she couldn't, because she didn't know what Dale meant by *summer*.
 
-She asked Donna. "June, July, August," Donna said, not looking up. "Like a normal person."
+```illustrated
+![She asked Donna. "June, July, August," Donna said, not looking up. "Like a normal person."](img/04_donnas_summer.jpg)
+```
 
-She asked Dale. "Memorial Day to Labor Day," he said, as if it were obvious. "That's the season."
+```illustrated
+![She asked Dale. "Memorial Day to Labor Day," he said, as if it were obvious. "That's the season."](img/05_dales_summer.jpg)
+```
 
-She asked Marty. "When the students are gone," he said. "Mid-May to mid-August. Our weekday traffic is completely different when WVU's out."
+```illustrated
+![She asked Marty. "When the students are gone," he said. "Mid-May to mid-August. Our weekday traffic is completely different when WVU's out."](img/06_martys_summer.jpg)
+```
 
-She walked down to the Wharf and asked Jed. "When the water's warm enough that people don't scream getting in," he said. "Middle of May, maybe? Till the end of September."
+```illustrated
+![She walked down to the Wharf and asked Jed. "When the water's warm enough that people don't scream getting in," he said. "Middle of May, maybe? Till the end of September."](img/07_jeds_summer.jpg)
+```
 
-A woman renting a bike for her son had been listening from the other side of the counter. She looked from Jed's company fleece to Jess's company fleece and smiled. "Is this your sister? The one who does the computers?"
+```illustrated
+![A woman renting a bike for her son had been listening from the other side of the counter. She looked from Jed's company fleece to Jess's company fleece and smiled. "Is this your sister? The one who does the computers?"](img/08_is_this_your_sister.jpg)
+```
 
 "No," said Jed.
 
 "We're not related," said Jess, at the same moment.
 
-"Oh! Sorry. You two just have the same look." The woman took her receipt and steered her son out the door. Jess studied the price list on the wall with great interest until the bell stopped jingling.
+```illustrated
+!["Oh! Sorry. You two just have the same look." The woman took her receipt and steered her son out the door. Jess studied the price list on the wall with great interest until the bell stopped jingling.](img/09_same_look.jpg)
+```
 
 Four people, four summers. Each answer was reasonable, and each would produce a different number. If Jess picked one and put it on a chart, the other three would spend the meeting arguing with the chart instead of reading it.
 
-"Summer isn't a fact," she told Donna back upstairs. "It's a business definition. Somebody has to pick one, write it down, and then every report uses the same one."
+```illustrated
+!["Summer isn't a fact," she told Donna back upstairs. "It's a business definition. Somebody has to pick one, write it down, and then every report uses the same one."](img/10_summer_isnt_a_fact.jpg)
+```
 
 "Who picks?"
 
 "You and Dale. I just make sure it lives in one place."
 
 ---
+
+<!-- Scene 3: The model -->
 
 The one place was the model.
 
@@ -80,9 +106,15 @@ She marked it as the official date table and connected it to the rental date. No
 
 ---
 
-Donna came over to look. She was suspicious of anything that happened outside a cell she could click on.
+<!-- Scene 4: Measures -->
 
-"Where's the revenue column?" she asked.
+```illustrated
+![Donna came over to look. She was suspicious of anything that happened outside a cell she could click on.](img/11_donna_comes_to_look.jpg)
+```
+
+```illustrated
+!["Where's the revenue column?" she asked.](img/12_wheres_the_revenue_column.jpg)
+```
 
 "There isn't one. There's a measure." Jess showed her: `Total Revenue = SUM(rentals[amount])`.
 
@@ -96,9 +128,9 @@ Jess had struggled with this herself in class, so she took her time. "A calculat
 
 She added two more explicit measures, `Rental Count = COUNTROWS(rentals)` and `Avg Revenue per Rental = DIVIDE([Total Revenue], [Rental Count])`. She could have dragged the `amount` field onto a chart and let Power BI sum it automatically. That's an implicit measure, and it works. But an explicit measure has a name, a definition, and a home. Somebody could find it later and know exactly what it meant.
 
-Then Donna asked a question of her own.
-
-"Last year, how much of our revenue came from brand-new customers? People who signed up in 2023 and rented in 2023, versus our regulars."
+```illustrated
+![Then Donna asked a question of her own. "Last year, how much of our revenue came from brand-new customers? People who signed up in 2023 and rented in 2023, versus our regulars."](img/13_donnas_question.jpg)
+```
 
 Jess started to answer and stopped. *Signed up in 2023* was a date. *Rented in 2023* was also a date. They were different dates, sitting in different tables, and her model had one date table, attached to rentals.
 
@@ -110,33 +142,49 @@ She built it in ten minutes. Then she put the question into a card, filtered bot
 
 It was bigger than she expected. A lot bigger.
 
-She turned to tell Donna and found her already reading over her shoulder.
-
-"Huh," Donna said. It was a family word, apparently.
+```illustrated
+![She turned to tell Donna and found her already reading over her shoulder. "Huh," Donna said. It was a family word, apparently.](img/14_a_family_word.jpg)
+```
 
 Jess opened a blank document and typed a title: *Measure Dictionary.* The first entry was *Summer: June 1 through August 31, until Dale and Donna decide otherwise.*
 
 ---
 
-At five-thirty Jed texted her: *Is it a date if we're not related?*
+<!-- Scene 5: One date -->
 
-She looked at it for a full minute. Then she typed *Fine. One date.* and hit send before she could change her mind.
+```illustrated
+![At five-thirty Jed texted her: *Is it a date if we're not related?*](img/15_jed_texts.jpg)
+```
 
-There was not much open in Morgantown at seven on a Tuesday in February. They ended up at the Morgantown Mall, which was half dark, its fountain turned off and a third of its storefronts papered over. They split a pretzel and walked laps past the closed shops the way they used to in high school, when it was too cold to do anything else. Then Jed steered her into a board game store near the food court, where the owner let anyone play the demo games at the long tables in back.
+```illustrated
+![She looked at it for a full minute. Then she typed *Fine. One date.* and hit send before she could change her mind.](img/16_fine_one_date.jpg)
+```
 
-They picked a game about building railroads across the country. Jess beat him twice. The second time he accused her of running a regression in her head, and she laughed so hard that a kid at the next table looked over.
+```illustrated
+![There was not much open in Morgantown at seven on a Tuesday in February. They ended up at the Morgantown Mall, which was half dark, its fountain turned off and a third of its storefronts papered over. They split a pretzel and walked laps past the closed shops the way they used to in high school, when it was too cold to do anything else. Then Jed steered her into a board game store near the food court, where the owner let anyone play the demo games at the long tables in back.](img/17_the_morgantown_mall.jpg)
+```
+
+```illustrated
+![They picked a game about building railroads across the country. Jess beat him twice. The second time he accused her of running a regression in her head, and she laughed so hard that a kid at the next table looked over.](img/18_the_railroad_game.jpg)
+```
 
 It was on the drive home that the guilt caught up with her. She was quiet for so long that Jed turned the radio down.
 
-"Hank lost his shop last week," she said. "The Opekiska kids lost their summer jobs. Your family's company is losing money, and I'm the one who put it on a slide. And I just spent three hours having the best night I've had in a year." She looked out at the dark river. "It feels wrong."
+```illustrated
+!["Hank lost his shop last week," she said. "The Opekiska kids lost their summer jobs. Your family's company is losing money, and I'm the one who put it on a slide. And I just spent three hours having the best night I've had in a year." She looked out at the dark river. "It feels wrong."](img/19_it_feels_wrong.jpg)
+```
 
 Jed didn't answer right away. He pulled into the lot behind her building and left the engine running for the heat.
 
-"The year I was born, the river flooded and took out half the docks," he said. "In 2009 nobody had money to rent anything. The summer I was twelve, there was an algae bloom and they closed the Mon for a month. Dad's had bad years he still won't talk about." He shrugged. "This business goes up and down. It always has. But it has always stayed open. Every single year."
+```illustrated
+!["The year I was born, the river flooded and took out half the docks," he said. "In 2009 nobody had money to rent anything. The summer I was twelve, there was an algae bloom and they closed the Mon for a month. Dad's had bad years he still won't talk about." He shrugged. "This business goes up and down. It always has. But it has always stayed open. Every single year."](img/20_always_stayed_open.jpg)
+```
 
 "That's not a statistic."
 
-"No," he said. "It's a family history. Sometimes that's all you've got." He smiled at her. "Also, you cheated at the train game."
+```illustrated
+!["No," he said. "It's a family history. Sometimes that's all you've got." He smiled at her. "Also, you cheated at the train game."](img/21_a_family_history.jpg)
+```
 
 "I did not."
 

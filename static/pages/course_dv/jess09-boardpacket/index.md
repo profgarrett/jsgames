@@ -11,31 +11,45 @@
 
 ## Chapter 9: The Board Packet
 
+<!-- This chapter is written as scenes. Each scene's narrative is plain text and always shows. A scene with art is followed by an illustrated block (a fenced block tagged illustrated) holding its images (alt text in the brackets); readers see those blocks in Illustrated mode. In Text only mode, they see the alt text as a regular paragraph. The image generation needs to add speech balloons, as the conversation is not shown in text when the user is looking at the images. At the end of each block, the (parenthesis) should hold the path to the image that will be shown if the user is looking at the illustrated version -->
+
+<!-- Scene 1: Renee calls -->
+
 Kyle's chart had a lie factor of 11.5. The bars exaggerated the growth more than eleven times over, and the number on top of the 2022 bar still included Ray's typo. Jess's version, with a zero baseline and corrected data, looked almost boring next to it. Renee Adeyemi had apparently found it very persuasive.
 
-A week later Renee called again.
-
-"The bridge loan looks good," she said. "But Dale called me yesterday. He still wants a seventh location." She sounded like someone who had known Dale a long time. "That's a much bigger loan, and a much bigger conversation. If you want to have it, the committee meets in April. Bring me the kind of charts your board sees. The real ones. Location by location."
+```illustrated
+![A week later Renee called again. "The bridge loan looks good," she said. "But Dale called me yesterday. He still wants a seventh location." She sounded like someone who had known Dale a long time. "That's a much bigger loan, and a much bigger conversation. If you want to have it, the committee meets in April. Bring me the kind of charts your board sees. The real ones. Location by location."](img/01_renee_calls_again.jpg)
+```
 
 ---
+
+<!-- Scene 2: The board packet -->
 
 The board of Hart Outdoors met four times a year in the conference room above the Wharf. It had five members: Dale, Donna, Marty, and two outside directors. One was Bev Callahan, who had run outdoor recreation programs at the university for thirty years. The other was a retired hardware store owner from Fairmont named Sal, who had loaned Dale the money for his first trailer in 1995 and had been on the board ever since.
 
 The spring meeting was in two weeks. Marty handed Jess last year's board packet.
 
-"Kyle made these too," he said. "My son. Dale loved them. Nobody else could read them."
+```illustrated
+!["Kyle made these too," he said. "My son. Dale loved them. Nobody else could read them."](img/02_kyle_made_these_too.jpg)
+```
 
-The first page had three charts across the top.
-
-The first was a pie chart of revenue by gear type. Eight slices, each pulled slightly away from the center, each with a gray drop shadow to make it look three-dimensional. The second was a row of colored circles, one per location, sized by revenue. The third was a stacked area chart of monthly revenue, one band per location, in every color of the rainbow.
+```illustrated
+![The first page had three charts across the top. The first was a pie chart of revenue by gear type. Eight slices, each pulled slightly away from the center, each with a gray drop shadow to make it look three-dimensional. The second was a row of colored circles, one per location, sized by revenue. The third was a stacked area chart of monthly revenue, one band per location, in every color of the rainbow.](img/03_kyles_three_charts.jpg)
+```
 
 Jess tried to answer a simple question from the pie: which gear type earned the second-most money? Two slices looked about the same size. The single kayaks were obviously the biggest, but after that... she tilted her head. She held a ruler against the screen. She gave up.
 
-"How do you read these?" she asked.
+```illustrated
+!["How do you read these?" she asked.](img/04_how_do_you_read_these.jpg)
+```
 
-"I don't," Marty said. "I read the tables in the back. The charts are decoration."
+```illustrated
+!["I don't," Marty said. "I read the tables in the back. The charts are decoration."](img/05_the_charts_are_decoration.jpg)
+```
 
 ---
+
+<!-- Scene 3: Visual channels -->
 
 That was the whole problem, Jess thought. A chart that the most careful reader in the company ignores isn't a chart. It's clip art.
 
@@ -49,6 +63,8 @@ So Jess rebuilt the packet in Tableau.
 
 ---
 
+<!-- Scene 4: Rebuilding the packet -->
+
 Revenue by gear type became a horizontal bar chart, sorted from highest to lowest. Every bar started at the same baseline, so the question that had defeated her with the pie answered itself in under a second. She colored one bar Hart Outdoors blue and left the rest gray, because color is a preattentive attribute. The eye goes to the one thing that's different before the brain decides to look.
 
 Location revenue became a line chart by month, one line per shop, with the 2023 drop at Star City impossible to miss.
@@ -57,7 +73,9 @@ Then she started asking questions the old packet had never asked.
 
 How long do people actually keep a boat or bike? She built a histogram of actual rental duration, the real time between checkout and return, not the billed hours. She binned it into one-hour slices. A histogram is not a bar chart of categories. It's a continuous measurement chopped into ranges, and the shape tells the story. The shape surprised her.
 
-When are the shops busiest? She made a heat map with day of the week across the top, hour of the day down the side, and rental count as color intensity. One cell glowed darker than all the others. When she showed it to Jed, he just nodded wearily. "Tell me about it," he said. "We need two more people on that shift, and I've been saying it for three years." Then he looked at the heat map a little longer and said, "Can I get a copy of that? For Keisha?"
+```illustrated
+![When are the shops busiest? She made a heat map with day of the week across the top, hour of the day down the side, and rental count as color intensity. One cell glowed darker than all the others. When she showed it to Jed, he just nodded wearily. "Tell me about it," he said. "We need two more people on that shift, and I've been saying it for three years." Then he looked at the heat map a little longer and said, "Can I get a copy of that? For Keisha?"](img/06_the_heat_map.jpg)
+```
 
 Does weather matter? She brought the weather table into her Tableau data source and related it to rentals on the date. Then she plotted one dot per day: high temperature across the bottom, number of rentals up the side. The cloud of dots told her something. She thought of Marty's question about rainy Saturdays, and of how much she still didn't know.
 
@@ -65,39 +83,61 @@ How do the shops differ in what customers spend? A bar chart of averages would h
 
 ---
 
-She put three of the new charts on a single page and wrote a one-sentence title for each that stated the point. She handed the old page and the new page to Marty side by side.
+<!-- Scene 5: Marty reads the new page -->
 
-Marty read the new page from top to bottom, slowly, the way he read footnotes. He nodded once at the bar chart. He looked at the heat map for a long time.
+```illustrated
+![She put three of the new charts on a single page and wrote a one-sentence title for each that stated the point. She handed the old page and the new page to Marty side by side.](img/07_old_page_and_new_page.jpg)
+```
 
-Then his eyes drifted back to the old page and stopped on Kyle's rainbow area chart. He frowned at it. He held it a little closer.
+```illustrated
+![Marty read the new page from top to bottom, slowly, the way he read footnotes. He nodded once at the bar chart. He looked at the heat map for a long time.](img/08_marty_reads_slowly.jpg)
+```
 
-"Which one of these is Star City?" he asked.
+```illustrated
+![Then his eyes drifted back to the old page and stopped on Kyle's rainbow area chart. He frowned at it. He held it a little closer. "Which one of these is Star City?" he asked.](img/09_which_one_is_star_city.jpg)
+```
 
-"The light green band," Jess said. "Fourth from the bottom."
+```illustrated
+!["The light green band," Jess said. "Fourth from the bottom."](img/10_the_light_green_band.jpg)
+```
 
-Marty looked at it a moment longer. Then he set the page down without saying anything, and went back to the heat map.
+```illustrated
+![Marty looked at it a moment longer. Then he set the page down without saying anything, and went back to the heat map.](img/11_marty_sets_it_down.jpg)
+```
 
 ---
 
+<!-- Scene 6: Downstairs -->
+
 That afternoon there was a crash downstairs, the hollow metal sound of a kayak hitting concrete.
 
-Jess got to the top of the stairs in time to see Jed running across the shop floor. Dale was sitting on the bottom rung of a boat rack with one hand pressed flat against his chest. His face was the color of the river in January.
+```illustrated
+![Jess got to the top of the stairs in time to see Jed running across the shop floor. Dale was sitting on the bottom rung of a boat rack with one hand pressed flat against his chest. His face was the color of the river in January.](img/12_dale_on_the_boat_rack.jpg)
+```
 
-"I'm fine," Dale was saying. "Just got dizzy. Everybody stop looking at me."
+```illustrated
+!["I'm fine," Dale was saying. "Just got dizzy. Everybody stop looking at me."](img/13_im_fine.jpg)
+```
 
-Nobody stopped looking at him. Donna was already coming down the stairs with her car keys in her hand, and she did not ask him whether he wanted to go to the hospital. Twenty minutes later they were at Ruby Memorial.
+```illustrated
+![Nobody stopped looking at him. Donna was already coming down the stairs with her car keys in her hand, and she did not ask him whether he wanted to go to the hospital. Twenty minutes later they were at Ruby Memorial.](img/14_donnas_car_keys.jpg)
+```
 
 It wasn't a heart attack. It was an irregular heartbeat, the doctors said, the kind that could turn into something worse if he ignored it. They kept him overnight, gave him a new prescription, and told him, again, to lift less, worry less, and slow down. Donna said later that he had laughed at that part, and that the cardiologist had not.
 
-Jess stayed at the office until nine, pretending to work. At 11:40 her phone buzzed.
-
-*They're keeping him overnight. He's okay. He's complaining about the Jell-O, so he's definitely okay.*
+```illustrated
+![Jess stayed at the office until nine, pretending to work. At 11:40 her phone buzzed. *They're keeping him overnight. He's okay. He's complaining about the Jell-O, so he's definitely okay.*](img/15_her_phone_buzzes.jpg)
+```
 
 She typed *Do you need anything?*
 
-The reply took a long time. *Can you just talk to me for a while?*
+```illustrated
+![The reply took a long time. *Can you just talk to me for a while?*](img/16_talk_to_me_for_a_while.jpg)
+```
 
-She called him. They talked until almost two in the morning, about nothing much: high school teachers, the cereal machine in their old dorm, the time Dale had driven a trailer of kayaks into the Wharf's awning. Neither of them said anything about the board meeting, or the bank, or what would happen to the company if Dale's heart did not slow down. When they finally hung up, Jess lay in the dark and realized she was no longer thinking about Pittsburgh at all.
+```illustrated
+![She called him. They talked until almost two in the morning, about nothing much: high school teachers, the cereal machine in their old dorm, the time Dale had driven a trailer of kayaks into the Wharf's awning. Neither of them said anything about the board meeting, or the bank, or what would happen to the company if Dale's heart did not slow down. When they finally hung up, Jess lay in the dark and realized she was no longer thinking about Pittsburgh at all.](img/17_talking_until_two.jpg)
+```
 
 
 ## Application Problem: The Board Packet

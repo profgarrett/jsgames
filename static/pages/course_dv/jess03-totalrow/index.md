@@ -11,9 +11,13 @@
 
 ## Chapter 3: The Total Row
 
-Jed remembered the trip.
+<!-- This chapter is written as scenes. Each scene's narrative is plain text and always shows. A scene with art is followed by an illustrated block (a fenced block tagged illustrated) holding its images (alt text in the brackets); readers see those blocks in Illustrated mode. In Text only mode, they see the alt text as a regular paragraph. The image generation needs to add speech balloons, as the conversation is not shown in text when the user is looking at the images. At the end of each block, the (parenthesis) should hold the path to the image that will be shown if the user is looking at the illustrated version -->
 
-"Older couple from Ohio," he said. "Three days down to Point Marion and back, camping on the bank. Two hundred twenty-five bucks for the tandem. Ray rang it up. That was his first weekend on the counter."
+<!-- Scene 1: The typo -->
+
+```illustrated
+![Jed remembered the trip. "Older couple from Ohio," he said. "Three days down to Point Marion and back, camping on the bank. Two hundred twenty-five bucks for the tandem. Ray rang it up. That was his first weekend on the counter."](img/01_jed_remembers_the_trip.jpg)
+```
 
 The POS had it as $22,500.00. Ray had typed the number without the decimal point. The tablet hadn't complained, because nothing in the system said a kayak couldn't cost as much as a used car. For eighteen months, that one typo had been the best August the Wharf ever had.
 
@@ -21,13 +25,19 @@ The second-largest amount in the database was real. It was $14,800 for a three-d
 
 Jess's data quality log ran to eleven rows by Friday. West Virginia was spelled four different ways. Hundreds of out-of-state ZIP codes had lost their leading zeros. More than a thousand rentals had no status at all. Seven thousand rentals had no customer, which turned out to be correct, since walk-ups don't get accounts. The laminated dictionary was wrong or out of date in at least three places. She sent the log to Donna with a note at the top: *None of these are anyone's fault. Most of them are the software's.*
 
-Donna forwarded it to Dale with one line of her own: *This is why we hired her.*
+```illustrated
+![Donna forwarded it to Dale with one line of her own: *This is why we hired her.*](img/02_donna_forwards_the_log.jpg)
+```
 
 ---
 
+<!-- Scene 2: The planning meeting -->
+
 On Monday there was a planning meeting.
 
-Dale ran it the way he ran everything, standing up, with a dry-erase marker he never used. Donna sat beside the window with the master workbook open on her laptop. Marty Shaw, the CFO, sat at the end of the table with a yellow legal pad. Marty was Donna's younger brother and a former loan officer. He was the only person at Hart Outdoors who read the footnotes. He did not say much. When he did, people wrote it down. Jed leaned against the back wall in a fleece with the company logo on it and did not sit down, and Jess was careful not to look at him.
+```illustrated
+![Dale ran it the way he ran everything, standing up, with a dry-erase marker he never used. Donna sat beside the window with the master workbook open on her laptop. Marty Shaw, the CFO, sat at the end of the table with a yellow legal pad. Marty was Donna's younger brother and a former loan officer. He was the only person at Hart Outdoors who read the footnotes. He did not say much. When he did, people wrote it down. Jed leaned against the back wall in a fleece with the company logo on it and did not sit down, and Jess was careful not to look at him.](img/03_the_planning_meeting.jpg)
+```
 
 Dale put his summary on the TV.
 
@@ -35,19 +45,29 @@ Dale put his summary on the TV.
 
 Below it was a small table. Three years, a revenue number for each, and a growth figure with an *x* after it. Next to that, an average dollar amount per rental for each year. And at the bottom, in red: *Revenue more than doubled!*
 
-"Eighteen thousand customers last year," Dale said. "Two and a half times the revenue. That's the story for the bank."
+```illustrated
+!["Eighteen thousand customers last year," Dale said. "Two and a half times the revenue. That's the story for the bank."](img/04_eighteen_thousand_customers.jpg)
+```
 
-Jess felt her stomach drop through the floor and into the bike shop.
+```illustrated
+![Jess felt her stomach drop through the floor and into the bike shop.](img/05_stomach_drops.jpg)
+```
 
 She had spent a week inside these numbers. She knew roughly what 2023 had been, and she knew roughly what 2021 had been, and the one was not two and a half times the other. Not even close.
 
-Donna caught her expression and raised one eyebrow a millimeter. *Not here.*
+```illustrated
+![Donna caught her expression and raised one eyebrow a millimeter. *Not here.*](img/06_donna_raises_an_eyebrow.jpg)
+```
 
 Jess wrote on her pad: *ask for the file.*
 
 ---
 
-After the meeting she asked Dale, carefully, whether she could look at his spreadsheet. "To build the charts for the bank," she said, which was true.
+<!-- Scene 3: Dale's spreadsheet -->
+
+```illustrated
+![After the meeting she asked Dale, carefully, whether she could look at his spreadsheet. "To build the charts for the bank," she said, which was true.](img/07_ask_for_the_file.jpg)
+```
 
 He emailed it from his phone before he reached the bottom of the stairs.
 
@@ -68,6 +88,8 @@ Then she looked at the averages. Dale's company-wide "average dollars per rental
 And "eighteen thousand customers"? She had a feeling about that one too. The count in Dale's sheet was rentals, not people. A regular who came back twelve times was twelve rows, not twelve customers.
 
 ---
+
+<!-- Scene 4: Keys and orphans -->
 
 She didn't want to walk into Dale's office with one mistake. She wanted to walk in with all of them, measured, so the conversation would be about the corrected number and not about whether she was right.
 
@@ -92,15 +114,21 @@ WHERE g.gear_id IS NULL;
 
 The group packages showed up, which she expected. They had no `gear_id` at all. But below them were hundreds more rentals whose gear IDs were perfectly real-looking numbers that didn't exist anywhere in the gear table. Orphaned records. Boats that, as far as the database knew, had never been bought.
 
-Jess sat back. Somebody, somewhere, was renting kayaks that didn't exist.
+```illustrated
+![Jess sat back. Somebody, somewhere, was renting kayaks that didn't exist.](img/08_kayaks_that_dont_exist.jpg)
+```
 
 She picked up her pen and started a new list. This one had a title: *What Dale's number should be.*
 
 ---
 
+<!-- Scene 5: The loss -->
+
 The list kept growing, and by Wednesday it had raised a question she couldn't answer from the rentals at all. Revenue was only half of a business. The bank would want to know what it cost to earn.
 
-She asked Donna for the expense side of the master workbook. Donna hesitated for a moment, as if she were deciding something. Then she sent the tab.
+```illustrated
+![She asked Donna for the expense side of the master workbook. Donna hesitated for a moment, as if she were deciding something. Then she sent the tab.](img/09_donna_sends_the_tab.jpg)
+```
 
 Jess put her corrected revenue next to the costs. Against Dale's doubled number, 2023 looked like the best year in company history. Against the real number, Hart Outdoors had lost money. Not a rounding error. Tens of thousands of dollars.
 
@@ -108,21 +136,31 @@ It wasn't hard to see why. Somebody had planned 2023 around a company that was g
 
 Then she split the costs by shop: each one's lease, staff, insurance, and equipment. Four of the six shops covered their own costs with room to spare. Star City barely did, which was one more reason to find out what had happened in June. And one shop didn't come close. Opekiska's canoe trips were the most expensive rentals the company sold, but the outpost was small, far from everything else, and needed a lease, a shuttle van, a driver, and its own insurance for overnight trips. It had lost money in every year of the data.
 
-Jess looked at the number for a long time. She thought about Hank Moyers, who ran Opekiska and whom she had met exactly once, by phone. She thought about the seasonal staff out there, whose names she didn't know yet.
+```illustrated
+![Jess looked at the number for a long time. She thought about Hank Moyers, who ran Opekiska and whom she had met exactly once, by phone. She thought about the seasonal staff out there, whose names she didn't know yet.](img/10_thinking_of_hank.jpg)
+```
 
-Then she wrote the sentence she was going to have to say out loud: *Hart Outdoors lost money in 2023, and it needs to close a location.*
+```illustrated
+![Then she wrote the sentence she was going to have to say out loud: *Hart Outdoors lost money in 2023, and it needs to close a location.*](img/11_the_sentence.jpg)
+```
 
 ---
 
-The email came at 9:14 that night. The subject line was *ice cream?*
+<!-- Scene 6: Ice cream? -->
 
-*Hey. I know I'm probably the last person you want to hear from, and I know I owe you about four years of phone calls. Kirby's out past University High still does soft serve out of one window and night crawlers out of the other. Saturday? No pressure. —J*
+```illustrated
+![The email came at 9:14 that night. The subject line was *ice cream?* *Hey. I know I'm probably the last person you want to hear from, and I know I owe you about four years of phone calls. Kirby's out past University High still does soft serve out of one window and night crawlers out of the other. Saturday? No pressure. —J*](img/12_the_email.jpg)
+```
 
-Jess read it three times. She closed her laptop, opened it again, and read it a fourth time.
+```illustrated
+![Jess read it three times. She closed her laptop, opened it again, and read it a fourth time.](img/13_reads_it_again.jpg)
+```
 
 She thought about Kirby's: the picnic tables, the bait cooler humming next to the ice cream freezer, the summer after junior year when half their class had eaten there every night. She thought about the spreadsheet in the other window, the one that said his family's company was losing money, and about the meeting she was going to have to ask for.
 
-She did not answer. She left it sitting at the top of her inbox and went to bed.
+```illustrated
+![She did not answer. She left it sitting at the top of her inbox and went to bed.](img/14_did_not_answer.jpg)
+```
 
 
 ## Application Problem: The Total Row

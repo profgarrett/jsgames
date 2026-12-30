@@ -1,4 +1,4 @@
-import React, { ReactElement, ReactNode, isValidElement, useState } from 'react';
+import React, { ReactElement, ReactNode, createContext, isValidElement, useContext, useState, useSyncExternalStore } from 'react';
 import SyntaxHighlighter from 'react-syntax-highlighter/dist/esm/prism-light';
 import bash from 'react-syntax-highlighter/dist/esm/languages/prism/bash';
 import javascript from 'react-syntax-highlighter/dist/esm/languages/prism/javascript';
@@ -8,6 +8,7 @@ import r from 'react-syntax-highlighter/dist/esm/languages/prism/r';
 import sql from 'react-syntax-highlighter/dist/esm/languages/prism/sql';
 import oneLight from 'react-syntax-highlighter/dist/esm/styles/prism/one-light';
 import ReactMarkdown from 'react-markdown';
+import type { Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeSanitize from 'rehype-sanitize';
 
@@ -15,6 +16,9 @@ import './PageCodeBlock.css';
 
 import { HunterConfidenceWidget } from './HunterConfidenceWidget';
 import { parseDetailsBlock } from './pageDetailsBlock';
+import {
+	DEFAULT_STORY_MODE, getStoryMode, IStoryImage, parseIllustratedBlock, plainAltText, setStoryMode, StoryMode, subscribeStoryMode,
+} from './pageStoryMode';
 
 /*
 	Syntax highlighting for fenced code blocks in page markdown.
@@ -159,6 +163,90 @@ const DetailsBlock = ({ text }: { text: string }): ReactElement => {
 };
 
 /*
+	The markdown components of the page being rendered (images with their
+	figure card and full-screen view, links, tables...). PageView provides
+	them so that an ```illustrated block renders its images exactly like the
+	rest of the page; without a provider, only code blocks are customized.
+*/
+export const PageMarkdownComponents = createContext<Components | null>(null);
+
+/* The page-wide Illustrated / Text only choice (see pageStoryMode.ts). */
+export const useStoryMode = (): StoryMode =>
+	useSyncExternalStore(subscribeStoryMode, getStoryMode, () => DEFAULT_STORY_MODE);
+
+const STORY_MODES: { mode: StoryMode; label: string }[] = [
+	{ mode: 'illustrated', label: 'Illustrated' },
+	{ mode: 'text', label: 'Text only' },
+];
+
+/*
+	The "Read as" switch. PageView renders it once, at the top of any page with
+	an ```illustrated block; it controls every such block on the page.
+*/
+export const StoryModeSwitch = (): ReactElement => {
+	const mode = useStoryMode();
+
+	return (
+		<div className='story-mode-switch' role='group' aria-label='Choose how to read this page'>
+			<span className='story-mode-switch-label' aria-hidden='true'>Read as</span>
+			{STORY_MODES.map((option) => (
+				<button
+					key={option.mode}
+					type='button'
+					className='story-mode-option'
+					aria-pressed={mode === option.mode}
+					onClick={() => setStoryMode(option.mode)}
+				>
+					{option.label}
+				</button>
+			))}
+		</div>
+	);
+};
+
+/* Alt texts rendered as ordinary paragraphs: the Text only form of an illustrated block. */
+const StoryText = ({ alts, components }: { alts: string[]; components: Components }): ReactElement => (
+	<ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSanitize]} components={components}>
+		{alts.join('\n\n')}
+	</ReactMarkdown>
+);
+
+/* One picture, through the page's own image component (figure card, full-screen view). Falls back to its text. */
+const StoryImage = ({ image, components }: { image: IStoryImage; components: Components }): ReactElement => {
+	const [failed, setFailed] = useState(false);
+	const Img = components.img as React.ComponentType<React.ImgHTMLAttributes<HTMLImageElement>> | undefined;
+
+	if (failed || !Img) return <StoryText alts={[image.alt]} components={components} />;
+
+	return <Img src={image.src} alt={plainAltText(image.alt)} loading='lazy' onError={() => setFailed(true)} />;
+};
+
+/*
+	A ```illustrated fenced block: one moment of the story told as a picture.
+	Each image's alt text is that moment in prose (narration and dialogue). In
+	Illustrated mode the block shows the pictures, whose speech balloons carry
+	the dialogue; in Text only mode it shows the alt texts as paragraphs. A
+	picture that fails to load shows its text. See pageStoryMode.ts.
+*/
+const IllustratedBlock = ({ text }: { text: string }): ReactElement => {
+	const mode = useStoryMode();
+	const components = useContext(PageMarkdownComponents) ?? { pre: CustomPre, code: CustomCode };
+	const images = parseIllustratedBlock(text);
+
+	if (images.length === 0) return <StoryText alts={[text]} components={components} />;
+
+	if (mode === 'text') return <StoryText alts={images.map((image) => image.alt)} components={components} />;
+
+	return (
+		<div className='story-illustrated'>
+			{images.map((image, index) => (
+				<StoryImage key={`${index}-${image.src}`} image={image} components={components} />
+			))}
+		</div>
+	);
+};
+
+/*
 	Markdown component for a fenced code block.
 
 	Registered as the `pre` renderer rather than `code`: react-markdown v9
@@ -173,6 +261,7 @@ export const CustomPre: React.FC<{ children?: ReactNode; node?: unknown }> = ({ 
 	const language = getLanguage(props.className);
 
 	if (language === 'details') return <DetailsBlock text={getCodeText(props.children)} />;
+	if (language === 'illustrated') return <IllustratedBlock text={getCodeText(props.children)} />;
 
 	const Widget = WIDGETS[language];
 	if (Widget) return <Widget />;

@@ -111,3 +111,64 @@
 .markdown-details-body {
 	padding: 0.25rem 1.25rem 0.5rem;
 }
+
+
+/* ------------------------------------------------------------------
+   The "Read as" switch for pages written as illustrated scenes
+   (StoryModeSwitch in PageCodeBlock.tsx, rendered by PageView).
+   ------------------------------------------------------------------ */
+
+.story-mode-switch {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem;
+	margin: 0 0 1.75rem;
+	padding: 0.6rem 0.9rem;
+	border: 1px solid var(--book-rule, #D9D1C3);
+	border-radius: 8px;
+	background: var(--book-sheet, #FFFDF8);
+	font-family: var(--book-sans, 'Helvetica Neue', Arial, sans-serif);
+}
+
+.story-mode-switch-label {
+	margin-right: 0.35rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--book-muted, #5E564C);
+}
+
+.story-mode-option {
+	padding: 0.3rem 0.9rem;
+	border: 1px solid var(--book-rule, #D9D1C3);
+	border-radius: 999px;
+	background: transparent;
+	font: inherit;
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--book-accent, #002855);
+	cursor: pointer;
+}
+
+.story-mode-option:hover {
+	background: var(--book-tint, rgba(120, 96, 60, 0.06));
+}
+
+.story-mode-option[aria-pressed='true'] {
+	border-color: var(--book-accent, #002855);
+	background: var(--book-accent, #002855);
+	color: #FFFFFF;
+}
+
+.story-mode-option:focus-visible {
+	outline: 2px solid var(--book-gold, #C9A227);
+	outline-offset: 2px;
+}
+
+@media print {
+	.story-mode-switch {
+		display: none;
+	}
+}

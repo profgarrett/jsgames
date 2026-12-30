@@ -10,23 +10,37 @@
 
 ## Chapter 4: Ten Minutes
 
-Dale read the memo standing up, which was how he read everything.
+<!-- This chapter is written as scenes. Each scene's narrative is plain text and always shows. A scene with art is followed by an illustrated block (a fenced block tagged illustrated) holding its images (alt text in the brackets); readers see those blocks in Illustrated mode. In Text only mode, they see the alt text as a regular paragraph. The image generation needs to add speech balloons, as the conversation is not shown in text when the user is looking at the images. At the end of each block, the (parenthesis) should hold the path to the image that will be shown if the user is looking at the illustrated version -->
+
+<!-- Scene 1: The memo -->
+
+```illustrated
+![Dale read the memo standing up, which was how he read everything.](img/01_dale_reads_the_memo.jpg)
+```
 
 His summary had reported more than $1.5 million for 2023. Take out the Total row it had counted twice, and the number was $766,191. Take out thirty-eight rentals from the Fourth of July that Coastline's system had synced twice, and it was $764,645. Growth from 2021 to 2023 wasn't two and a half times. It was about 27 percent over two years. The average rental wasn't $44.46, either. It was $42.78. And the "eighteen thousand customers" were really about eighteen thousand rentals by roughly ten thousand seven hundred people with accounts, plus the walk-ups nobody could count.
 
 Then there were the orphans. Six hundred ninety-four rentals at Cheat Lake had used gear tags numbered 9001 through 9012, and none of those tags existed in the gear table. Tara Lindqvist explained it on the phone in about fifteen seconds. Hart Outdoors had sold twelve worn-out kayaks in November 2022, and Tara had bought replacements in March. She printed her own tags so she could start renting them, because ordering official ones from Coastline took six weeks. "I told somebody," she said. "I think I told Kyle."
 
-Dale put the first page down.
+```illustrated
+![Dale put the first page down. "Twenty-seven percent is still good," he said finally.](img/02_still_good.jpg)
+```
 
-"Twenty-seven percent is still good," he said finally.
+```illustrated
+!["It's very good growth," Jess said. "But there's a second page."](img/03_a_second_page.jpg)
+```
 
-"It's very good growth," Jess said. "But there's a second page."
+```illustrated
+![Dale read the second page, the one with the costs on it. Then he did something Jess had not seen him do in two weeks. He sat down.](img/04_dale_sits_down.jpg)
+```
 
-Dale read the second page, the one with the costs on it. Then he did something Jess had not seen him do in two weeks. He sat down.
-
-"Friday," he said after a while. "Ten minutes. Me, Donna, and Marty. Tell us what we actually have."
+```illustrated
+!["Friday," he said after a while. "Ten minutes. Me, Donna, and Marty. Tell us what we actually have."](img/05_friday_ten_minutes.jpg)
+```
 
 ---
+
+<!-- Scene 2: Twenty-two slides -->
 
 By Wednesday night Jess had twenty-two slides.
 
@@ -36,7 +50,9 @@ She needed someone to look at it before Friday. Not Donna, not Dale, and not Mar
 
 She still hadn't answered the email about ice cream. She wrote a different one instead: *Can I show you something before Friday? It isn't about Kirby's.*
 
-Jed came upstairs after the Wharf closed on Thursday, smelling like bike grease and cold air. He sat in the chair next to hers and scrolled through all twenty-two slides without saying anything. When he got to slide 19 he stopped and read it twice. Then he closed the laptop.
+```illustrated
+![Jed came upstairs after the Wharf closed on Thursday, smelling like bike grease and cold air. He sat in the chair next to hers and scrolled through all twenty-two slides without saying anything. When he got to slide 19 he stopped and read it twice. Then he closed the laptop.](img/06_jed_reads_the_slides.jpg)
+```
 
 "What do you want them to do?"
 
@@ -44,9 +60,13 @@ Jed came upstairs after the Wharf closed on Thursday, smelling like bike grease 
 
 "No. When you walk out of that room, what do you want Mom and Dad to *do*?"
 
-Jess thought about it. "Stop using the old summary. Use the corrected numbers with the bank. Stop spending like revenue doubled. And close Opekiska."
+```illustrated
+![Jess thought about it. "Stop using the old summary. Use the corrected numbers with the bank. Stop spending like revenue doubled. And close Opekiska."](img/07_what_jess_wants.jpg)
+```
 
-He was quiet for a second. "Then say that first. In the first thirty seconds. Everything after that is evidence. Dad's not going to sit through SQL. He needs to see that you're right and what it means."
+```illustrated
+![He was quiet for a second. "Then say that first. In the first thirty seconds. Everything after that is evidence. Dad's not going to sit through SQL. He needs to see that you're right and what it means."](img/08_say_that_first.jpg)
+```
 
 It was the same thing Jess's presentation lesson had said, almost word for word: start with the message. A presentation is not a tour of your process. It's an argument with a conclusion at the top.
 
@@ -60,19 +80,29 @@ Slide three was the line chart from her first week, rebuilt so it could be read 
 
 Slide four was costs by shop, with Opekiska alone below the line. The data problems became one slide instead of six, with the three that changed the numbers and one sentence each.
 
-Somewhere around eleven, Jed said, without looking up from his phone, "I should have called you back."
+```illustrated
+![Somewhere around eleven, Jed said, without looking up from his phone, "I should have called you back."](img/09_should_have_called.jpg)
+```
 
 Jess kept typing.
 
-"Dad had a heart thing that spring," he said. "Two stents. The doctor told him six months off, no lifting, no stress, which is funny if you know my dad. Mom couldn't run six shops and the books by herself. So I came home for the summer to help. And then the summer was over, and I just didn't go back." He turned the phone over in his hands. "I didn't know how to tell you I was quitting school to rent kayaks. You were going to be... whatever you are now."
+```illustrated
+!["Dad had a heart thing that spring," he said. "Two stents. The doctor told him six months off, no lifting, no stress, which is funny if you know my dad. Mom couldn't run six shops and the books by herself. So I came home for the summer to help. And then the summer was over, and I just didn't go back." He turned the phone over in his hands. "I didn't know how to tell you I was quitting school to rent kayaks. You were going to be... whatever you are now."](img/10_dads_heart.jpg)
+```
 
 "An analyst."
 
-"An analyst." He nodded at the laptop. "Here's the thing. I know every boat in this building. I can tell you which bike has a sticky shifter and which regulars tip. But I can't read that slide. Everybody figures I'll run this place someday, and I can't even tell you if it's making money."
+```illustrated
+!["An analyst." He nodded at the laptop. "Here's the thing. I know every boat in this building. I can tell you which bike has a sticky shifter and which regulars tip. But I can't read that slide. Everybody figures I'll run this place someday, and I can't even tell you if it's making money."](img/11_cant_read_that_slide.jpg)
+```
 
-"It isn't," Jess said. "Right now. That's on slide one."
+```illustrated
+!["It isn't," Jess said. "Right now. That's on slide one."](img/12_it_isnt.jpg)
+```
 
-"I know. That's what scares me." He stood up and stretched. "Two more things Dad's going to ask about. He's been saying for a year that Mom has too many people reporting to her, and he wants to hire an operations manager. And Keisha swears her regulars keep sending their friends. Dad wants to know if word of mouth is real or if Keisha just likes her regulars."
+```illustrated
+!["I know. That's what scares me." He stood up and stretched. "Two more things Dad's going to ask about. He's been saying for a year that Mom has too many people reporting to her, and he wants to hire an operations manager. And Keisha swears her regulars keep sending their friends. Dad wants to know if word of mouth is real or if Keisha just likes her regulars."](img/13_two_more_things.jpg)
+```
 
 "Is it in the database?"
 
@@ -91,45 +121,69 @@ She wrote it once for employees and once for customers. Then, for Keisha's quest
 
 She looked at the results for a while. One of them surprised her. She glanced at Jed, then back at the screen, and didn't say anything yet.
 
-He was at the top of the stairs with his coat on when she said, "Jed. Will you take me out on the river?"
+```illustrated
+![He was at the top of the stairs with his coat on when she said, "Jed. Will you take me out on the river?"](img/14_take_me_out_on_the_river.jpg)
+```
 
 He turned around.
 
-"Not for ice cream," she said quickly. "For work. I've been staring at these shops for three weeks and I've never seen one from the water. I want to know what the business actually looks like."
+```illustrated
+!["Not for ice cream," she said quickly. "For work. I've been staring at these shops for three weeks and I've never seen one from the water. I want to know what the business actually looks like."](img/15_not_for_ice_cream.jpg)
+```
 
-He smiled, the real one. "It's February."
+```illustrated
+![He smiled, the real one. "It's February."](img/16_its_february.jpg)
+```
 
 "You said you have drysuits."
 
-"Sunday," he said. "Bring wool socks."
+```illustrated
+!["Sunday," he said. "Bring wool socks."](img/17_bring_wool_socks.jpg)
+```
 
 ---
 
-On Friday, Dale, Donna, and Marty sat at the end of the conference table. Jed stood by the door.
+<!-- Scene 3: Ten minutes -->
+
+```illustrated
+![On Friday, Dale, Donna, and Marty sat at the end of the conference table. Jed stood by the door.](img/18_the_friday_meeting.jpg)
+```
 
 Jess clicked to the first slide and said the sentence on it. Then she stopped talking.
 
-Nobody said anything for what felt like a full minute and was probably five seconds. Then Dale said, "Opekiska."
+```illustrated
+![Nobody said anything for what felt like a full minute and was probably five seconds. Then Dale said, "Opekiska."](img/19_dale_says_opekiska.jpg)
+```
 
 "Opekiska," Jess said. "It's on slide four."
 
-Dale looked at Donna. Donna said quietly, "Hank's going to take it hard." Then she said, "Go on."
+```illustrated
+![Dale looked at Donna. Donna said quietly, "Hank's going to take it hard." Then she said, "Go on."](img/20_hanks_going_to_take_it_hard.jpg)
+```
 
 The revenue chart got a nod from Marty. The Star City slide got a long look from Dale. "That's June," he said. "Something happened in June." He didn't mention Brett complaining. The staffing result made Donna laugh out loud. The referral result made Dale say, "Huh," which Donna later told her was the highest compliment he gave.
 
 She finished in eight minutes and forty seconds.
 
-Marty had been writing on his legal pad the whole time. He put down his pen.
+```illustrated
+![Marty had been writing on his legal pad the whole time. He put down his pen. "Good," he said. "Here's what I want to know next. When it rains on a Saturday in July, what does that cost us?"](img/21_marty_puts_down_his_pen.jpg)
+```
 
-"Good," he said. "Here's what I want to know next. When it rains on a Saturday in July, what does that cost us?"
+```illustrated
+![Jess opened her mouth. "I don't know yet."](img/22_i_dont_know_yet.jpg)
+```
 
-Jess opened her mouth. "I don't know yet."
+```illustrated
+!["That's the right answer," Marty said. "Find out."](img/23_find_out.jpg)
+```
 
-"That's the right answer," Marty said. "Find out."
+```illustrated
+![Dale stood up. "And make whatever Donna does every month take less than three days. She's been threatening to retire since 2015, and I believe her this time."](img/24_less_than_three_days.jpg)
+```
 
-Dale stood up. "And make whatever Donna does every month take less than three days. She's been threatening to retire since 2015, and I believe her this time."
-
-"You should," Donna said.
+```illustrated
+!["You should," Donna said.](img/25_you_should.jpg)
+```
 
 
 ## Application Problem: Ten Minutes

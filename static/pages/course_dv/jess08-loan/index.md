@@ -11,35 +11,61 @@
 
 ## Chapter 8: The Loan
 
+<!-- This chapter is written as scenes. Each scene's narrative is plain text and always shows. A scene with art is followed by an illustrated block (a fenced block tagged illustrated) holding its images (alt text in the brackets); readers see those blocks in Illustrated mode. In Text only mode, they see the alt text as a regular paragraph. The image generation needs to add speech balloons, as the conversation is not shown in text when the user is looking at the images. At the end of each block, the (parenthesis) should hold the path to the image that will be shown if the user is looking at the illustrated version -->
+
+<!-- Scene 1: Pay now -->
+
 In 2023, Hart Outdoors gave up $2,735 in early-payment discounts, almost all of it to Riverside Paddle Supply. It paid twenty-four bills late, every one of them to Coastline POS or Peak Social Media, every single month. Three bills were still unpaid at year's end. One of them, from Summit Signs, turned out to be disputed. Nobody remembered why, and Donna spent an afternoon on the phone resolving it.
 
-By the first of March, Donna had a new rule taped to her monitor in red marker, right next to the loon: *RIVERSIDE + APPALACHIAN = PAY NOW. COASTLINE BY THE 10TH.*
+```illustrated
+![By the first of March, Donna had a new rule taped to her monitor in red marker, right next to the loon: *RIVERSIDE + APPALACHIAN = PAY NOW. COASTLINE BY THE 10TH.*](img/01_donnas_new_rule.jpg)
+```
 
 ---
 
-The money problem had a shape now, and Marty drew it for Jess on his legal pad. The company spent all winter paying rent, insurance, and salaries while almost nothing came in. In a normal year, the savings from last summer carried it to Memorial Day. This year there were no savings from last summer. There was a loss. Without help, the company would run out of cash sometime in April, right before the season that would have saved it.
+<!-- Scene 2: A bridge -->
 
-"So we need a bridge," Marty said. "Enough to get from here to June. And enough on top of that to replace the e-bikes, because a summer without e-bikes is a summer we don't make back the bridge."
+```illustrated
+![The money problem had a shape now, and Marty drew it for Jess on his legal pad. The company spent all winter paying rent, insurance, and salaries while almost nothing came in. In a normal year, the savings from last summer carried it to Memorial Day. This year there were no savings from last summer. There was a loss. Without help, the company would run out of cash sometime in April, right before the season that would have saved it.](img/02_marty_draws_the_problem.jpg)
+```
 
-The Cheat Ridge Credit Union occupied a brick building on the Westover side of the river, with a drive-through and a bowl of lollipops at every desk. Renee Adeyemi was the commercial loan officer. She had a reading lamp and a red pen, and in fifteen years she had approved a lot of small-business loans and declined more. Marty had trained her, a long time ago, before he left banking.
+```illustrated
+!["So we need a bridge," Marty said. "Enough to get from here to June. And enough on top of that to replace the e-bikes, because a summer without e-bikes is a summer we don't make back the bridge."](img/03_we_need_a_bridge.jpg)
+```
+
+```illustrated
+![The Cheat Ridge Credit Union occupied a brick building on the Westover side of the river, with a drive-through and a bowl of lollipops at every desk. Renee Adeyemi was the commercial loan officer. She had a reading lamp and a red pen, and in fifteen years she had approved a lot of small-business loans and declined more. Marty had trained her, a long time ago, before he left banking.](img/04_cheat_ridge_credit_union.jpg)
+```
 
 Marty brought Jess to the first meeting. Dale stayed home, which Marty said was a strategic decision.
 
-"I'll be honest with you both," Renee said. "Last year's application didn't go well." She slid a stapled printout across the desk. It was the deck Kyle had made. "Your business looked fine. But this didn't help you."
+```illustrated
+!["I'll be honest with you both," Renee said. "Last year's application didn't go well." She slid a stapled printout across the desk. It was the deck Kyle had made. "Your business looked fine. But this didn't help you."](img/05_last_years_application.jpg)
+```
 
-Marty looked at the deck with the expression of a man whose son had made it.
+```illustrated
+![Marty looked at the deck with the expression of a man whose son had made it.](img/06_kyles_deck.jpg)
+```
 
-Renee had circled one chart in red. A bar chart, two bars, 2021 and 2022. The title read **Hart Outdoors: Explosive Growth!** The 2022 bar towered over the 2021 bar, almost three times as tall.
+```illustrated
+![Renee had circled one chart in red. A bar chart, two bars, 2021 and 2022. The title read **Hart Outdoors: Explosive Growth!** The 2022 bar towered over the 2021 bar, almost three times as tall.](img/07_explosive_growth.jpg)
+```
 
 Jess looked at the vertical axis. It didn't start at zero. It started at $550,000.
 
-"When I see a chart like this," Renee said, "I don't think *explosive growth*. I think *someone is trying to sell me something*. Then I wonder what else they're trying to sell me."
+```illustrated
+!["When I see a chart like this," Renee said, "I don't think *explosive growth*. I think *someone is trying to sell me something*. Then I wonder what else they're trying to sell me."](img/08_trying_to_sell_me_something.jpg)
+```
 
 She tapped the margin, where she had written *axis!!* with two underlines.
 
-"Here's what I need this year," she said. "One page. Tell me what you want, why the business can support it, and what could go wrong. Put the answer in the first sentence. I read four hundred of these a year. If I have to hunt for your point, I assume you don't have one."
+```illustrated
+!["Here's what I need this year," she said. "One page. Tell me what you want, why the business can support it, and what could go wrong. Put the answer in the first sentence. I read four hundred of these a year. If I have to hunt for your point, I assume you don't have one."](img/09_one_page.jpg)
+```
 
 ---
+
+<!-- Scene 3: The lie factor -->
 
 Back at the office, Jess scanned Kyle's chart and stared at it.
 
@@ -52,6 +78,8 @@ Jess worked it out on a sticky note: the percent change in the data, then the pe
 Then she noticed something worse. The chart's 2022 label still included Ray's $22,500 kayak. The chart wasn't just stretched. Even the number at the top of the bar was wrong.
 
 ---
+
+<!-- Scene 4: Tableau -->
 
 For the new memo, she wanted to start over with the cleaned data, and she wanted to try Tableau.
 
@@ -67,23 +95,33 @@ She built the chart she wanted for the memo. Total revenue by year, 2021 through
 
 ---
 
+<!-- Scene 5: The memo -->
+
 The memo took longer than the chart, because this time the news was not all good.
 
 Her report lesson had been blunt: a report is a concise argument for a specific conclusion from specific evidence. It is not a diary. So the memo opened with one sentence that said what the company wanted, how much, and why it could repay it. Then came a short paragraph on the data: where it came from and how she had cleaned it. Then the results, built around the chart: three years of steady growth in revenue. Then the hardest paragraph to write.
 
 She made herself write it honestly. Hart Outdoors had lost money in 2023, because it had spent as if revenue had doubled. It had already closed its one unprofitable shop and changed how it paid its bills. Revenue depended heavily on summer weather. Star City had dropped sharply in mid-2023, and she still didn't know why. Three years of data was not a long track record. And the e-bikes, the newest and busiest part of the fleet, could no longer be repaired.
 
-"You're telling the bank we lost money?" Dale asked when he read the draft.
+```illustrated
+!["You're telling the bank we lost money?" Dale asked when he read the draft.](img/10_we_lost_money.jpg)
+```
 
-"She's going to find out anyway," Jess said. "Better that she reads it in our memo, next to what we already did about it, than finds it on her own."
+```illustrated
+!["She's going to find out anyway," Jess said. "Better that she reads it in our memo, next to what we already did about it, than finds it on her own."](img/11_better_in_our_memo.jpg)
+```
 
-Dale read it again. Then he signed the cover letter.
+```illustrated
+![Dale read it again. Then he signed the cover letter.](img/12_dale_signs.jpg)
+```
 
-Renee's reply came three days later. Jess read it out loud to Jed, who had come upstairs with two coffees and a reason that Donna didn't believe.
+```illustrated
+![Renee's reply came three days later. Jess read it out loud to Jed, who had come upstairs with two coffees and a reason that Donna didn't believe. *Much better. Honest about the loss, clear about the fix. I can take the bridge loan and the e-bikes to committee. —R.A.*](img/13_renees_reply.jpg)
+```
 
-*Much better. Honest about the loss, clear about the fix. I can take the bridge loan and the e-bikes to committee. —R.A.*
-
-Jed held up his coffee. Jess tapped hers against it. Across the office, Donna turned a page in the master workbook and did not look up, very deliberately.
+```illustrated
+![Jed held up his coffee. Jess tapped hers against it. Across the office, Donna turned a page in the master workbook and did not look up, very deliberately.](img/14_two_coffees.jpg)
+```
 
 
 ## Application Problem: The Loan

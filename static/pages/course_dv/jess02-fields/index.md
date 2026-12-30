@@ -10,21 +10,33 @@
 
 ## Chapter 2: What the Fields Mean
 
+<!-- This chapter is written as scenes. Each scene's narrative is plain text and always shows. A scene with art is followed by an illustrated block (a fenced block tagged illustrated) holding its images (alt text in the brackets); readers see those blocks in Illustrated mode. In Text only mode, they see the alt text as a regular paragraph. The image generation needs to add speech balloons, as the conversation is not shown in text when the user is looking at the images. At the end of each block, the (parenthesis) should hold the path to the image that will be shown if the user is looking at the illustrated version -->
+
+<!-- Scene 1: Dale sees the chart -->
+
 Jess's line chart had four things in it that the PivotTable didn't.
 
 Star City wasn't just down for the year. It had been fine through May 2023 and then fallen off a ledge in June, and it never came back. Westover was climbing so fast it made the other lines look flat. Point Marion had one enormous month in June 2022 that didn't repeat in 2023, which made its year-over-year comparison look worse than it was. And the single biggest month in the whole file belonged to the Wharf, in August 2022, towering over every summer before or since.
 
-Dale looked at the chart for about four seconds.
+```illustrated
+![Dale looked at the chart for about four seconds. "Brett's always complaining," he said. "And August was a great month. People love the Wharf."](img/01_dale_looks_at_chart.jpg)
+```
 
-"Brett's always complaining," he said. "And August was a great month. People love the Wharf."
+```illustrated
+!["It might be," Jess said. "But that month is about fourteen thousand dollars higher than the next-best August. I'd like to know what's in it before we put it in front of the bank."](img/02_fourteen_thousand_higher.jpg)
+```
 
-"It might be," Jess said. "But that month is about fourteen thousand dollars higher than the next-best August. I'd like to know what's in it before we put it in front of the bank."
+```illustrated
+![Dale looked at Donna. Donna looked at Dale. Something passed between them that Jess guessed had been passing between them for thirty years.](img/03_donna_and_dale.jpg)
+```
 
-Dale looked at Donna. Donna looked at Dale. Something passed between them that Jess guessed had been passing between them for thirty years.
-
-"Get her the real data," Dale said, and went downstairs to argue with a forklift.
+```illustrated
+!["Get her the real data," Dale said, and went downstairs to argue with a forklift.](img/04_get_her_the_real_data.jpg)
+```
 
 ---
+
+<!-- Scene 2: The real data -->
 
 The real data lived with Coastline POS Systems, the company that ran the tablets at every rental counter. It took Donna two phone calls and one politely threatening email, but on Wednesday a file arrived: `hart.db`, a read-only SQLite copy of every rental since January 2021.
 
@@ -32,23 +44,33 @@ Six tables. Locations. Customers. Gear. Rentals. Employees. And a weather table,
 
 Then Donna brought over the data dictionary. It was laminated. It was dated 2016.
 
-"This is what the fields mean," she said. "Coastline gave it to us when we switched systems. If you want to know how the counter really works, go down and ask the Wharf manager. He'll show you."
+```illustrated
+!["This is what the fields mean," she said. "Coastline gave it to us when we switched systems. If you want to know how the counter really works, go down and ask the Wharf manager. He'll show you."](img/05_laminated_dictionary.jpg)
+```
 
 Jess thanked her and propped the card against her monitor. Then she walked down to the Wharf shop to find out what the fields *actually* meant.
 
 ---
 
+<!-- Scene 3: Jed -->
+
 In January the Wharf was a bike shop with kayaks hanging from the ceiling like sleeping bats. The manager was behind the counter with his back to the door, fixing a tag scanner with a butter knife. When the bell rang, he turned around.
 
-It was the boy from the photograph in Dale's office, four years older, with a beard he hadn't had before and the same grin. The grin lasted about half a second. Then it went somewhere else.
+```illustrated
+![It was the boy from the photograph in Dale's office, four years older, with a beard he hadn't had before and the same grin. The grin lasted about half a second. Then it went somewhere else.](img/06_jed_turns_around.jpg)
+```
 
-"Jess," Jed Hart said.
+```illustrated
+!["Jess," Jed Hart said.](img/07_jed_says_jess.jpg)
+```
 
 "Jed."
 
 They had been in the same homeroom at University High School for four years. They had started at WVU the same fall, lived two floors apart, and spent most of that first year studying together in the library, eating cereal at midnight, and almost, Jess sometimes thought, being something more. Then in the spring he went home for a weekend and didn't come back. She called. She texted. She called again. Eventually she heard from someone else that Jed Hart had dropped out to work for his family, and she stopped calling.
 
-"Mom said she hired a Jess," he said. "I didn't think it'd be you. I figured you'd be in Pittsburgh by now."
+```illustrated
+!["Mom said she hired a Jess," he said. "I didn't think it'd be you. I figured you'd be in Pittsburgh by now."](img/08_figured_pittsburgh.jpg)
+```
 
 "So did I."
 
@@ -56,9 +78,13 @@ There was a pause long enough to paddle a canoe through.
 
 "I'm supposed to learn how the counter works," Jess said.
 
-"Right. Yeah." He seemed relieved to have something to do with his hands. He had worked at the Wharf for more than three years and managed it for the last two, and he showed her the counter tablet as if she were any new hire. It had a cracked corner and a sticker that said NO WAKE.
+```illustrated
+!["Right. Yeah." He seemed relieved to have something to do with his hands. He had worked at the Wharf for more than three years and managed it for the last two, and he showed her the counter tablet as if she were any new hire. It had a cracked corner and a sticker that said NO WAKE.](img/09_the_counter_tablet.jpg)
+```
 
-"Customer walks up," Jed said. "You scan the tag on the boat or bike. That's the gear ID. Pick the time, two hours, four, all day. It figures the price. If they've got an account you look them up. If they don't, you hit Walk-up and skip it."
+```illustrated
+!["Customer walks up," Jed said. "You scan the tag on the boat or bike. That's the gear ID. Pick the time, two hours, four, all day. It figures the price. If they've got an account you look them up. If they don't, you hit Walk-up and skip it."](img/10_walk_up_rentals.jpg)
+```
 
 "So a walk-up rental has no customer ID?"
 
@@ -68,21 +94,31 @@ Jess looked down at the laminated card in her hand. *customer_id: Customer who r
 
 "And the hours," she said. "Is that how long they're out?"
 
-Jed laughed, and for a second he sounded like the person she used to know. "That's what they *pay* for. Nobody takes a four-hour boat for four hours. They take it for two and a half and come back sunburned."
+```illustrated
+![Jed laughed, and for a second he sounded like the person she used to know. "That's what they *pay* for. Nobody takes a four-hour boat for four hours. They take it for two and a half and come back sunburned."](img/11_nobody_takes_four_hours.jpg)
+```
 
 Jess wrote it down. The dictionary said *billed_hours: hours on the water.* The dictionary was wrong twice, and she had been holding it for ten minutes.
 
-She was at the door when he said, "Hey. If you really want to understand this place, you should see it from the water. I could take you out in a kayak sometime."
+```illustrated
+![She was at the door when he said, "Hey. If you really want to understand this place, you should see it from the water. I could take you out in a kayak sometime."](img/12_kayak_offer.jpg)
+```
 
 Jess looked past him, through the front window, at the Monongahela. It was gray and fast and had chunks of ice in it.
 
-"It's January," she said.
+```illustrated
+!["It's January," she said.](img/13_its_january.jpg)
+```
 
 "We have drysuits."
 
-"I'm good," Jess said. "Thanks." She was not getting into a boat with someone who hadn't managed to return a phone call in four years. She went back upstairs.
+```illustrated
+!["I'm good," Jess said. "Thanks." She was not getting into a boat with someone who hadn't managed to return a phone call in four years. She went back upstairs.](img/14_im_good.jpg)
+```
 
 ---
+
+<!-- Scene 4: What the fields mean -->
 
 That was the thing her dv10 professor had kept hammering: the errors that matter are silent. The software would happily average billed hours and call it "time on the water." It would count walk-up rentals as a customer named NULL. It would never warn her.
 
@@ -106,6 +142,8 @@ She was starting a list. Donna had asked for "a quick check," and Jess could alr
 
 Outliers were last. She saved them for last because she already suspected where the Wharf's giant August had come from, and she wanted to be wrong.
 
+<!-- Scene 5: The outlier -->
+
 She checked the 2023 price list taped to the wall above the coffee maker. The most expensive single thing Hart Outdoors rented was a multi-day canoe or tandem kayak trip, a few hundred dollars at most. Group packages for church groups and corporate retreats could cost more, but those were rare, and Donna booked every one of them herself.
 
 Jess typed:
@@ -114,13 +152,19 @@ Jess typed:
 SELECT * FROM rentals ORDER BY amount DESC LIMIT 10;
 ```
 
-The first row had a five-digit number in the amount column.
+```illustrated
+![The first row had a five-digit number in the amount column.](img/15_five_digit_amount.jpg)
+```
 
 She stared at it. Then she looked up the gear ID in the gear table, checked the billed hours, found the right line on the price list, and did the arithmetic on a sticky note.
 
-She picked up her phone. His number was still in it. She had never quite gotten around to deleting it, and she was annoyed to discover that now.
+```illustrated
+![She picked up her phone. His number was still in it. She had never quite gotten around to deleting it, and she was annoyed to discover that now.](img/16_number_still_in_phone.jpg)
+```
 
-"Jed," she said when he answered on the first ring, "do you remember a three-day tandem trip in August of 2022?"
+```illustrated
+!["Jed," she said when he answered on the first ring, "do you remember a three-day tandem trip in August of 2022?"](img/17_three_day_tandem_trip.jpg)
+```
 
 
 ## Application Problem: What the Fields Mean
